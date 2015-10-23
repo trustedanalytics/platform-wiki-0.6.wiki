@@ -94,7 +94,16 @@ Update the maximum amount of memory to 30 GB:
       --scope cloud_controller.admin,cloud_controller.read,cloud_controller.write,doppler.firehose,openid,password.write,scim.read,scim.write,console.admin
 ```
 ## Push apps and services
-Follow the instructions in [Platform Parent](https://github.com/trustedanalytics/platform-parent) readme.
+Before next step make sure that you installed all required components mentioned on the Development Environment Setup page.
+
+If you do not have access to a remote artifacts repository and cannot download artifacts package, please contact one of the TAP developers listed below who will provide it.
+
+    Marko Łaboszczak <marko.laboszczak@intel.com>
+    Michał Bultrowicz <michal.bultrowicz@intel.com>
+    Andrzej Dajnowski <andrzej.dajnowski@intel.com>
+    Grzegorz Świrski <grzegorz.swirski@intel.com>
+    Andrzej Joskowski <andrzej.joskowski@intel.com>
+
 
 Next, clone two repos:
 ```bash
@@ -106,21 +115,51 @@ Next step is filling the data in Cloud Foundry platform definition files, which 
 
 Please, follow instructions in [Platform Appstack](https://github.com/trustedanalytics/platform-appstack) 
 
+Make sure that you copied necessary files from your platform-appstack directory to cloudfoundry-mkappstack directory as described in [Platform Appstack](https://github.com/trustedanalytics/platform-appstack) Readme.
 
-Copy files from platform-appstack to cloudfoundry-mkappstack:
-```bash
-cp platform-appstack/appstack.yml cloudfoundry-mkappstack/appstack.yml
-cp platform-appstack/settings.yml cloudfoundry-mkappstack/settings.yml
-```
 Go to cloudfoundry-mkappstack directory and copy templates
 ```bash
 cd cloudfoundry-mkappstack
 cp appstack.mk.tmpl appstack.mk
 cp secret.mk.tmpl secret.mk
 ```
-Enter your environment information to secret.mk. Edit cloudfoundry api endpoint, user,password, org & space.
+Enter your environment information to secret.mk. Edit cloudfoundry api endpoint, user, password, org & space.
 
-Open appstack.mk and change artifact_pfx to the store url. Uncomment proxy and noproxy and put correct proxy values there.
+When you are using cloudfoundry-mkappstack to deploy platform, the path to the artifacts must be set. 
+Open appstack.mk file and set artifact_pfx:
+```
+artifact_pfx = file://<artifacts_directory>
+```
+For example if your artifacts are stored in `/tmp/PACKAGES` directory, your artifact_pfx should be set to:
+```
+artifact_pfx = file:///tmp/PACKAGES (remember about "file://" prefix!)
+```
+
+Fields afcturl and stack_mflist depend on whether your zipped artifact file names contain versions or not.
+Please, check the names format of zipped artifacts in artifacts directory.
+
+If they contain versions and are in the following format:
+`<appname>-<version>.zip` (for example: `app-launcher-helper-0.4.5.zip`) 
+  * in appstack.mk set the following afcturl:
+```
+afcturl = $(artifact_pfx)/$(appname)-$(appver).zip
+```
+  * in appstack.mk set the following stack_mflist:
+```
+stack_mflist = versions.yml settings.yml appstack.yml
+```
+
+If they do not contain version and are in the following format:
+`<appname>.zip` (For example: `app-launcher-helper.zip`) 
+  * in appstack.mk set following afcturl:
+```
+afcturl = $(artifact_pfx)/$(appname).zip
+```
+  * in appstack.mk set the following stack_mflist:
+```
+stack_mflist = settings.yml appstack.yml
+```
+Uncomment proxy and noproxy and put correct proxy values there.
 
 Now you are ready to deploy whole platform:
 ```bash
