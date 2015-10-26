@@ -53,17 +53,6 @@ You can create an Intel® Analytics Toolkit for Apache Hadoop* software server d
 
     `$ pip install --extra-index-url https://pypi.analyticstoolkit.intel.com/latest/simple/ trustedanalytics`
 
-### Download the toolkit client on the platform
-
-9. You can create an Intel® Analytics Toolkit for Apache Hadoop* software client directly from Data Scientist View in the Console.
-     ![Download ATK Python Client](ATK/atk_download_client.png)
-
-9. Once it is downloaded, you can install it with the following command:
-
-    `pip install ./trustedanalytics-{VERSION}.tar.gz`
-
-Note that the toolkit client delivered here may be not the latest version.
-(Update requires rebuild of file-server service.) 
 
 
 ### Configuration
