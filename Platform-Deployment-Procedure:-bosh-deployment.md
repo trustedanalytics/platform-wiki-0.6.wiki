@@ -163,6 +163,8 @@ Uncomment proxy and noproxy and put correct proxy values there.
 
 Now you are ready to deploy whole platform:
 ```bash
+export GODEBUG=netdns=cgo
+cf api --unset
 make deploy
 ```
 
