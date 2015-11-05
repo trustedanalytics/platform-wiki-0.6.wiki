@@ -67,7 +67,7 @@ Make sure your GitHub account has access to `https://github.com/trustedanalytics
 
 Obtain terraform configuration data
 ```bash
-    $ git clone git@github.com:trustedanalytics/terraform-aws-intel.git
+    $ git clone https://github.com/trustedanalytics/terraform-aws-intel.git
     $ cd terraform-aws-intel
     $ cp terraform.tfvars.example terraform.tfvars
 ```
