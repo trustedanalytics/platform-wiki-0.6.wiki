@@ -6,7 +6,8 @@
 
 * You should create an AWS account (or AWS user) that has never been used before. The account/user needs to be capable of manipulating AWS EC2/S3/Route 53 resources.
 * **Request region EC2 instance limit increase** via AWS support (default: 20, required as described in [[Pricing Matrix for AWS Deployments]] + 10 more needed for deployment process).
-* **Check for number of free VPC EIPs** and if necessary, request limit increase in AWS console (EC2 / Limits / EC2-VPC Elastic IPs).
+* **Check for number of free VPC EIPs** and if necessary, request EC2-VPC Elastic IPs limit increase via AWS support.
+* If you intend to use **AWS SES** as your smtp service, please request appropriate SES sending limit rate via AWS support.
 
 #### Get your AWS keys
 
@@ -82,7 +83,7 @@ During AWS Configuration you obtained AWS keys:
     ~/.ssh/bosh.pem
 ```
 #### Edit variable file
-Generate a secure password for CF admin account, write it down. Using a text editor (in the examples we will use vi) edit the **terraform.tfvars** file. Fill **aws_access_key**, **aws_secret_key**, **aws_key_path** and **aws_key_name** (AWS-downloaded private ssh key), **aws_region** (AWS deployment region), also set up your future CF admin password **cf_admin_pass**, as well as appropriate **deployment size**. Note that cf_admin_pass should not contain special characters due to the limitations of CloudFoundry, please use characters [0-9A-Za-z].
+Generate a secure password for CF admin account, write it down. Using a text editor (in the examples we will use vi) edit the **terraform.tfvars** file. Fill **aws_access_key**, **aws_secret_key**, **aws_key_path** and **aws_key_name** (AWS-downloaded private ssh key), **aws_region** (AWS deployment region), also set up your future CF admin password **cf_admin_pass**, as well as appropriate **deployment_size**. Note that cf_admin_pass should not contain special characters due to the limitations of CloudFoundry, please use characters [0-9A-Za-z].
 
 ```bash
     $ vi terraform.tfvars
