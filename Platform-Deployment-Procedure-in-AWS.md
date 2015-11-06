@@ -6,7 +6,7 @@
 
 * You should create an AWS account (or AWS user) that has never been used before. The account/user needs to be capable of manipulating AWS EC2/S3/Route 53 resources.
 * **Request region EC2 instance limit increase** via AWS support (default: 20, required as described in [[Pricing Matrix for AWS Deployments]] + 10 more needed for deployment process).
-* **Check for number of free VPC EIPs** and if necessary, request limit increase in AWS console (EC2 / Limits / EC2-VPC Elastic IPs)
+* **Check for number of free VPC EIPs** and if necessary, request limit increase in AWS console (EC2 / Limits / EC2-VPC Elastic IPs).
 
 #### Get your AWS keys
 
