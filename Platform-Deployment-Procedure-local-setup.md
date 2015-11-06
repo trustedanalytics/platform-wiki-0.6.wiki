@@ -90,5 +90,6 @@ create your local ~/.gitconfig file with content:
     insteadOf = git://
 [url "https://github.com/"] 
     insteadOf = git@github.com:
-
+[url "https://github.com/"] 
+    insteadOf = ssh://git@github.com/
 ```
