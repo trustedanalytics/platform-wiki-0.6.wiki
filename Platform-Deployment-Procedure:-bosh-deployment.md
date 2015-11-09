@@ -74,6 +74,9 @@ Update the maximum amount of memory to 30 GB:
 ```
 
 #### Add UAA clients
+
+Generate a secure password for **atk_client_pass**. Note that this password should not contain special characters due to the limitations of CloudFoundry, please use characters [0-9A-Za-z].
+
 ```bash
     $ uaac target https://uaa.<cf_api_id>.xip.io/ --skip-ssl-validation
     $ uaac token client get admin -s <uaac_admin_client_secret>
@@ -81,7 +84,7 @@ Update the maximum amount of memory to 30 GB:
       --scope cloud_controller.read,cloud_controller.write,cloud_controller_service_permissions.read,openid \
       --authorized_grant_types authorization_code,password,refresh_token,client_credentials  \
       --redirect_uri http://atkdash.<cf_api_id>.xip.io/managed/auth/cloudfoundry/callback \
-      --authorities uaa.none -s <uaac_admin_client_secret>
+      --authorities uaa.none -s <atk_client_pass>
     $ uaac client update developer_console \
       --scope cloud_controller.admin,cloud_controller.read,cloud_controller.write,console.admin,doppler.firehose,openid,password.write,scim.read,scim.userids,scim.write \
       --authorized_grant_types authorization_code,client_credentials,refresh_token \
