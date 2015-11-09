@@ -66,6 +66,10 @@ Login to Cloud Foundry using admin account and create organization and space
     $ cf create-space <space_name>
     $ cf target -s <space_name>
 ```
+If your smtp server which you plan to use for sending e-mail messages in applications is located in one of private IP address ranges (A: 10.0.0.0/8, B: 172.16.0.0/12 or C: 192.168.0.0/16) please create an additional security group in Cloudfoundry, in below example we have two mailservers (10.0.0.1 and 192.168.0.2) and both are using TCP port 25
+```bash
+   $ cf create-security-group smtp <(echo '[{"destination":"10.0.0.1/32","ports":"25","protocol":"tcp"},{"destination":"192.168.0.2/32","ports":"25","protocol":"tcp"}]')
+```
 
 #### Update default quota
 Update the maximum amount of memory to 30 GB:
