@@ -27,7 +27,7 @@ Locate path `meta` and fill the following section with your own values:
     senderEmail: support@domain.com
     senderName: Domain
 ```
-Generate a secure password for uaac_admin_client_secret. 
+Generate a secure password for **uaac_admin_client_secret** and note it down. 
 Locate path `meta` and set generated password to `secret`. Note that this password should not contain special characters due to the limitations of CloudFoundry, please use characters [0-9A-Za-z].
 ```YAML
 ...
@@ -75,7 +75,7 @@ Update the maximum amount of memory to 30 GB:
 
 #### Add UAA clients
 
-Generate a secure password for **atk_client_pass**. Note that this password should not contain special characters due to the limitations of CloudFoundry, please use characters [0-9A-Za-z].
+Generate a secure password for **atk_client_pass** and note it down. This password should not contain special characters due to the limitations of CloudFoundry, please use characters [0-9A-Za-z].
 
 ```bash
     $ uaac target https://uaa.<cf_api_id>.xip.io/ --skip-ssl-validation
