@@ -119,7 +119,8 @@ If you do not have access to a remote artifacts repository and cannot download a
     Grzegorz Świrski <grzegorz.swirski@intel.com>
     Andrzej Joskowski <andrzej.joskowski@intel.com>
 
-
+If you prefer to build TAP from sources instead, please refer to instructions in [this document](https://github.com/trustedanalytics/platform-wiki/wiki/Build-platform-from-sources).
+ 
 Next, clone two repos:
 ```bash
 git@github.com:trustedanalytics/cloudfoundry-mkappstack.git
