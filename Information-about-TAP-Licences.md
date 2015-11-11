@@ -8,4 +8,4 @@ TAP supports popular development environments, such as iPython Notebook and RStu
 
 TAP can be deployed on AWS and OpenStack.  For more information on Mirantis OpenStack, see [[Mirantis|https://www.mirantis.com/products/mirantis-openstack-software/]].  For more information on Red Hat OpenStack, see [[Red Hat|https://www.redhat.com/en/insights/openstack]].
 
-TAP offers integration with many popular big data analytics tools and services, such as [[H2O|http://h2o.ai/]] and Arcadia, so users can access them on the TAP platform.  TAP does not distribute nor install these tools.  For more information on these tools and services, please contact their respective providers.
+TAP offers integration with many popular big data analytics tools and services, such as [[H2O|http://h2o.ai/]] and [[Arcadia|http://www.arcadiadata.com/]], so users can access them on the TAP platform.  TAP does not distribute nor install these tools.  For more information on these tools and services, please contact their respective providers.
