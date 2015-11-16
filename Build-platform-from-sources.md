@@ -15,14 +15,21 @@
 * Download and compile all dependent libraries from `org.trustedanalytics` group:
  * they can be identified by `groupId` field in `pom.xml` in `project/dependencies/dependency/` section. 
  * the commit with desired version of the dependency (`version` field in `project/dependencies/dependency/` section) can be identified in the same way as other Java projects' versions (`git log -S"<release_version>"`).
- * install the dependency in local artifacts repository using command `mvn clean install`
-* Run tests with command: `mvn clean verify`
-* Compile the application with command: `mvn clean package`
+ * install the dependency in local artifacts repository using command `mvn install`
+* Run tests with command: `mvn verify`
+* Compile the application with command: `mvn package`
 * Prepare zip artifact with command: `zip -r <artifact_name>.zip . -i target/<artifact_name>-<version>.jar manifest.yml`
 
-### Python projects
+### Python projects (Data Catalog)
 * Verify that the checkouted commit points to the desired, release application version - version value can be found in `manifest.yml` file in `VERSION` field.
-* Run tests with command: `tox`
+* Run tests with command: `tox -r`
+* Download Python dependencies with commands:
+```
+set -e
+mkdir -p vendor/
+pip install --download vendor/ -r requirements-normal.txt
+pip install --download vendor/ -r requirements-native.txt --no-use-wheel
+```
 * Prepare zip artifact with command: `zip -r <artifact_name>.zip vendor/ data_catalog/ manifest.yml requirements.txt runtime.txt`
 
 ### Node.js projects
