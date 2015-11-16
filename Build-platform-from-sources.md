@@ -28,9 +28,9 @@
 ### Node.js projects
 * Verify that the checkouted commit points to the desired, release application version - version value can be found in `package.json` file in `version` field.
 * Install Node dependencies with command: `npm install`
+* Compile UI and run tests with command: `./node_modules/gulp/bin/gulp.js`
 * Clean up unnecessary dependencies with command: `rm -rf node_modules bower_components .cfignore`
 * Install production dependencies with command: `npm install --production`
-* Run tests with command: `./node_modules/gulp/bin/gulp.js`
 * Prepare zip artifact with command: `zip -r <artifact_name>.zip .`
 
 ### Go projects
