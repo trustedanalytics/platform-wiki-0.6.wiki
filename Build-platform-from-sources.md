@@ -25,7 +25,6 @@
 * Run tests with command: `tox -r`
 * Download Python dependencies with commands:
 ```
-set -e
 mkdir -p vendor/
 pip install --download vendor/ -r requirements-normal.txt
 pip install --download vendor/ -r requirements-native.txt --no-use-wheel
@@ -46,7 +45,6 @@ pip install --download vendor/ -r requirements-native.txt --no-use-wheel
 * Run tests with command: `godep go test`
 * Prepare zip artifact with commands:
 ```
-set -e
 find . -type f -name '*_test.go' -delete
 find . -type f -name '*-mock.go' -delete
 zip -r -q <artifact_name>.zip *
