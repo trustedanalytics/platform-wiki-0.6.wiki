@@ -31,7 +31,7 @@ pip install --download vendor/ -r requirements-native.txt --no-use-wheel
 ```
 * Prepare zip artifact with command: `zip -r <artifact_name>.zip vendor/ data_catalog/ manifest.yml requirements.txt runtime.txt`
 
-### Node.js projects
+### Node.js projects (Console)
 * Verify that the checkouted commit points to the desired, release application version - version value can be found in `package.json` file in `version` field.
 * Install Node dependencies with command: `npm install`
 * Compile UI and run tests with command: `./node_modules/gulp/bin/gulp.js`
