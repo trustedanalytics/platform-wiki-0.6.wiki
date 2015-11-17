@@ -120,64 +120,21 @@ If you do not have access to a remote artifacts repository and cannot download a
     Andrzej Joskowski <andrzej.joskowski@intel.com>
 
 If you prefer to build TAP from sources instead, please refer to instructions in [this document](https://github.com/trustedanalytics/platform-wiki/wiki/Build-platform-from-sources).
- 
-Next, clone two repos:
-```bash
-git@github.com:trustedanalytics/cloudfoundry-mkappstack.git
-git@github.com:trustedanalytics/platform-appstack.git
-```
 
 Next step is filling the data in Cloud Foundry platform definition files, which provide necessary data for deployment process.
 
-Please, follow instructions in [Platform Appstack](https://github.com/trustedanalytics/platform-appstack) 
+Download latest release versions of [platform-appstack](https://github.com/trustedanalytics/platform-appstack/releases/latest) and [cloudfoundry-mkappstack](https://github.com/trustedanalytics/cloudfoundry-mkappstack/releases/latest).
 
-Make sure that you copied necessary files from your platform-appstack directory to cloudfoundry-mkappstack directory as described in [Platform Appstack](https://github.com/trustedanalytics/platform-appstack) Readme.
+Please, follow instructions in [platform-appstack](https://github.com/trustedanalytics/platform-appstack) Readme.
 
-Go to cloudfoundry-mkappstack directory and copy templates
-```bash
-cd cloudfoundry-mkappstack
-cp appstack.mk.tmpl appstack.mk
-cp secret.mk.tmpl secret.mk
-```
-Enter your environment information to secret.mk. Edit cloudfoundry api endpoint, user, password, org & space.
+Make sure that you copied necessary files from your platform-appstack directory to cloudfoundry-mkappstack directory as described in [platform-appstack](https://github.com/trustedanalytics/platform-appstack) Readme.
 
-When you are using cloudfoundry-mkappstack to deploy platform, the path to the artifacts must be set. 
-Open appstack.mk file and set artifact_pfx:
-```
-artifact_pfx = file://<artifacts_directory>
-```
-For example if your artifacts are stored in `/tmp/PACKAGES` directory, your artifact_pfx should be set to:
-```
-artifact_pfx = file:///tmp/PACKAGES (remember about "file://" prefix!)
-```
+Follow instructions in [cloudfoundry-mkappstack](https://github.com/trustedanalytics/cloudfoundry-mkappstack) ("Platform Deployment" section of the Readme).
 
-Fields afcturl and stack_mflist depend on whether your zipped artifact file names contain versions or not.
-Please, check the names format of zipped artifacts in artifacts directory.
-
-If they contain versions and are in the following format:
-`<appname>-<version>.zip` (for example: `app-launcher-helper-0.4.5.zip`) 
-  * in appstack.mk set the following afcturl:
-```
-afcturl = $(artifact_pfx)/$(appname)-$(appver).zip
-```
-  * in appstack.mk set the following stack_mflist:
-```
-stack_mflist = versions.yml settings.yml appstack.yml
-```
-
-If they do not contain version and are in the following format:
-`<appname>.zip` (For example: `app-launcher-helper.zip`) 
-  * in appstack.mk set following afcturl:
-```
-afcturl = $(artifact_pfx)/$(appname).zip
-```
-  * in appstack.mk set the following stack_mflist:
-```
-stack_mflist = settings.yml appstack.yml
-```
 Uncomment proxy and noproxy and put correct proxy values there.
 
 Now you are ready to deploy whole platform:
+
 ```bash
 export GODEBUG=netdns=cgo
 cf api --unset
