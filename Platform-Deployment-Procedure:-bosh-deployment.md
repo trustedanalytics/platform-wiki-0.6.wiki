@@ -124,7 +124,7 @@ If you prefer to build TAP from sources instead, please refer to instructions in
 Next step is filling the data in Cloud Foundry platform definition files, which provide necessary data for deployment process.
 
 * Download latest release versions of [platform-appstack](https://github.com/trustedanalytics/platform-appstack/releases/latest) (both source code package in `.zip` or `.tar.gz` format and `versions.yml` file) and [cloudfoundry-mkappstack](https://github.com/trustedanalytics/cloudfoundry-mkappstack/releases/latest) (source code package in `.zip` or `tar.gz` format).
-* Unpack sources. For `.zip` format run: `unzip <source_package_name>.zip. For `.tar.gz` format run: `tar -xvzf <source_package_name>`.
+* Unpack sources. For `.zip` format run: `unzip <source_package_name>.zip`. For `.tar.gz` format run: `tar -xvzf <source_package_name>`.
 * Move downloaded `versions.yml` file to the unpacked platform-appstack source code directory.
 * Follow instructions in [platform-appstack](https://github.com/trustedanalytics/platform-appstack) Readme. Make sure that you copied necessary files from your platform-appstack directory to cloudfoundry-mkappstack directory as described in [platform-appstack](https://github.com/trustedanalytics/platform-appstack) Readme.
 * Follow instructions in [cloudfoundry-mkappstack](https://github.com/trustedanalytics/cloudfoundry-mkappstack) ("Platform Deployment" section of the Readme).
