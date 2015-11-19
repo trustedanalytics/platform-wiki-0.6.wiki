@@ -1,6 +1,6 @@
 Here you will find a description, how to set up a simple demo application by using some of the platform features. 
 
-![](wikiImages/SpaceShuttle.png)
+![](wikiImages/Streaming_App.png)
 
 Download applications [space-shuttle-demo](https://github.com/trustedanalytics/space-shuttle-demo) and [gateway](https://github.com/trustedanalytics/gateway) from Github.
 <p>Use the following command to set your API endpoint, then log on:
