@@ -1,0 +1,79 @@
+Beta version.
+
+# Bare-metal mixed installation
+Due to performance reasons, part of CDH cluster will be deployed on physical hosts: cdh workers and masters.  
+Rest of env will be deployed on OpenStack.  
+As the result, env needs additional four floating IP.   
+
+## Prerequisites
+Please follow requirements from https://github.com/trustedanalytics/platform-wiki/wiki/Platform-Deployment-on-OpenStack
+
+### Preparations specific for bare-metal hosts
+
+ * Install latest CentOS 6.x86_64 on 6 hosts (default layout: 3 workers + 3 masters)
+ * Make sure you have sufficient amount of memory and disk space:
+  * hdd: 100GB root, 2x >=70GB for data (depends on specific usage)
+  * ram: >=16GB 
+ * Configure 2 paths for data:
+  * should be separate mountpoints for better performance
+  * if not, may be any dir, but separate for each datapath
+ * Check network connectivity between hosts
+ * Setup working dns and ntp
+  * Format with ext3 and mount datapaths (add to /etc/fstab as well)
+  * disable firewall on hosts
+ * create 'centos' user and add deployment ssh keys to /home/centos/.ssh/authorized_keys 
+ * verify, that you can login as centos user with given ssh key
+ * add user centos to sudo without password using visudo command:
+```        centos ALL=(ALL) NOPASSWD: ALL```
+
+## Changes in deployment
+
+There will be a few changes in general deployment procedure, but base will remain the same.
+For now we don't have fully automated install.
+
+> After ```make update```
+
+* Set number of workers and masters to 0 in terraform.tfvars  
+```worker_size=0 # set worker size you want to have for cloudera```  
+```master_size=0 # set master size you want to have for cloudera```   
+* edit platform-ansible/bin/run_ansible.sh and comment out last line with exec:   
+``` #exec ansible-playbook site.yml -v -i inventory/cdh -f 20 -s```   
+
+> Now you can safetly run rest of deployment starting with ```make apply```.  
+
+> When ```make apply``` is finished you can perform next changes in parallel.  
+
+* Add floating IP in OpenStack to instances: 
+ * all consul masters
+ * cdh-manager
+* Login to cdh-launcher host (IP can be found in Horizon) as centos user using ssh key defined in terraform
+* Follow instructions from README-CUSTOM_INSTALL.txt on cdh-launcher
+ * Set proper options at defaults/cdh.yml:
+  * data paths (configured on bare-metal hosts)
+ * Check other default settins (as proxy, etc) in defaults/*.yml
+ * Fill up inventory/cdh with your hosts. Use floating IP for openstack instances (cdh-manager, consul)
+* Launch bin/bare_metal_install.sh (screen or tmux would help to keep session alive)
+
+> Now Cloudera should be installed in next 1-2h (depends on hosts/network performance)
+
+* Modify Security Groups in OpenStack: 
+ * open access from bare-metal IP class to all already configured SG
+
+> After finished ```make provision```  
+
+* Modify CF Security Group
+ * execute from bastion:  
+``` cf security-group public_networks```  
+ * paste output JSON into the new file, and add custom rule as the last one, ie:  
+` {
+			"destination": "10.54.0.0/16",
+			"protocol": "all"
+   }
+`
+ * apply SG update with:  
+``` cf update-security-group public_networks <YOUR FILENAME HERE>```  
+
+> Now you are ready to perform next steps from "Set up bosh deployment" section".
+
+
+
