@@ -60,7 +60,8 @@ For now we don't have fully automated install.
  * open access from bare-metal IP class to all already configured SG
  * open access from all (0.0.0.0/0) to CDH-* SG
 
-> After finished ```make provision```  
+> Now you are ready to run ```make provision``` and perform next steps from "Set up bosh deployment" section".
+After that:  
 
 * Modify CF Security Group
  * execute from bastion:  
@@ -74,7 +75,7 @@ For now we don't have fully automated install.
  * apply SG update with:  
 ``` cf update-security-group public_networks <YOUR FILENAME HERE>```  
 
-> Now you are ready to perform next steps from "Set up bosh deployment" section".
+
 
 
 
