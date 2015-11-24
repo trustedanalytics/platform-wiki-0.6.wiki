@@ -58,6 +58,7 @@ For now we don't have fully automated install.
 
 * Modify Security Groups in OpenStack: 
  * open access from bare-metal IP class to all already configured SG
+ * open access from all (0.0.0.0/0) to CDH-* SG
 
 > After finished ```make provision```  
 
