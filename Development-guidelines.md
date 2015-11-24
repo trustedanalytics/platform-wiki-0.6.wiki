@@ -40,11 +40,6 @@ PyCharm generates stubs for those types of docstrings. It is enough to type """ 
 * Use meaningful asserts rather than "assertThat(result, is(expected))", and write good assert messages
 * Do not use field injection - inject into constructor instead, so there will be no need to mock private fields etc.
 
-## Swagger
-Swagger is a simple but powerful representation of your RESTful API.
-Look for http:/[app.address]/sdoc.jsp to see app endpoints.
-Hint: If your want to enable swagger for your app, avoid using swagger with spring-boot and jetty, it might not work. Use tomcat instead. 
-
 ## License Maven Plugin and pre-commit git hooks
 License Maven Plugin is a commandline tool which allow us to change both the style and content of license headers in our sources files.  
 If you are working on java projects there should be a `pom.xml` file in the root directory. In that case you can simply use the tool from terminal:
