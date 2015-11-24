@@ -28,8 +28,20 @@ cf api --unset
 make deploy
 ```
 
-## Upgrade (TBD)
+## Upgrade
 Works the almost the same as deploying on a clean environment, but some precautions are necessary.
 
 ### Backup
-The services in a running environment may have 
+TAP applications that have been running in the environment for some time may hold important data and should be backed up before an upgrade.
+
+You need to backup:
+* Data Catalog entries according to [this](https://github.com/trustedanalytics/data-catalog/blob/master/tools/ELASTIC_MIGRATE_README.md)
+* User Management and Data Acquisition (DAS) Redis stores (TODO)
+
+### Broker upgrade risk
+No service instances are recreated.
+Even when you update a broker, the existing instances won't be touched.
+If an app is updated (switched to a version with newer code) then it gets the same service instances the old app had.
+
+Let's say a new version of the application needs features found in instance created from a newer broker (that will also be deployed during the upgrade). The app will still have the service instance created by the older broker and errors may ensue.
+
