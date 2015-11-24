@@ -3,8 +3,10 @@
 
 > We constantly strive to make TAP deployment easier and more resilient to physical environment differences. Currently, TAP validated prerequisites include:
 
-* Kilo (RedHat) or Juno (Mirantis 6.0) OpenStack
-    * Mirantis 6.0 ships with Openstack 2014.2.1, which requires [workarounds](https://github.com/trustedanalytics/platform-wiki/wiki/Mirantis-OpenStack-Deployment#manual-steps)
+* Supported OpenStack versions
+    * Mirantis 6.0. It ships with Openstack Juno v. 2014.2.1, which requires [workarounds]
+    * RedHat Openstack distribution based on Kilo v. 2015.1.1 
+(https://github.com/trustedanalytics/platform-wiki/wiki/Mirantis-OpenStack-Deployment#manual-steps)
 * Tenant with at least: 128vCPU, 256GB RAM, 2TB for Root, 2TB for Volumes
 * Networking (neutron) configured with dedicated 4 floating IPs (not limited to random DHCP)
     * 4 NICs per machine are needed with GRE networking
