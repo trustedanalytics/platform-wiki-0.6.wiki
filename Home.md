@@ -24,6 +24,7 @@
 * Infrastructure and Platform Deployment
   - [[Platform Deployment Procedure in AWS]]
   - [[Platform Deployment on OpenStack]]
+  - [[Platform applications' deployment/upgrade]]
   - [[ATK deployment procedure using app launching service broker]]
   - [[ATK deployment procedure using app launching service broker and buildpack]]
   - [[Vagrant and Ansible Test Scripts]]
