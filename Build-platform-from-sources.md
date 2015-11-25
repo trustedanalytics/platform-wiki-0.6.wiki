@@ -52,7 +52,7 @@ Perform the steps described below for each application listed in `versions.yml`.
 
 * Execute:
   ```
-  git grep '<version>version_number_from_versions.yml</version>' $(git rev-list --all)
+  git grep '<version>version_from_pom.xml</version>' $(git rev-list --all)
   ```
 
   For example:
