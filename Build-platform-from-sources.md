@@ -12,7 +12,7 @@
 
     | Name in `versions.yml` |        Repository name       |
     |------------------------|:----------------------------:|
-    | gateway                | gateway-broker               |
+    | gateway-broker         | gateway                      |
     | atk-broker             | app-launching-service-broker |
     | hdfs-downloader        | downloader                   |
     | metadataparser         | metadata-parser              |
@@ -25,11 +25,25 @@
         * kafka-broker
         * zookeeper-wssb-broker
 
-    * The following projects are written in Go language and should be cloned using command `go get github.com/trustedanalytics/<repository_name>`:
+    * The following projects are written in Go language and should be cloned using command:
+      ```
+      go get github.com/trustedanalytics/<repository_name>
+      ```
         * worlds-simplest-service-broker
         * gateway
         * app-launching-service-broker
         * app-launcher-helper
+
+1.    Create a new directory where you will keep the sources of Java projects` dependencies:
+
+      ```
+      mkdir ./trustedanalytics_dependencies
+      ```
+
+1.    Navigate to the `trustedanalytics_dependencies` directory and clone `trustedanalytics-cloud-parent`:
+      ```
+      git clone git@github.com:trustedanalytics/trustedanalytics-cloud-parent.git
+      ```
 
 Perform the steps described below for each application listed in `versions.yml`. From this point, steps to be taken depend on the language in which each application was written. In case of difficulties, please refer to the particular project's Readme file.
 
@@ -46,7 +60,7 @@ Perform the steps described below for each application listed in `versions.yml`.
   git grep '<version>0.4.2</version>' $(git rev-list --all)
   ```
 
-  This will print commit SHA that points to a desired version of the application.
+  This will print commit SHA that points to the desired version of the application.
 
   _Note:_
 If there is more than one commit found:
@@ -54,20 +68,64 @@ If there is more than one commit found:
     * If there is more than one commit pointing to the same, release version of the application (this should happen rarely) check which one of them passes integration and unit tests. To find out how to run tests in each project - read sections below.
     * If more than one of them passes the tests - choose the eldest one.
 
-* Checkout to the selected commit with:
+* Checkout to the selected commit:
   ```
   git checkout <commit_sha>
   ```
-* Download and compile all dependent libraries from `org.trustedanalytics` group:
- * they can be identified by `groupId` field in `pom.xml` in `project/dependencies/dependency/` section. 
- * the commit with desired version of the dependency (`version` field in `project/dependencies/dependency/` section) can be identified in the same way as other Java projects' versions.
- * install the dependency in local artifacts repository using command `mvn install`
+* Open `pom.xml` file
 
-* Run tests with command: `mvn verify`
+* Check version of `trustedanalytics-cloud-parent` (it can be found in `project/parent/version` field)
 
-* Compile the application with command: `mvn package`
+* If you haven't installed this particular version of `trustedanalytics-cloud-parent`:
+  * Navigate to `trustedanalytics_dependencies/trustedanalytics-cloud-parent` directory
+  * Find the commit pointing to the desired version of `trustedanalytics-cloud-parent`. It can be identified in the same way as other Java projects' versions ( `git grep '<version>version_number_from_versions.yml</version>' $(git rev-list --all)` ).
 
-* Prepare zip artifact with command: `zip -r <artifact_name>.zip . -i target/<artifact_name>-<version>.jar manifest.yml`
+   * Checkout to the selected commit:
+     ```
+     git checkout <commit_sha>
+     ```
+
+   * Install the desired version of `trustedanalytics-cloud-parent` in local artifacts repository:
+     ```
+     mvn install
+     ```
+
+* Navigate back to the current Java project's directory and open `pom.xml` file
+
+* Find dependencies from `org.trustedanalytics` group. They can be identified by `groupId` field in `pom.xml` in `project/dependencies/dependency/` section. For each such dependency:
+ * Navigate to the `trustedanalytics_dependencies` directory
+
+ * If you haven't cloned the dependency before, clone it:
+   ```
+   git clone git@github.com:trustedanalytics/<dependency_name>
+   ``` 
+
+ * Find the commit which points to the desired version of the dependency (`version` field in `project/dependencies/dependency/` section). It can be identified in the same way as other Java projects' versions ( `git grep '<version>version_number_from_versions.yml</version>' $(git rev-list --all)` ).
+
+ * Checkout to the selected commit:
+   ```
+   git checkout <commit_sha>
+   ```
+
+ * Install the dependency in local artifacts repository:
+   ```
+   mvn install
+   ```
+
+* Now all the required dependencies from `org.trustedanalytics` group should be available in your local artifacts repository (`~/.m2/repositories` by default). Navigate to the project`s directory and run tests:
+  ```
+  mvn verify
+  ```
+
+* Build the application:
+  ```
+  mvn package
+  ```
+
+* Prepare zip artifact:
+  ```
+  zip -r <artifact_name>.zip . -i target/<artifact_name>-<version>.jar manifest.yml
+  ```
 
 ### Python projects (Data Catalog)
 * Navigate to the project's directory.
@@ -82,7 +140,7 @@ If there is more than one commit found:
   git grep 'VERSION: "0.4.2"' $(git rev-list --all)
   ```
 
-  This will print commit SHA that points to a desired version of the application.
+  This will print commit SHA that points to the desired version of the application.
 
   _Note:_
 If there is more than one commit found:
@@ -90,22 +148,25 @@ If there is more than one commit found:
     * If there is more than one commit pointing to the same, release version of the application (this should happen rarely) check which one of them passes integration and unit tests. To find out how to run tests in each project - read sections below.
     * If more than one of them passes the tests - choose the eldest one.
 
-* Checkout to the selected commit with:
+* Checkout to the selected commit:
   ```
   git checkout <commit_sha>
   ```
 
-* Run tests with command:
+* Run tests:
   ```
   tox -r
   ```
-* Download Python dependencies with commands:
+* Download Python dependencies:
 ```
 mkdir -p vendor/
 pip install --download vendor/ -r requirements-normal.txt
 pip install --download vendor/ -r requirements-native.txt --no-use-wheel
 ```
-* Prepare zip artifact with command: `zip -r <artifact_name>.zip vendor/ data_catalog/ manifest.yml requirements.txt runtime.txt`
+* Prepare zip artifact:
+  ```
+  zip -r <artifact_name>.zip vendor/ data_catalog/ manifest.yml requirements.txt runtime.txt
+  ```
 
 ### Node.js projects (Console)
 * Navigate to the project's directory.
@@ -120,7 +181,7 @@ pip install --download vendor/ -r requirements-native.txt --no-use-wheel
   git grep '"version": "0.4.2"' $(git rev-list --all)
   ```
 
-  This will print commit SHA that points to a desired version of the application.
+  This will print commit SHA that points to the desired version of the application.
 
   _Note:_
 If there is more than one commit found:
@@ -128,28 +189,32 @@ If there is more than one commit found:
     * If there is more than one commit pointing to the same, release version of the application (this should happen rarely) check which one of them passes integration and unit tests. To find out how to run tests in each project - read sections below.
     * If more than one of them passes the tests - choose the eldest one.
 
-* Checkout to the selected commit with:
+* Checkout to the selected commit:
   ```
   git checkout <commit_sha>
   ```
 
-* Install Node dependencies with command:
+* Install Node dependencies:
   ```
   npm install
   ```
-* Compile UI and run tests with command:
+
+* Compile UI and run tests:
   ```
   ./node_modules/gulp/bin/gulp.js
   ```
-* Clean up unnecessary dependencies with command:
+
+* Clean up unnecessary dependencies:
   ```
   rm -rf node_modules bower_components .cfignore
   ```
-* Install production dependencies with command:
+
+* Install production dependencies:
   ```
   npm install --production
   ```
-* Prepare zip artifact with command:
+
+* Prepare zip artifact:
   ```
   zip -r <artifact_name>.zip .
   ```
@@ -167,7 +232,7 @@ If there is more than one commit found:
   git grep 'VERSION: "0.4.2"' $(git rev-list --all)
   ```
 
-  This will print commit SHA that points to a desired version of the application.
+  This will print commit SHA that points to the desired version of the application.
 
   _Note:_
 If there is more than one commit found:
@@ -175,14 +240,22 @@ If there is more than one commit found:
     * If there is more than one commit pointing to the same, release version of the application (this should happen rarely) check which one of them passes integration and unit tests. To find out how to run tests in each project - read sections below.
     * If more than one of them passes the tests - choose the eldest one.
 
-* Checkout to the selected commit with:
+* Checkout to the selected commit:
   ```
   git checkout <commit_sha>
   ```
 
-* Build project with command: `godep go build`
-* Run tests with command: `godep go test`
-* Prepare zip artifact with commands:
+* Build project:
+  ```
+  godep go build
+  ```
+
+* Run tests:
+  ```
+  godep go test
+  ```
+
+* Prepare zip artifact:
 ```
 find . -type f -name '*_test.go' -delete
 find . -type f -name '*-mock.go' -delete
