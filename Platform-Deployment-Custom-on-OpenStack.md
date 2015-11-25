@@ -60,8 +60,7 @@ For now we don't have fully automated install.
  * open access from bare-metal IP class to all already configured SG
  * open access from all (0.0.0.0/0) to CDH-* SG
 
-> Now you are ready to run ```make provision``` and perform next steps from "Set up bosh deployment" section".
-After that:  
+> Now you are ready to run ```make provision``` and perform next steps from "Set up bosh deployment" section" to the point where Apps will be pushed. BEFORE pushing apps make sure CDH installation is finished, and below changes are done: 
 
 * Modify CF Security Group
  * execute from bastion:  
