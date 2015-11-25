@@ -54,7 +54,7 @@ If there is more than one commit found:
     * If there is more than one commit pointing to the same, release version of the application (this should happen rarely) check which one of them passes integration and unit tests. To find out how to run tests in each project - read sections below.
     * If more than one of them passes the tests - choose the eldest one.
 
-Checkout to the selected commit with:
+* Checkout to the selected commit with:
   ```
   git checkout <commit_sha>
   ```
@@ -90,7 +90,7 @@ If there is more than one commit found:
     * If there is more than one commit pointing to the same, release version of the application (this should happen rarely) check which one of them passes integration and unit tests. To find out how to run tests in each project - read sections below.
     * If more than one of them passes the tests - choose the eldest one.
 
-Checkout to the selected commit with:
+* Checkout to the selected commit with:
   ```
   git checkout <commit_sha>
   ```
@@ -128,7 +128,7 @@ If there is more than one commit found:
     * If there is more than one commit pointing to the same, release version of the application (this should happen rarely) check which one of them passes integration and unit tests. To find out how to run tests in each project - read sections below.
     * If more than one of them passes the tests - choose the eldest one.
 
-Checkout to the selected commit with:
+* Checkout to the selected commit with:
   ```
   git checkout <commit_sha>
   ```
@@ -175,7 +175,7 @@ If there is more than one commit found:
     * If there is more than one commit pointing to the same, release version of the application (this should happen rarely) check which one of them passes integration and unit tests. To find out how to run tests in each project - read sections below.
     * If more than one of them passes the tests - choose the eldest one.
 
-Checkout to the selected commit with:
+* Checkout to the selected commit with:
   ```
   git checkout <commit_sha>
   ```
