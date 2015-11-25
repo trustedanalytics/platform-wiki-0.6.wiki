@@ -52,7 +52,7 @@ Perform the steps described below for each application listed in `versions.yml`.
 
 * Execute:
   ```
-  git grep '<version>version_from_pom.xml</version>' $(git rev-list --all)
+  git grep '<version>version_from_versions.yml</version>' $(git rev-list --all)
   ```
 
   For example:
@@ -78,7 +78,7 @@ If there is more than one commit found:
 
 * If you haven't installed this particular version of `trustedanalytics-cloud-parent`:
   * Navigate to `trustedanalytics_dependencies/trustedanalytics-cloud-parent` directory
-  * Find the commit pointing to the desired version of `trustedanalytics-cloud-parent`. It can be identified in the same way as other Java projects' versions ( `git grep '<version>version_number_from_versions.yml</version>' $(git rev-list --all)` ).
+  * Find the commit pointing to the desired version of `trustedanalytics-cloud-parent`. It can be identified in the same way as other Java projects' versions ( `git grep '<version>version_number_from_pom.xml</version>' $(git rev-list --all)` ).
 
    * Checkout to the selected commit:
      ```
@@ -100,7 +100,7 @@ If there is more than one commit found:
    git clone git@github.com:trustedanalytics/<dependency_name>
    ``` 
 
- * Find the commit which points to the desired version of the dependency (`version` field in `project/dependencies/dependency/` section). It can be identified in the same way as other Java projects' versions ( `git grep '<version>version_number_from_versions.yml</version>' $(git rev-list --all)` ).
+ * Find the commit which points to the desired version of the dependency (`version` field in `project/dependencies/dependency/` section). It can be identified in the same way as other Java projects' versions ( `git grep '<version>version_from_pom.xml</version>' $(git rev-list --all)` ).
 
  * Checkout to the selected commit:
    ```
