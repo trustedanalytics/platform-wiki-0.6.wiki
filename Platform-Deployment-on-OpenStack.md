@@ -54,7 +54,7 @@ wget https://s3-us-west-1.amazonaws.com/openstack-images-dp2/trusty-server-cloud
 9. Go to the identity panel and create a new project.
 9. In _Project members_, add the user account you are currently using with member and admin permissions.
 9. Set all quotas in the _Quota_ tab. Minimum quotas for Trusted Analytics platform: 25 volumes, 2 TB disk size. You can set “-1” for maximum size of cluster. After creating the new project, copy the project ID and save it in any editor. You will need it later.
-9. Go to the _Identity_ panel and create a new user (for example, use _deploymentacc_ with password; e-mail address is not required) and add this user to your created project with member permissions. 
+9. Go to the _Identity_ panel and add user dedicated for this deployment to your created project with member permissions. If you don't have dedicated user, you can create a new one (for example, use _deploymentacc_ with password; e-mail address is not required).
 9. Log on to your deployment account, go to the _Project > Network > Network topology_ tab. Open Firebug (or any other tool) and select the network element. Find the ID, which should look like this: 
  
   ``` 
