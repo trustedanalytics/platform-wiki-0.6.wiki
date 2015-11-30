@@ -12,7 +12,6 @@
 
     | Name in `versions.yml` |        Repository name       |
     |------------------------|:----------------------------:|
-    | gateway-broker         | gateway                      |
     | atk-broker             | app-launching-service-broker |
     | hdfs-downloader        | downloader                   |
     | metadataparser         | metadata-parser              |
@@ -40,9 +39,10 @@
       mkdir ./trustedanalytics_dependencies
       ```
 
-1.    Navigate to the `trustedanalytics_dependencies` directory and clone `trustedanalytics-cloud-parent`:
+1.    Navigate to the `trustedanalytics_dependencies` directory and clone `trustedanalytics-cloud-parent` and `spring-project-template`:
       ```
       git clone git@github.com:trustedanalytics/trustedanalytics-cloud-parent.git
+      git clone git@github.com:trustedanalytics/spring-project-template.git
       ```
 
 Perform the steps described below for each application listed in `versions.yml`. From this point, steps to be taken depend on the language in which each application was written. In case of difficulties, please refer to the particular project's Readme file.
@@ -74,18 +74,18 @@ If there is more than one commit found:
   ```
 * Open `pom.xml` file
 
-* Check version of `trustedanalytics-cloud-parent` (it can be found in `project/parent/version` field)
+* Check version of parent pom (it can be found in `project/parent/version` field)
 
-* If you haven't installed this particular version of `trustedanalytics-cloud-parent`:
-  * Navigate to `trustedanalytics_dependencies/trustedanalytics-cloud-parent` directory
-  * Find the commit pointing to the desired version of `trustedanalytics-cloud-parent`. It can be identified in the same way as other Java projects' versions ( `git grep '<version>version_number_from_pom.xml</version>' $(git rev-list --all)` ).
+* If you haven't installed this particular version of parent pom:
+  * Navigate to the cloned parent pom directory (`trustedanalytics_dependencies/trustedanalytics-cloud-parent`or `trustedanalytics_dependencies/spring-project-template`)
+  * Find the commit pointing to the desired version of parent pom. It can be identified in the same way as other Java projects' versions ( `git grep '<version>version_number_from_pom.xml</version>' $(git rev-list --all)` ).
 
    * Checkout to the selected commit:
      ```
      git checkout <commit_sha>
      ```
 
-   * Install the desired version of `trustedanalytics-cloud-parent` in local artifacts repository:
+   * Install the desired version of parent pom in local artifacts repository:
      ```
      mvn install
      ```
@@ -153,16 +153,28 @@ If there is more than one commit found:
   git checkout <commit_sha>
   ```
 
+* Activate virtualenv:
+  ```
+  source .tox/py27/bin/activate
+  ```
+
 * Run tests:
   ```
   tox -r
   ```
+
 * Download Python dependencies:
-```
-mkdir -p vendor/
-pip install --download vendor/ -r requirements-normal.txt
-pip install --download vendor/ -r requirements-native.txt --no-use-wheel
-```
+  ```
+  mkdir -p vendor/
+  pip install --download vendor/ -r requirements-normal.txt
+  pip install --download vendor/ -r requirements-native.txt --no-use-wheel
+  ```
+
+* Deactivate virtualenv:
+  ```
+  deactivate
+  ```
+
 * Prepare zip artifact:
   ```
   zip -r <artifact_name>.zip vendor/ data_catalog/ manifest.yml requirements.txt runtime.txt
@@ -197,6 +209,11 @@ If there is more than one commit found:
 * Install Node dependencies:
   ```
   npm install
+  ```
+
+* If you don't have Firefox installed, install it:
+  ```
+  sudo apt-get install firefox
   ```
 
 * Compile UI and run tests:
@@ -250,10 +267,7 @@ If there is more than one commit found:
   godep go build
   ```
 
-* Run tests:
-  ```
-  godep go test
-  ```
+* Run tests (optional) - check particular project's Readme for detailed instructions.
 
 * Prepare zip artifact:
 ```
