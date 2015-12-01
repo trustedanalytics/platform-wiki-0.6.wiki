@@ -53,6 +53,7 @@ Machines use either Ubuntu AMI images (Cloud Foundry deployment) or RHEL 6.5 (al
 
 ### Outbound traffic
 This in the inbound traffic filter in the NAT security group on the NAT instance.
+
 | port      | type               |
 |-----------|--------------------|
 | 80/tcp    | HTTP               |
@@ -63,6 +64,7 @@ This in the inbound traffic filter in the NAT security group on the NAT instance
 
 ### Inbound traffic
 This in the inbound traffic filter in the CF security group on the haproxy instance.
+
 | port     | type                  |
 |----------|-----------------------|
 | 22/tcp   | SSH                   |
