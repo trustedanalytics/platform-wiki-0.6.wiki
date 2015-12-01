@@ -112,12 +112,6 @@ Download ATK from S3. The last known working version is:  ```https://s3.amazonaw
       timeout: 180
       instances: 1
     ```
-9. Edit _bin/rest-server.sh_. This file has two values specific to Ireland. (If you don't want to create an ATK broker in Ireland, skip this step.)
-
-    ```
-    export CC_URI=$(echo $VCAP_APPLICATION | $jq  '.application_uris[0]' | sed -e "s/$APP_NAME\.apps/http:\/\/api.run/g" | tr -d '"')
-    export UAA_URI=$(echo $VCAP_APPLICATION | $jq  '.application_uris[0]' | sed -e "s/$APP_NAME\.apps/http:\/\/uaa.run/g" | tr -d '"')
-    ```
 9. Remove '\.apps' and '.run'. After that, these lines should look like this:
 
     ```
