@@ -12,8 +12,6 @@
 
     | Name in `versions.yml` |        Repository name       |
     |------------------------|:----------------------------:|
-    | atk-broker             | app-launching-service-broker |
-    | gateway-broker         | app-launching-service-broker |
     | hdfs-downloader        | downloader                   |
     | metadataparser         | metadata-parser              |
     | das                    | data-acquisition             |
@@ -24,6 +22,9 @@
         * cdh-broker
         * kafka-broker
         * zookeeper-wssb-broker
+    * Clone [app-launching-service-broker] (https://github.com/trustedanalytics/app-launching-service-broker) instead of the following brokers:
+        * atk-broker
+        * gateway-broker
 
     * The following projects are written in Go language and should be cloned using command:
       ```
