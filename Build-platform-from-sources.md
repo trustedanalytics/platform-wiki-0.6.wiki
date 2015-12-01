@@ -13,6 +13,7 @@
     | Name in `versions.yml` |        Repository name       |
     |------------------------|:----------------------------:|
     | atk-broker             | app-launching-service-broker |
+    | gateway-broker         | app-launching-service-broker |
     | hdfs-downloader        | downloader                   |
     | metadataparser         | metadata-parser              |
     | das                    | data-acquisition             |
