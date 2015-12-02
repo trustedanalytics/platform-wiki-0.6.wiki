@@ -1,7 +1,7 @@
 ## Deployment on clean environment
 Before next step make sure that you have set up the platform according to [[Platform Deployment Procedure in AWS]] or [[Platform Deployment on OpenStack]] and then installed all required components mentioned in [[Development Environment Setup]].
 
-If you do not have access to a remote artifacts repository and cannot download artifacts package, please contact one of the TAP developers listed below who will provide it.
+If you do not have access to a remote artifacts repository and cannot download artifacts package, please contact one of the TAP developers listed below who will provide it (recommended solution).
 
     Marko Łaboszczak <marko.laboszczak@intel.com>
     Michał Bultrowicz <michal.bultrowicz@intel.com>
