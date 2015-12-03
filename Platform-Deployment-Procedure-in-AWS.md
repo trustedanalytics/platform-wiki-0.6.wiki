@@ -1,4 +1,4 @@
-> [Wiki](Home) ▸ **Platform Deployment in AWS**
+> [Wiki Home](Home) ▸ **Platform Deployment in AWS**
 
 ## Prerequisites
 
