@@ -2,21 +2,18 @@ This is a user journey and guide for Getting Started with Trusted Analytics Plat
 
 ## Installation and administration
 * [Infrastructure and platform deployment](Platform-Deployment-Procedure-in-AWS)
-* [Creating user accounts](Onboarding)
+* [Creating a user account](Onboarding)
 * [Inviting users to a TAP instance](User-Management)
 * [Managing users and spaces](How-to-Manage-Organizations-and-Spaces)
 
-## App deployment and configuration
-* [Downloading tools](Development-environment-setup)
-* [Clone/deploy your first app](Deploying-Your-First-App#sample-application)
-* [CF CLI to instance](Deploying-Your-First-App#pushing-the-app)
-* [Bind app to service](Deploying-Your-First-App#binding-a-service)
-* [Restage to show persistent data](Deploying-Your-First-App#binding-a-service)
+## Application deployment and configuration
+* [Development Environment Setup](Development-environment-setup)
+* [Clone/deploy your first application](Deploying-Your-First-App)
 
 ## Working with data in TAP
-* [Work with data sets](Data-Acquisition)
+* [Working with data sets](Data-Acquisition)
 * [Ingesting data through TAP and Kafka](https://github.com/trustedanalytics/ingestion-ws-kafka-hdfs)
-* [Pulling data into app from hdfs](https://github.com/trustedanalytics/dataset-reader-sample)
+* [Pulling data from HDFS](https://github.com/trustedanalytics/dataset-reader-sample)
 
 ## [Working with data in the toolkit](ATK-Overview)
 * For a full description of the analytics API look at the [TAP ATK API Documentation](http://trustedanalytics.github.io/atk/)
