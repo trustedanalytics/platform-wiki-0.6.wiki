@@ -68,7 +68,7 @@ Login to Cloud Foundry using admin account and create organization and space
 ```
 If your smtp server which you plan to use for sending e-mail messages in applications is located in one of private IP address ranges (A: 10.0.0.0/8, B: 172.16.0.0/12 or C: 192.168.0.0/16) please create an additional security group in Cloudfoundry, in below example we have two mailservers (10.0.0.1 and 192.168.0.2) and both are using TCP port 25
 ```bash
-   $ cf create-security-group smtp <(echo '[{"destination":"10.0.0.1/8","ports":"25","protocol":"tcp"},{"destination":"192.168.0.2/16","ports":"25","protocol":"tcp"}]')
+   $ cf create-security-group smtp <(echo '[{"destination":"10.0.0.1/32","ports":"25","protocol":"tcp"},{"destination":"192.168.0.2/32","ports":"25","protocol":"tcp"}]')
 ```
 If this security group should be available for applications in all spaces in all orgs it should be binded by below command
 ```bash
