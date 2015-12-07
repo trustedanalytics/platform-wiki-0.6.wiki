@@ -3,8 +3,8 @@ This is a user journey and guide for Getting Started with Trusted Analytics Plat
 ## Installation and administration
 * [Infrastructure and platform deployment](Platform-Deployment-Procedure-in-AWS)
 * [Creating a user account](Creating-a-user-account)
-* [Inviting users to a TAP instance](User-Management)
-* [Managing users and spaces](How-to-Manage-Organizations-and-Spaces)
+* [Inviting users to a TAP instance](Inviting-Users-to-a-TAP-Instance)
+* [Managing users and spaces](Managing-Users-and-Spaces)
 
 ## Application deployment and configuration
 * [Development Environment Setup](Development-environment-setup)
