@@ -4,86 +4,86 @@
 
 ### AWS Configuration
 
-* You should create an AWS account (or AWS user) that has never been used before. The account/user needs to be capable of manipulating AWS EC2/S3/Route 53 resources.
+* Create an AWS account if one hasn't been created previously. The account/user needs to be capable of manipulating AWS EC2/S3/Route 53 resources.
 * **Request region EC2 instance limit increase** via AWS support (default: 20, required as described in [[Pricing Matrix for AWS Deployments]] + 10 more needed for deployment process).
 * **Check for number of free VPC EIPs** and if necessary, request EC2-VPC Elastic IPs limit increase via AWS support.
 * If you intend to use **AWS SES** as your smtp service, please request appropriate SES sending limit rate via AWS support.
 
 #### Get your AWS keys
 
-If you already know your AWS credentials (access_key_id and secret_access_key, which are not the same as your AWS login and password), you can skip this step.
+If you already have your AWS credentials (access_key_id and secret_access_key, which are not the same as your AWS login and password), you can skip this step.
 
 Start by logging on to AWS: https://console.aws.amazon.com
 
 Click on “Instances” in the left pane and select your deployment region:
 ![](wikiImages/tf-training-manual18.png)
 
-Select the dropdown next to your login name and select “Security Credentials”:
+From the menu next to your login name, select “Security Credentials”:
 ![](wikiImages/tf-training-manual01.png)
 
-Select _Create New Access Key_.  If there are already keys created, you might want to consult someone in your organization to obtain the access_key_id and secret_access_key, as there is a limit of two sets of Access Keys that can exist.
+Select “Create New Access Key“.  If access keys have already been created, consult someone in your organization to obtain the access_key_id and secret_access_key. There is a limit of two sets of Access Keys that can be assigned to an organization.
 ![](wikiImages/tf-training-manual10.png)
 
-You will be prompted to download the security file as a CSV file.  DO THIS!  You cannot retrieve the AWS secret key once the screen is closed.
+You will be prompted to download the security file as a CSV file. Make sure you download and save the CSV file as you won't be able to retrieve the AWS secret key once the screen is closed.
 ![](wikiImages/tf-training-manual12.png)
 
-Document the access_key_id and secret_access_key somewhere privately and securely within your organization and keep these safe. These are the only two pieces of information needed to consume AWS resources by fraudsters.
+Document the access_key_id and secret_access_key and store in a safe, secure place within your organization. These two pieces of information can be used by fraudsters to consume AWS resources.
 
-This example deployment assumes the following keys:
+This example deployment uses the following keys:
 ```YAML
     AWS_Access_Key_ID: AKIAJ354GOFUDGEYRMTT
     AWS_Secret_Access_Key: c9/flkkasITUmdlQdzbnIu4ff+UgIOQuB/xb
 ```
 #### Create an SSH Key
 
-If you already have a Key Pair created, you can skip creating a new key pair. You will still need to place a copy of the pem file, as shown below.
+If you already have a key pair created, you can skip the step of creating a new key pair, described below. You will still however need to place a copy of the pem file, as shown below.
 
-Making sure that your deployment region is selected as the AWS Region, click “Key Pairs” then “Create Key Pair”
+Make sure that your deployment region is selected as the AWS Region. Click on “Key Pairs” in the left menu then click on “Create Key Pair”.
 ![](wikiImages/tf-training-manual11.png)
 
-Name your key pair name “bosh” and click “Yes”:
+Name your key pair “bosh” and click on “Yes”:
 ![](wikiImages/tf-training-manual14.png)
 
-After you click “Yes”, a file will be downloaded to your computer and likely named “bosh.pem.txt”. Rename this file to `bosh.pem` and save it into your `~/.ssh` folder on your computer. For example, on OSX you can do this from the terminal:
+After you click “Yes”, a file will be downloaded to your computer and named “bosh.pem.txt”. Rename this file to `bosh.pem` and save it into your `~/.ssh` folder on your computer. For example, on OS X you can save and rename the file from the terminal using the following commands:
 ```bash
     $ mkdir -p ~/.ssh
     $ mv ~/Downloads/bosh.pem.txt ~/.ssh/bosh.pem
 ```
-Change the permissions for the _bosh.pem_ file. For example, on OSX you can do this from the terminal:
+Change the permissions for the _bosh.pem_ file. For example, on OS X you can change the permissions from the terminal as follows:
 ```bash
     $ chmod 400 ~/.ssh/bosh.pem
 ```
 ### Local configuration
 
-For the first time please follow instructions from here: 
+For first time deployment, please follow the instructions provided at: 
 
 https://github.com/trustedanalytics/platform-wiki/wiki/Platform-Deployment-Procedure-local-setup
 
 ### Deployment configuration
 
-Now that you have your AWS keys, you can supply these values to Terraform to deploy Cloud Foundry.
+After receiving your AWS keys, you can supply these values to Terraform to deploy Cloud Foundry.
 
 #### Clone the Repo
 
-Make sure your GitHub account has access to `https://github.com/trustedanalytics/terraform-aws-intel.git` repository. If you don't have access to this repository, next step will fail.
+Verify that your GitHub account has access to `https://github.com/trustedanalytics/terraform-aws-intel.git` repository. If you don't have access to this repository, the next step will fail.
 
-Obtain terraform configuration data
+Obtain Terraform configuration data by executing the following:
 ```bash
     $ git clone https://github.com/trustedanalytics/terraform-aws-intel.git
     $ cd terraform-aws-intel
     $ cp terraform.tfvars.example terraform.tfvars
 ```
-During AWS Configuration you obtained AWS keys:
+During the AWS Configuration you obtained AWS keys:
 ```YAML
     AWS_Access_Key_ID: AKIAJ354GOFUDGEYRMTT
     AWS_Secret_Access_Key: c9/flkkasITUmdlQdzbnIu4ff+UgIOQuB/xb
 ```
-...and you have created an AWS SSH key pem file:
+...and you have now created an AWS SSH key pem file:
 ```bash
     ~/.ssh/bosh.pem
 ```
 #### Edit variable file
-Generate a secure password for CF admin account, write it down. Using a text editor (in the examples we will use vi) edit the **terraform.tfvars** file. Fill **aws_access_key**, **aws_secret_key**, **aws_key_path** and **aws_key_name** (AWS-downloaded private ssh key), **aws_region** (AWS deployment region), also set up your future CF admin password **cf_admin_pass**, as well as appropriate **deployment_size**. Note that cf_admin_pass should not contain special characters due to the limitations of CloudFoundry, please use characters [0-9A-Za-z].
+Generate a secure password for CF admin account, write it down. Using a text editor (in the examples we will use vi) to edit the **terraform.tfvars** file. Fill **aws_access_key**, **aws_secret_key**, **aws_key_path** and **aws_key_name** (the downloaded AWS private ssh key), **aws_region** (AWS deployment region). Also, set up your future CF admin password **cf_admin_pass**, as well as appropriate **deployment_size**. Note that cf_admin_pass cannot contain special characters due to the limitations of CloudFoundry, so make sure you use characters in [0-9A-Za-z].
 
 ```bash
     $ vi terraform.tfvars
@@ -133,49 +133,51 @@ cf_boshworkspace_version="master"
 ## The Deployment
 ### Deploy AWS resources
 
-:warning: Make sure your local computer's system time is set correctly, or the process will fail.
+:warning: Make sure your local computer's system time is set correctly or the process will fail.
 
-Now you are ready to deploy, run:
+You are now ready to deploy. Run the following commands:
 ```bash
     $ make update
     $ make plan
     $ make apply
 ```
-:information_source: You can use screen or tmux for the task, as its completion takes considerable amount of time.
+:information_source: Use screen or tmux for the task, as it takes considerable amount of time to complete.
 
-:information_source: The next step takes considerable amount of time to finish. One can start [Install CDH](Platform Deployment Procedure in AWS#install-cdh) in parallel. 
+:information_source: Since the next step takes considerable amount of time to finish, you can start the procedure to [Install CDH](Platform Deployment Procedure in AWS#install-cdh) in parallel. 
 
 ```bash
     $ make provision
 ```
 
-It will take about an hour to deploy everything to AWS. Don’t panic if an error occurs during `make apply` or `make provision`, run the command again as AWS resources aren’t always available when requested.
+It takes about an hour to deploy to AWS. If an error occurs during `make apply` or `make provision`, run the command again as the error might be due to AWS resources not being available when requested.
 
-When the installation has completed, you will get few values on output:
+When the installation has completed, you will get several values as output:
 ```bash
 Example:
 module.cloudera.aws_instance.cdh-manager.private_ip = 10.10.10.41
 Outputs.bastion_ip = 52.19.62.177
 Outputs.cf_api_id = 52.19.82.149
 ```
-The obtained values should help you connecting to Cloud Foundry and the Bastion server.
+The obtained values should help you connect to Cloud Foundry and the Bastion server.
 
 ### Install CDH
-Run generate_inv.sh script, that will log you into cloudera-launcher, then run ansible.
+Run generate_inv.sh script which will log you into cloudera-launcher, then run ansible.
 
-:information_source: You can use screen or tmux for the task, as its completion takes considerable amount of time.
+:information_source: Use screen or tmux for the task, as it takes considerable amount of time to complete.
+
 ```bash
     $ ./cdh/generate_inv.sh
     $ cd ansible-cdh
     $ bash run_ansible.sh
 ```
-This script will ask for accepting Oracle JDK license terms and for the vault password. The password needs to be delivered by the vault owner. 
+This script asks for accepting Oracle JDK license terms and for the vault password. The password needs to be delivered by the vault owner. 
 
 :warning: This step takes about 1 hour. After it finishes, check the final output `PLAY RECAP ****` section. 
-If the section contains any errors (means there are rows containing `failed` value other than zero, re-run `bash run_ansible.sh`.
+If the section contains any errors meaning there are rows containing `failed` value other than zero, re-run `bash run_ansible.sh`.
 
 :information_source: In order to connect to CDH manager WebUI, you will need to set up port forwarding.
->Every time you need to access the WebUI, you can follow the steps below on your local endpoint computer (needs to have a webbrowser installed). This forwards CDH manager WebUI port to `http://localhost:7180/`, as long as the ssh session stays connected. 
+
+>Every time you need to access the WebUI, you can follow the steps below on your local endpoint computer (needs to have a web browser installed). This forwards CDH manager WebUI port to `http://localhost:7180/`, as long as the ssh session stays connected. 
 ```bash
     $ ./cdh/generate_inv.sh
 ```
