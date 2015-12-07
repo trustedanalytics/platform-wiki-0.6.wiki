@@ -35,9 +35,6 @@
 * Development
   - [[Development guidelines]]
   - [[Development environment setup]]
-* Platform Management
-  - [[How to Manage Organizations and Spaces]]
-  - [[User Management]]
 * Platform Tips and Tricks
   - [[FAQs]] (including Getting Started)
   - [[Tips and Tricks for Java]]
