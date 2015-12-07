@@ -2,7 +2,7 @@
 
 Install Ubuntu* operating system (version 14.04 or later).
 
-> **General note:** If any package that is a prerequisite to install other packages listed in this document is not installed on your system (you will be informed which needed packages are missing in the console output), install it with:
+> **Note:** If any package that is a prerequisite to install other packages listed in this document is not installed on your system, you will be informed which required packages are missing in the console output. These packages can be installed using:
 
    ```
 sudo apt-get install <package_name>
@@ -10,13 +10,13 @@ sudo apt-get install <package_name>
 
 ## Cloud Foundry command line interface
 
-1. Download CF CLI version 6.11.1 with the following:
+1. Download CF CLI version 6.11.1 using:
 
     ```
 wget http://go-cli.s3-website-us-east-1.amazonaws.com/releases/v6.11.1/cf-cli_<version>.deb
 ```
 
-     ...where _<version>_ should be replaced with _amd64_ or _i386_, depending on your operating system bitness.
+     ...where _version_ should be replaced with _amd64_ or _i386_, depending on your operating system bitness.
 
 9. For Mac OS X*, use the following:
 
@@ -24,7 +24,7 @@ wget http://go-cli.s3-website-us-east-1.amazonaws.com/releases/v6.11.1/cf-cli_<v
 wget http://go-cli.s3-website-us-east-1.amazonaws.com/releases/v6.11.1/cf-darwin-amd64.tgz
 ```
 
-9. Install the downloaded package:
+9. Install the downloaded package using:
 
     ```
 sudo dpkg -i cf-cli_<version>.deb
@@ -60,7 +60,7 @@ sudo apt-get install oracle-java8-installer oracle-java8-set-default
 ```
 
 ### Maven 
-(New to Maven? https://maven.apache.org/guides/getting-started/)
+(If you are new to Maven, learn more at https://maven.apache.org/guides/getting-started/)
 
 ```
 sudo apt-get install maven
@@ -133,7 +133,7 @@ sudo pip install tox
     export PATH=$PATH:$GOPATH/bin
     ```
     
-    Add the above two exports to your ~/.bashrc file if you want to have these variables exported permanently.
+    Add the above two exports to your ~/.bashrc file if you would like to have these variables exported permanently.
 
 9. Install Godep
 
@@ -181,5 +181,5 @@ sudo pip install tox
     gem install cf-uaac
     ```
 
-Your system is now prepared to clone the repositories of your choice and start development. 
+Your system is now ready to clone the repositories of your choice and start development. 
     
