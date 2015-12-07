@@ -40,11 +40,6 @@
 * [[Development environment setup]]
 * [[Build platform from sources]]
 
-**Platform Management**
-
-* [[How to Manage Organizations and Spaces]]
-* [[User Management]]
-
 **Platform Tips and Tricks**
 
 * [[FAQs]] (including Getting Started)
