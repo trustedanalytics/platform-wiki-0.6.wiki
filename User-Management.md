@@ -4,7 +4,7 @@ To invite a new user to the platform, perform the following steps:
 
 1. Log in as administrator.
 
-9. Navigate to the <User Management> and click on <Onboarding> tab. 
+9. Navigate to the "User Management" and click on "Onboarding" tab. 
 ![](wikiImages/platform-onboarding.png)
 
 9. Enter the e-mail address of the user you want to invite and click "Send Invitation".
