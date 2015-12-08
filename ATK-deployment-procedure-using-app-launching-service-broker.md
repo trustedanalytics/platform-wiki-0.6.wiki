@@ -1,5 +1,5 @@
 #### Download and configure app-launching-service-broker
-Do the following:
+Perform the following steps:
 
 9. Clone the app-launching-service-broker and go to the downloaded directory:
 
@@ -12,7 +12,7 @@ Do the following:
     ```
     ./bin/fetch_cf_cli.sh
     ```
-9. Open _manifest.yml_ then edit the broker name (which must be unique, for example, _atk-broker_) and add _env_ values:
+9. Open _manifest.yml_ then edit the broker name which must be unique (e.g. _atk-broker_) and add _env_ values:
 
     ```
     CF_API: http://api.<domain>
@@ -68,7 +68,7 @@ Do the following:
     ```
 
 #### NATS
-The new version of the app-launching-service-broker uses a message bus called NATS to populate information about the service-creation progress. Use of this feature is optional. It will work conditionally, when **nats-provider** service is bound to the app. To create such a service, do the following:
+The new version of the app-launching-service-broker uses a message bus called NATS to populate information about the service-creation progress. Use of this feature is optional. It will work conditionally when **nats-provider** service is bound to the application. To create such a service, perform the following:
 
 ```
 cft cups nats-provider -p "{\"url\": \"nats://<USER>:<PASSWORD>@<ADDRESS>:<PORT>\",\"service-creation-subject\":\"platform.<CHOSEN-TOPIC-NAME>\"}"
@@ -97,10 +97,10 @@ applications:
 
 
 #### Download ATK
-Download ATK from S3. The last known working version is:  ```https://s3.amazonaws.com/gao-internal-archive/sprint29/atk.tar.gz```. Unpack it to the _apps/atk_ directory inside the app-launching-service-broker.  (Use the name you specified during cloning.)
+Download ATK from S3. The latest working version is:  ```https://s3.amazonaws.com/gao-internal-archive/sprint29/atk.tar.gz```. Unpack it to the _apps/atk_ directory inside the app-launching-service-broker.  (Use the name you specified during cloning.)
 
 #### Prepare ATK
-9. Add _manifest.yml_. It should look like this. (You can copy the following without changing anything.)
+9. Add _manifest.yml_. It should look like the following which can copy without changing anything:
 
     ```
     ---
@@ -112,7 +112,7 @@ Download ATK from S3. The last known working version is:  ```https://s3.amazonaw
       timeout: 180
       instances: 1
     ```
-9. Remove '\.apps' and '.run'. After that, these lines should look like this:
+9. Remove '\.apps' and '.run'. These lines should look like this:
 
     ```
     export CC_URI=$(echo $VCAP_APPLICATION | $jq  '.application_uris[0]' | sed -e "s/$APP_NAME/http:\/\/api/g" | tr -d '"')
@@ -125,9 +125,9 @@ export UAA_URI=$(echo $VCAP_APPLICATION | $jq  '.application_uris[0]' | sed -e "
     spark.eventLog.enabled = "true"
     spark.eventLog.dir = "hdfs://ip-10-10-10-236.us-west-2.compute.internal:8020/user/spark/applicationHistory"
     ```
-    Where the example value _ip-10-10-10-236.us-west-2.compute.internal_ is the hostname of hdfs namenode.
+    The example value _ip-10-10-10-236.us-west-2.compute.internal_ is the hostname of hdfs namenode.
 #### Push broker
-Go to the broker's main directory and push the broker with ```cf push```. This command will create a service broker application. If it is the first push of _atk-broker_, you need to create a service broker and enable access to this service. (```<service_broker_name>``` should be unique. For example, atk*, ```<your_service_name>``` should be the same as services -> name in catalog.json or check it using cf service-access):
+Go to the broker's main directory and push the broker with ```cf push```. This command will create a service broker application. If it is the first push of _atk-broker_, you need to create a service broker and enable access to this service. ```<service_broker_name>``` should be unique. For example, atk*, ```<your_service_name>``` should be the same as services -> name in catalog.json or check it using cf service-access:
 
 ```
 cf create-service-broker <service_broker_name> admin admin http://<app-url>
@@ -141,13 +141,13 @@ cf update-service-broker <service_broker_name> admin admin http://<app-url>
 #### Create an ATK instance
 There are two ways to create an ATK instance:
 - Use the console.
-- Use the command line (like this): `cf cs <service_broker_name> simple <atk-instance-name>`
+- Use the command line. For example: `cf cs <service_broker_name> simple <atk-instance-name>`
 
-NOTE: The name of the created app will be different from ```<atk-instance-name>```. You can check the app name in the console.
+NOTE: The name of the created app will be different from ```<atk-instance-name>```. You can verify the application name in the console.
 
 #### Verify ATK client connection
 
-To verify that the ATK Server works properly, do the following:
+To verify that the ATK Server works properly, perform the following:
 
 9. Install the ATK client and try to connect it to the ATK server. 
 
