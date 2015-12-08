@@ -2,7 +2,7 @@ This is a user journey and guide for Getting Started with Trusted Analytics Plat
 
 ## Installation and administration
 * [Platform deployment on AWS](Platform-Deployment-Procedure-on-AWS)
-* [Platform deployment on OpenStack](Platform-Deployment-Procedure-on-OpenStack)
+* [Platform deployment on OpenStack](Platform-Deployment-on-OpenStack)
 * [Creating a user account](Creating-a-user-account)
 * [Inviting users to a TAP instance](Inviting-Users-to-a-TAP-Instance)
 * [Managing users and spaces](Managing-Users-and-Spaces)
