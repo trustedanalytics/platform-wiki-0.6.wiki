@@ -8,12 +8,12 @@ This is a user journey and guide for Getting Started with Trusted Analytics Plat
 * [Managing users and spaces](Managing-Users-and-Spaces)
 
 ## Application deployment and configuration
-* [Development Environment Setup](Development-environment-setup)
+* [Development environment setup](Development-environment-setup)
 * [Deploying your first application](Deploying-your-First-Application)
 
 ## Working with data in TAP
 * [Working with data sets](Data-Acquisition)
-* [Ingesting data through TAP and Kafka](https://github.com/trustedanalytics/ingestion-ws-kafka-hdfs)
+* [A sample application for ingesting data through TAP and Kafka](https://github.com/trustedanalytics/ingestion-ws-kafka-hdfs)
 * [A Sample application for reading a dataset from HDFS](https://github.com/trustedanalytics/dataset-reader-sample)
 
 ## TAP Analytics Toolkit (ATK)
