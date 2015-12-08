@@ -1,7 +1,7 @@
 This is a user journey and guide for Getting Started with Trusted Analytics Platform (TAP). The workflow may involve different users and developers in your organization where noted.
 
 ## Installation and administration
-* [Platform deployment on AWS](Platform-Deployment-Procedure-on-AWS)
+* [Platform deployment on AWS](Platform-Deployment-on-AWS)
 * [Platform deployment on OpenStack](Platform-Deployment-on-OpenStack)
 * [Creating a user account](Creating-a-user-account)
 * [Inviting users to a TAP instance](Inviting-Users-to-a-TAP-Instance)
