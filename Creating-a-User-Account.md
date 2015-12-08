@@ -6,4 +6,4 @@
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_console_onboarding.png)
 When receiving an invitation email, click on the link provided in the email. You should land on the registration page where you will be able to create a space for you own organization and specify your personal information.</p>
 <img src="https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_console_create_account.png"/>
-<p>As a result you will get an account with email as a login name and an organization, which is created by the system.</p>
+<p>You now have an account with your email address as a login name and you also created a space for your organization.</p>
