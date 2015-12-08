@@ -1,6 +1,6 @@
 **Intro**
 
-* [Overview of Trusted Analytics Platform](Overview)
+* [Overview of Trusted Analytics Platform](Overview of Trusted Analytics Platform)
 * [Getting Started Guide](Getting Started Guide)
 
 **PaaS Architecture**
