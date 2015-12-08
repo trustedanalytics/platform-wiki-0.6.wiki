@@ -5,7 +5,7 @@
 
 At the highest level, the core functionality of this PaaS is based on five use cases
 
-* [Onboarding as an Operator](Onboarding)
+* [Onboarding as an Operator](Creating a user account)
 * [Self-service as a Data Scientist](Data Scientist Self-Service)
 * [Development as a Data Scientist](Data Scientist Model Development)
 * [Publishing as a Data Scientist](Data Scientist Publishing)
