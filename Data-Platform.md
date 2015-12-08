@@ -1,3 +1,4 @@
+> [Wiki Home](Home) ▸ [Overview of Data Analytics Platform](Overview of Data Analytics Platform) ▸ **Data Platform**
 > In addition to the managed data services in [[Application Platform]], Trusted Analytics platform includes also a core data hub built on top of Cloudera's distribution of Hadoop (CDH). 
 
 ## CDH
@@ -19,6 +20,5 @@ In addition to core CDH components, Trusted Analytics platform also includes rec
 * Dynamic scaling for unpredictable workloads
 
 > Cloudera Director is not exposed to end-users; only Trusted Analytics platform Operators have access to it.
-
 
 
