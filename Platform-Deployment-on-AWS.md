@@ -1,4 +1,4 @@
-> [Wiki Home](Home) ▸ [Getting Started Guide](Getting Started Guide) ▸ **Platform Deployment in AWS**
+> [Wiki Home](Home) ▸ [Getting Started Guide](Getting Started Guide) ▸ **Platform Deployment on AWS**
 
 ## Prerequisites
 
