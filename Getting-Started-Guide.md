@@ -14,7 +14,7 @@ This is a user journey and guide for Getting Started with Trusted Analytics Plat
 * [Deploying your first application](Deploying-your-First-Application)
 
 ## Working with data in TAP
-* [Working with data sets](Data-Acquisition)
+* [Data Acquisition](Data-Acquisition)
 * [A sample application for ingesting data through TAP and Kafka](https://github.com/trustedanalytics/ingestion-ws-kafka-hdfs)
 * [A sample application for reading a dataset from HDFS](https://github.com/trustedanalytics/dataset-reader-sample)
 
