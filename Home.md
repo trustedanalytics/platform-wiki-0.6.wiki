@@ -15,7 +15,7 @@
   - [[Platform User Interface]]
 * Use-cases
   - [Friction](High Level Use case)
-  - [Onboarding as an Operator](Onboarding)
+  - [Onboarding as an Operator](Creating a user account)
   - [Self-service as a Data Scientist](Data Scientist Self-Service)
   - [Development as a Data Scientist](Data Scientist Model Development)
   - [Publishing as a Data Scientist](Data Scientist Publishing)
