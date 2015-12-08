@@ -9,23 +9,23 @@ Note that the instructions for building platform from sources are currently unde
 1.    Clone the repositories of projects listed in `versions.yml` file.
 
     _Notes:_
-    * The following names in `versions.yml` file differ from names of their corresponding repositories:
+    * Names listed in `versions.yml` file represent names under which applications will pushed to Cloud Foundry and may differ from names of their corresponding repositories.
+    * Multiple applications may derive from the same sources/repositories (worlds-simplest-service-broker, application-broker). For such applications clone the corresponding repository only once. The list of differences is presented in the table below.
 
-    | Name in `versions.yml` |        Repository name       |
-    |------------------------|:----------------------------:|
-    | hdfs-downloader        | downloader                   |
-    | metadataparser         | metadata-parser              |
-    | das                    | data-acquisition             |
-    | hdfs-uploader          | uploader                     |
 
-    * Clone [worlds-simplest-service-broker] (https://github.com/trustedanalytics/worlds-simplest-service-broker)       instead of the following brokers:
-        * smtp-broker
-        * cdh-broker
-        * kafka-broker
-        * zookeeper-wssb-broker
-    * Clone [app-launching-service-broker] (https://github.com/trustedanalytics/app-launching-service-broker) instead of the following brokers:
-        * atk-broker
-        * gateway-broker
+    | Name in `versions.yml` |        Repository name          |
+    |------------------------|:-------------------------------:|
+    | hdfs-downloader        | downloader                      |
+    | metadataparser         | metadata-parser                 |
+    | das                    | data-acquisition                |
+    | hdfs-uploader          | uploader                        |
+    | smtp-broker            | worlds-simplest-service-broker  |
+    | cdh-broker             | worlds-simplest-service-broker  |
+    | kafka-broker           | worlds-simplest-service-broker  |
+    | zookeeper-wssb-broker  | worlds-simplest-service-broker  |
+    | atk-broker             | application-broker              |
+    | gateway-broker         | application-broker              |
+
 
     * The following projects are written in Go language and should be cloned using command:
       ```
@@ -33,7 +33,7 @@ Note that the instructions for building platform from sources are currently unde
       ```
         * worlds-simplest-service-broker
         * gateway
-        * app-launching-service-broker
+        * application-broker
         * app-launcher-helper
 
 1.    Create a new directory where you will keep the sources of Java projects` dependencies:
@@ -53,23 +53,7 @@ Perform the steps described below for each application listed in `versions.yml`.
 ### Java projects:
 * Navigate to the project's directory.
 
-* Execute:
-  ```
-  git grep '<version>version_from_versions.yml</version>' $(git rev-list --all)
-  ```
-
-  For example:
-  ```
-  git grep '<version>0.4.2</version>' $(git rev-list --all)
-  ```
-
-  This will print commit SHA that points to the desired version of the application.
-
-  _Note:_
-If there is more than one commit found:
-    * Check which of the commits points to the desired, release version of the application - version value can be    found in `pom.xml` file in `version` field, in `project` section.
-    * If there is more than one commit pointing to the same, release version of the application (this should happen rarely) check which one of them passes integration and unit tests. To find out how to run tests in each project - read sections below.
-    * If more than one of them passes the tests - choose the eldest one.
+* Find a commit which points to a desired version of the application (check "Useful tips" section at the end of this page).
 
 * Checkout to the selected commit:
   ```
@@ -133,23 +117,7 @@ If there is more than one commit found:
 ### Python projects (Data Catalog)
 * Navigate to the project's directory.
 
-* Execute:
-  ```
-  git grep 'VERSION: "version_number_from_versions.yml"' $(git rev-list --all)
-  ```
-
-  For example:
-  ```
-  git grep 'VERSION: "0.4.2"' $(git rev-list --all)
-  ```
-
-  This will print commit SHA that points to the desired version of the application.
-
-  _Note:_
-If there is more than one commit found:
-    * Check which of the commits points to the desired, release version of the application - version value can be    found in `manifest.yml` file in `VERSION` field.
-    * If there is more than one commit pointing to the same, release version of the application (this should happen rarely) check which one of them passes integration and unit tests. To find out how to run tests in each project - read sections below.
-    * If more than one of them passes the tests - choose the eldest one.
+* Find a commit which points to a desired version of the application.
 
 * Checkout to the selected commit:
   ```
@@ -183,26 +151,10 @@ If there is more than one commit found:
   zip -r <artifact_name>.zip vendor/ data_catalog/ manifest.yml requirements.txt runtime.txt
   ```
 
-### Node.js projects (Console)
+### JavaScript/Node.js projects (Console)
 * Navigate to the project's directory.
 
-* Execute:
-  ```
-  git grep '"version": "version_number_from_versions.yml"' $(git rev-list --all)
-  ```
-
-  For example:
-  ```
-  git grep '"version": "0.4.2"' $(git rev-list --all)
-  ```
-
-  This will print commit SHA that points to the desired version of the application.
-
-  _Note:_
-If there is more than one commit found:
-    * Check which of the commits points to the desired, release version of the application - version value can be    found in `package.json` file in `version` field.
-    * If there is more than one commit pointing to the same, release version of the application (this should happen rarely) check which one of them passes integration and unit tests. To find out how to run tests in each project - read sections below.
-    * If more than one of them passes the tests - choose the eldest one.
+* Find a commit which points to a desired version of the application.
 
 * Checkout to the selected commit:
   ```
@@ -242,23 +194,7 @@ If there is more than one commit found:
 ### Go projects
 * Navigate to the project's directory.
 
-* Execute:
-  ```
-  git grep 'VERSION: "version_number_from_versions.yml"' $(git rev-list --all)
-  ```
-
-  For example:
-  ```
-  git grep 'VERSION: "0.4.2"' $(git rev-list --all)
-  ```
-
-  This will print commit SHA that points to the desired version of the application.
-
-  _Note:_
-If there is more than one commit found:
-    * Check which of the commits points to the desired, release version of the application - version value can be    found in `manifest.yml` file in `VERSION` field.
-    * If there is more than one commit pointing to the same, release version of the application (this should happen rarely) check which one of them passes integration and unit tests. To find out how to run tests in each project - read sections below.
-    * If more than one of them passes the tests - choose the eldest one.
+* Find a commit which points to a desired version of the application.
 
 * Checkout to the selected commit:
   ```
@@ -279,4 +215,35 @@ find . -type f -name '*-mock.go' -delete
 zip -r -q <artifact_name>.zip *
 ```
 
-Once you have all zipped artifacts, move all of them to one directory and continue with [Platform Deployment Procedure: bosh deployment](https://github.com/trustedanalytics/platform-wiki/wiki/Platform-Deployment-Procedure:-bosh-deployment).
+Once you have all zipped artifacts, move all of them to one directory and continue with [Platform application layer deployment](https://github.com/trustedanalytics/platform-wiki/wiki/Platform-application-layer-deployment).
+
+
+# Useful tips
+
+## Finding a commit which points to a specific application version
+
+For different project languages project version can be found in different files, as described by the table below. The table shows the relation between programming language and: name of file in which application version will be found, expression that we're searching for in the file structure. As an example version `0.4.2` will be used. 
+
+| Language           | File name containing app version | Expression               |
+|--------------------|:--------------------------------:|--------------------------|
+| Java               | pom.xml                          | <version>0.4.2</version> |
+| Python             | manifest.yml                     | VERSION: "0.4.2"         |
+| JavaScript/Node.js | package.json                     | "version": "0.4.2"       |
+| Go                 | manifest.yml                     | VERSION: "0.4.2"         |
+
+Execute:
+  ```
+  git grep '`Expression`' $(git rev-list --all)
+  ```
+
+  For example:
+  ```
+  git grep '<version>0.4.2</version>' $(git rev-list --all)  
+  ```
+
+  This will print commit SHA that points to the desired version of the application.
+
+If there is more than one commit found:
+* Check which of the commits points to the desired, release version of the application. 
+* If there is more than one commit pointing to the same, release version of the application (this should happen rarely) check which one of them passes integration and unit tests. 
+* If more than one of them passes the tests - choose the eldest one.
