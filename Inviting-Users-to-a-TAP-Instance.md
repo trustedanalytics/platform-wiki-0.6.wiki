@@ -1,3 +1,5 @@
+> [Wiki Home](Home) ▸ [Getting Started Guide](Getting Started Guide) ▸ **Inviting Users to a TAP Instance**
+
 The user interface allows you to invite new people to the platform and add existing users to new organizations or spaces.
 
 To invite a new user to the platform, perform the following steps:
