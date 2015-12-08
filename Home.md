@@ -22,7 +22,7 @@
   - [Provisioning as a Developer](Use of Microservices in App)
   - [Service Metric Review as a Data Scientist](Service Metrics)
 * Infrastructure and Platform Deployment
-  - [[Platform Deployment Procedure in AWS]]
+  - [[Platform Deployment on AWS]]
   - [[Platform Deployment on OpenStack]]
   - [[Platform application layer deployment]]
   - [[ATK deployment procedure using app launching service broker]]
