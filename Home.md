@@ -2,7 +2,7 @@
 
 > See [TAP JIRA](https://trustedanalytics.atlassian.net) to report issue or submit a feature request.
 
-* [Overview of Trusted Analytics Platform](Overview)
+* [Overview of Trusted Analytics Platform](Overview of Trusted Analytics Platform)
 * [Getting Started Guide](Getting Started Guide)
 * [Trusted Analytics JIRA Project](https://trustedanalytics.atlassian.net/)
 * PaaS Architecture
