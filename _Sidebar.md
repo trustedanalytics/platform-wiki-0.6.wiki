@@ -25,7 +25,7 @@
 
 **Infrastructure and Platform Deployment**
 
-* [Platform Deployment in AWS](Platform Deployment Procedure in AWS)
+* [Platform Deployment in AWS](Platform Deployment Procedure on AWS)
 * [Platform Deployment in OpenStack](Platform Deployment on OpenStack)
 * [[ATK deployment procedure using app launching service broker]]
 * [[ATK deployment procedure using app launching service broker and buildpack]]
