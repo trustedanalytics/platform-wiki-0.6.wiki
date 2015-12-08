@@ -1,17 +1,26 @@
 > [Wiki Home](Home) ▸ [Getting Started Guide](Getting Started Guide) ▸ **Platform Deployment on OpenStack**
 
-# Prerequisites
+## Platform deployment overview                           
+1. Check prerequisites
+2. Prepare and configure OpenStack tenant
+3. Collect necessary informations (api url, login, pass, etc)
+4. Provision infrastructure on OpenStack
+5. Deploy Cloud Foundry platform
+6. Deploy TAP to Cloud Foundry 
+
+
+## Prerequisites
 
 > We constantly strive to make TAP deployment easier and more resilient to physical environment differences. Currently, TAP validated prerequisites include:
 
 * Supported OpenStack versions
-    * Mirantis 6.0. It ships with Openstack Juno v. 2014.2.1 which requires [workarounds](https://github.com/trustedanalytics/platform-wiki/wiki/Mirantis-OpenStack-Deployment#manual-steps)
+    * Mirantis 6.0. It ships with Openstack Juno v. 2014.2.1, which requires [workarounds](https://github.com/trustedanalytics/platform-wiki/wiki/Mirantis-OpenStack-Deployment#manual-steps)
     * RedHat Openstack distribution based on Kilo v. 2015.1.1 
 * Tenant with at least: 128 vCPU, 256GB RAM, 2TB for Root, 2TB for Volumes
 * Networking (neutron) configured with dedicated 4 floating IPs (not limited to random DHCP)
     * 4 NICs per machine are needed with GRE networking
 * Due to extensive testing GRE networking is highly recommended
-* 1 domain (internal OK)
+* 1 domain (internal OK).
 * Ability to access the following domains (proxy OK)
 
 ```
@@ -42,33 +51,52 @@
 The detailed installation procedure for Mirantis OpenStack, along with possible problem resolutions can be found [here](https://github.com/trustedanalytics/platform-wiki/wiki/Mirantis-OpenStack-Deployment).
 
 ## Configuration steps for new deployment
-1. OpenStack is up and running, with Ubuntu/Centos images uploaded. 
+> Purpose of this step is to prepare OpenStack tenant for TAP installation. It should take no longer than 20 minutes.
+
+1. OpenStack is up and running, with Ubuntu/Centos images uploaded. If not, please ask your OpenStack administrator to add these images as follow:
 
   ``` 
-wget https://s3-us-west-1.amazonaws.com/openstack-images-dp2/centos-6-x86_64.qcow2 -O centos-6.qcow2
+Image location: https://s3-us-west-1.amazonaws.com/openstack-images-dp2/centos-6-x86_64.qcow2
+Name: centos-6-official
+Container Format: bare
+Disk Format: qcow2
   ``` 
   ``` 
-wget https://s3-us-west-1.amazonaws.com/openstack-images-dp2/trusty-server-cloudingimg-amd64-disk1.img -O ubuntu-trusty.img
+Image location: https://s3-us-west-1.amazonaws.com/openstack-images-dp2/trusty-server-cloudingimg-amd64-disk1.img
+Name: ubuntu-trusty
+Container Format: bare
+Disk Format: qcow2
   ```
 2. Log in with administrator rights.
 3. Change default flavor setting (memory) of Openstack._(follow http://docs.openstack.org/user-guide-admin/cli_manage_flavors.html)._
 9. Go to the identity panel and create a new project.
+![](wikiImages/openstack-project1.png)
+![](wikiImages/openstack-project2.png)
 9. In "Project members", add the user account you are currently using with member and admin permissions.
-9. Set all quotas in the _Quota_ tab. Minimum quotas for Trusted Analytics platform: 25 volumes, 2 TB disk size. You can set “-1” for maximum size of cluster. After creating the new project, copy the project ID and save it in any editor (you will need it later).
+![](wikiImages/openstack-users1.png)
+9. Set all quotas in the _Quota_ tab. Minimum quotas for Trusted Analytics platform: 25 volumes, 2 TB disk size. You can use -1 value to avoid any artificial limits and to be limited only by OpenStack cluster resources. After creating the new project, copy the project ID and save it in any editor (you will need it later).
+![](wikiImages/openstack-project3.png)
 9. Go to the "Identity" panel and add user dedicated for this deployment to your created project with member permissions. If you don't have dedicated user, you can create a new one. For example, use _deploymentacc_ with password; e-mail address is not required.
-9. Log in to your deployment account, go to the _Project > Network > Network topology_ tab. Open Firebug (or any other tool) and select the network element. Find the ID, which should look like this: 
- 
+![](wikiImages/openstack-users2.png)
+
+9. Log in to your *deployment account*, go to the _Project > Network > Network topology_ tab. Open Firebug or Inspect Element (or any other tool) and select the network element. Find the ID, which should look like this: 
+
   ``` 
-id_6e6058c8-4669-4b57-b787-9c19adecc3d2 
+id_8e92de29-b69b-4253-9066-bb8e5966188b 
   ```
-9. Copy the ID without "id_" prefix (ie: 6e6058c8-4669-4b57-b787-9c19adecc3d2) to a file with the project ID and copy the name of the network. 
+![](wikiImages/openstack-net-id.png)
+
+9. Copy the ID without "id_" prefix (ie: 8e92de29-b69b-4253-9066-bb8e5966188b) to a file with the project ID and copy the name of the network. 
 9. The last thing you need is the IP address of the identity API. You can find it in _Project > Compute > Access & security > API access_. Copy the IP address to a file with the project ID. The IP address will look like this:
 
   ``` 
 http://10.91.120.12:5000/v2.0 
   ```
+![](wikiImages/openstack-api.png)
 
 ## Local setup
+> Purpose of this step is to verify that your workstation have all necessary tools installed. It should take no longer than 10 minutes.
+
 When logging in for the first time, please follow instructions at: https://github.com/trustedanalytics/platform-wiki/wiki/Platform-Deployment-Procedure-local-setup
 
 
@@ -80,7 +108,9 @@ cp terraform.tfvars.example terraform.tfvars
 ```
 
 ### Providing information for terraform-openstack-intel
-You will need to create keys for CDH and Jumpbox. You can make it by using the _ssh-keygen_ command. 
+> Purpose of this step is to provide all necessary data for provisioning scripts. It should take no longer than 10 minutes.
+
+You will need to create keys for CDH and Jumpbox. You can make it by using the _ssh-keygen_ command. Make sure to specify full path to your keys.
 Use any editor you like to edit the _terraform.tfvars_ file.
 ```
   1 auth_url="{ip of API}"
@@ -106,6 +136,8 @@ Use any editor you like to edit the _terraform.tfvars_ file.
  21 dns2=”{dns server}" # comment if not needed
 ```
 After you set all variables, run the following:
+> Purpose of this step is to provision environment on OpenStack. It can take up to 2 hours, depending on you hardware and network connection.
+
 ```
 make update
 make plan
@@ -116,4 +148,14 @@ make provision
 Since OpenStack resources aren’t always available when requested, don’t panic if an error occurs while the _make apply_ or _make provision_ commands execute. Simply run the command again.
 
 ## Set up bosh deployment
+> Purpose of this step is to deploy application platform and TAP applications to your environment. It can take up to 2-4 hours, depending on you hardware and network connection.
+
 Follow the instructions from this document: https://github.com/trustedanalytics/platform-wiki/wiki/Platform-Deployment-Procedure:-bosh-deployment
+
+
+## Congratulations
+> To raise new questions, new possibilities, to regard old problems from a new angle, requires creative imagination and marks real advance in science.
+
+> Albert Einstein
+
+You are ready to explore Trusted Analytics Platform (TAP).
