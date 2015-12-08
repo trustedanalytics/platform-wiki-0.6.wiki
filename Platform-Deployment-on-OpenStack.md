@@ -1,3 +1,4 @@
+> [Wiki Home](Home) ▸ [Getting Started Guide](Getting Started Guide) ▸ **Platform Deployment on OpenStack**
 
 # Prerequisites
 
