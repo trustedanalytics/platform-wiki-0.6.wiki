@@ -32,18 +32,18 @@
 
 ### Creating a toolkit server instance
 
-You can create an Intel® Analytics Toolkit for Apache Hadoop* software server directly from Data Scientist View in the Console. Just type the desired toolkit server instance name and click the _Create new instance_ button. 
+You can create an Analytics Toolkit for Apache Hadoop* software server directly from Data Scientist View in the Console. Type the desired toolkit server instance name and click the _Create new instance_ button. 
 ![Create ATK Server](ATK/atk_create_server.png)
 
 ### Installation on Windows*
 
-9. To use the toolkit Python client on a Windows computer, you will need to install the Anaconda Python distribution. You can install this software through an msi, which can be found on the Anaconda download page.
+9. To use the toolkit Python client on a Windows-based computer, you will need to install the Anaconda Python distribution. You can install this software through an msi which can be found on the Anaconda download page.
 
 9. Before installing the toolkit Python client, you must first install NumPy and Pandas through Anaconda. Open a command line terminal and run the following command:
 
     `$ pip install --extra-index-url https://pypi.analyticstoolkit.intel.com/latest/simple/ trustedanalytics`
 
-    All the dependencies for the Intel® Analytics Toolkit for Apache Hadoop* software package will be installed automatically.
+    All the dependencies for the Analytics Toolkit for Apache Hadoop* software package will be installed automatically.
 
 ### Installation on Linux*
 
@@ -52,7 +52,6 @@ You can create an Intel® Analytics Toolkit for Apache Hadoop* software server d
 9. After installing Python 2.7 and pip, run the following command to install the toolkit client:
 
     `$ pip install --extra-index-url https://pypi.analyticstoolkit.intel.com/latest/simple/ trustedanalytics`
-
 
 
 ### Configuration
