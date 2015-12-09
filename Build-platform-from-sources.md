@@ -9,8 +9,8 @@ Note that the instructions for building platform from sources are currently unde
 1.    Clone the repositories of projects listed in `versions.yml` file.
 
     _Notes:_
-    * Names listed in `versions.yml` file represent names under which applications will pushed to Cloud Foundry and may differ from names of their corresponding repositories.
-    * Multiple applications may derive from the same sources/repositories (worlds-simplest-service-broker, application-broker). For such applications clone the corresponding repository only once. The list of differences is presented in the table below.
+    * Names listed in `versions.yml` file represent names under which applications will pushed to Cloud Foundry and may differ from names of their corresponding repositories. The list of differences is presented in the table below.
+    * Multiple applications may derive from the same sources/repositories (worlds-simplest-service-broker, application-broker). For such applications clone the corresponding repository only once. 
 
 
     | Name in `versions.yml` |        Repository name          |
@@ -48,16 +48,16 @@ Note that the instructions for building platform from sources are currently unde
       git clone git@github.com:trustedanalytics/spring-project-template.git
       ```
 
-Perform the steps described below for each application listed in `versions.yml`. From this point, steps to be taken depend on the language in which each application was written. In case of difficulties, please refer to the particular project's Readme file.
+Perform the steps described below for each application listed in `versions.yml`. Note that commits pointing to the version of each application are tagged by the name of the latest release, eg. 'TAP-2015-DEC-1'. 
+
+From this point, steps to be taken depend on the language in which each application was written. In case of difficulties, please refer to the particular project's Readme file.
 
 ### Java projects:
 * Navigate to the project's directory.
 
-* Find a commit which points to a desired version of the application (check "Useful tips" section at the end of this page).
-
-* Checkout to the selected commit:
+* Checkout to the commit tagged as release:
   ```
-  git checkout <commit_sha>
+  git checkout `<release_name>`
   ```
 * Open `pom.xml` file
 
@@ -65,7 +65,7 @@ Perform the steps described below for each application listed in `versions.yml`.
 
 * If you haven't installed this particular version of parent pom:
   * Navigate to the cloned parent pom directory (`trustedanalytics_dependencies/trustedanalytics-cloud-parent`or `trustedanalytics_dependencies/spring-project-template`)
-  * Find the commit pointing to the desired version of parent pom. It can be identified in the same way as other Java projects' versions ( `git grep '<version>version_number_from_pom.xml</version>' $(git rev-list --all)` ).
+  * Find the commit pointing to the desired version of parent pom. It can be identified in the way described in "Useful tips" section at the end of this page ( `git grep '<version>version_number_from_pom.xml</version>' $(git rev-list --all)` ).
 
    * Checkout to the selected commit:
      ```
@@ -87,7 +87,7 @@ Perform the steps described below for each application listed in `versions.yml`.
    git clone git@github.com:trustedanalytics/<dependency_name>
    ``` 
 
- * Find the commit which points to the desired version of the dependency (`version` field in `project/dependencies/dependency/` section). It can be identified in the same way as other Java projects' versions ( `git grep '<version>version_from_pom.xml</version>' $(git rev-list --all)` ).
+ * Find the commit which points to the desired version of the dependency (`version` field in `project/dependencies/dependency/` section). It can be identified in the way described in "Useful tips" section at the end of this page ( `git grep '<version>version_number_from_pom.xml</version>' $(git rev-list --all)` ).
 
  * Checkout to the selected commit:
    ```
@@ -117,11 +117,9 @@ Perform the steps described below for each application listed in `versions.yml`.
 ### Python projects (Data Catalog)
 * Navigate to the project's directory.
 
-* Find a commit which points to a desired version of the application.
-
-* Checkout to the selected commit:
+* Checkout to the commit tagged as release:
   ```
-  git checkout <commit_sha>
+  git checkout `<release_name>`
   ```
 
 * Activate virtualenv:
@@ -154,11 +152,9 @@ Perform the steps described below for each application listed in `versions.yml`.
 ### JavaScript/Node.js projects (Console)
 * Navigate to the project's directory.
 
-* Find a commit which points to a desired version of the application.
-
-* Checkout to the selected commit:
+* Checkout to the commit tagged as release:
   ```
-  git checkout <commit_sha>
+  git checkout `<release_name>`
   ```
 
 * Install Node dependencies:
@@ -194,11 +190,9 @@ Perform the steps described below for each application listed in `versions.yml`.
 ### Go projects
 * Navigate to the project's directory.
 
-* Find a commit which points to a desired version of the application.
-
-* Checkout to the selected commit:
+* Checkout to the commit tagged as release:
   ```
-  git checkout <commit_sha>
+  git checkout `<release_name>`
   ```
 
 * Build project:
@@ -224,12 +218,12 @@ Once you have all zipped artifacts, move all of them to one directory and contin
 
 For different project languages project version can be found in different files, as described by the table below. The table shows the relation between programming language and: name of file in which application version will be found, expression that we're searching for in the file structure. As an example version `0.4.2` will be used. 
 
-| Language           | File name containing app version | Expression               |
-|--------------------|:--------------------------------:|--------------------------|
-| Java               | pom.xml                          | <version>0.4.2</version> |
-| Python             | manifest.yml                     | VERSION: "0.4.2"         |
-| JavaScript/Node.js | package.json                     | "version": "0.4.2"       |
-| Go                 | manifest.yml                     | VERSION: "0.4.2"         |
+| Language           | File name containing app version | Expression                   |
+|--------------------|:--------------------------------:|------------------------------|
+| Java               | pom.xml                          | `<version>0.4.2</version>`   |
+| Python             | manifest.yml                     | `VERSION: "0.4.2"`           |
+| JavaScript/Node.js | package.json                     | `"version": "0.4.2"`         |
+| Go                 | manifest.yml                     | `VERSION: "0.4.2"`           |
 
 Execute:
   ```
