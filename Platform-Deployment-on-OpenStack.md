@@ -95,7 +95,7 @@ http://10.91.120.12:5000/v2.0
 ![](wikiImages/openstack-api.png)
 
 ## Local setup
-> Purpose of this step is to verify that your workstation have all necessary tools installed. It should take no longer than 10 minutes.
+> The purpose of this step is to verify that your workstation have all necessary tools installed. It should take no longer than 10 minutes.
 
 When logging in for the first time, please follow instructions at: https://github.com/trustedanalytics/platform-wiki/wiki/Platform-Deployment-Procedure-local-setup
 
@@ -108,7 +108,7 @@ cp terraform.tfvars.example terraform.tfvars
 ```
 
 ### Providing information for terraform-openstack-intel
-> Purpose of this step is to provide all necessary data for provisioning scripts. It should take no longer than 10 minutes.
+> The purpose of this step is to provide all necessary data for provisioning scripts. It should take no longer than 10 minutes.
 
 You will need to create keys for CDH and Jumpbox. You can make it by using the _ssh-keygen_ command. Make sure to specify full path to your keys.
 Use any editor you like to edit the _terraform.tfvars_ file.
@@ -136,7 +136,7 @@ Use any editor you like to edit the _terraform.tfvars_ file.
  21 dns2=”{dns server}" # comment if not needed
 ```
 After you set all variables, run the following:
-> Purpose of this step is to provision environment on OpenStack. It can take up to 2 hours, depending on you hardware and network connection.
+> The purpose of this step is to provision environment on OpenStack. It can take up to 2 hours, depending on you hardware and network connection.
 
 ```
 make update
@@ -148,7 +148,7 @@ make provision
 Since OpenStack resources aren’t always available when requested, don’t panic if an error occurs while the _make apply_ or _make provision_ commands execute. Simply run the command again.
 
 ## Set up bosh deployment
-> Purpose of this step is to deploy application platform and TAP applications to your environment. It can take up to 2-4 hours, depending on you hardware and network connection.
+> The purpose of this step is to deploy application platform and TAP applications to your environment. It can take up to 2-4 hours, depending on you hardware and network connection.
 
 Follow the instructions from this document: https://github.com/trustedanalytics/platform-wiki/wiki/Platform-Deployment-Procedure:-bosh-deployment
 
