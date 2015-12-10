@@ -14,7 +14,7 @@
 > We constantly strive to make TAP deployment easier and more resilient to physical environment differences. Currently, TAP validated prerequisites include:
 
 * Supported OpenStack versions
-    * Mirantis 6.0. It ships with Openstack Juno v. 2014.2.1, which requires [workarounds](https://github.com/trustedanalytics/platform-wiki/wiki/Mirantis-OpenStack-Deployment#manual-steps)
+    * Mirantis 6.0: ships with Openstack Juno v. 2014.2.1, which requires [workarounds](https://github.com/trustedanalytics/platform-wiki/wiki/Mirantis-OpenStack-Deployment#manual-steps)
     * RedHat Openstack distribution based on Kilo v. 2015.1.1 
 * Tenant with at least: 128 vCPU, 256GB RAM, 2TB for Root, 2TB for Volumes
 * Networking (neutron) configured with dedicated 4 floating IPs (not limited to random DHCP)
@@ -51,7 +51,7 @@
 The detailed installation procedure for Mirantis OpenStack, along with possible problem resolutions can be found [here](https://github.com/trustedanalytics/platform-wiki/wiki/Mirantis-OpenStack-Deployment).
 
 ## Configuration steps for new deployment
-> Purpose of this step is to prepare OpenStack tenant for TAP installation. It should take no longer than 20 minutes.
+> The purpose of this step is to prepare OpenStack tenant for TAP installation. It should take no longer than 20 minutes.
 
 1. OpenStack is up and running, with Ubuntu/Centos images uploaded. If not, please ask your OpenStack administrator to add these images as follow:
 
@@ -68,7 +68,7 @@ Container Format: bare
 Disk Format: qcow2
   ```
 2. Log in with administrator rights.
-3. Change default flavor setting (memory) of Openstack._(follow http://docs.openstack.org/user-guide-admin/cli_manage_flavors.html)._
+3. Change default flavor setting (memory) of Openstack (follow http://docs.openstack.org/user-guide-admin/cli_manage_flavors.html)._
 9. Go to the identity panel and create a new project.
 ![](wikiImages/openstack-project1.png)
 ![](wikiImages/openstack-project2.png)
