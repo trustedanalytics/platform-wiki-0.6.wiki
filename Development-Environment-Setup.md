@@ -62,7 +62,7 @@ sudo apt-get install oracle-java8-installer oracle-java8-set-default
 ```
 
 ### Maven 
-(If you are new to Maven, learn more at https://maven.apache.org/guides/getting-started/)
+If you are new to Maven, learn more at https://maven.apache.org/guides/getting-started/
 
 ```
 sudo apt-get install maven
