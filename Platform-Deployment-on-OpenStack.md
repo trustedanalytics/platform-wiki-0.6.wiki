@@ -105,6 +105,7 @@ When logging in for the first time, please follow instructions at: https://githu
 git clone git@github.com:trustedanalytics/terraform-openstack-intel.git
 cd terraform-openstack-intel
 cp terraform.tfvars.example terraform.tfvars
+make update
 ```
 
 ### Providing information for terraform-openstack-intel
@@ -139,7 +140,6 @@ After you set all variables, run the following:
 > The purpose of this step is to provision environment on OpenStack. It can take up to 2 hours, depending on you hardware and network connection.
 
 ```
-make update
 make plan
 make apply
 make provision
