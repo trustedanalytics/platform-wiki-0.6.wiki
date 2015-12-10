@@ -2,7 +2,7 @@ Note that the instructions for building platform from sources are currently unde
 
 > Before you start, make sure that you have the required [ tools ] (Development Environment Setup) installed.
 
-## Building Trusted Analytics Platform from sources:
+# Building Trusted Analytics Platform from sources:
 
 1.    Download `versions.yml` file from [latest release version of platform-appstack](https://github.com/trustedanalytics/platform-appstack/releases). `versions.yml` file contains a list of names of projects to be built and their release versions accordingly.
 
