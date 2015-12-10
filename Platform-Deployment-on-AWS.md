@@ -6,7 +6,7 @@
 
 * Create an AWS account if one hasn't been created previously. The account/user needs to be capable of manipulating AWS EC2/S3/Route 53 resources.
 * **Request region EC2 instance limit increase** via AWS support (default: 20, required as described in [[Pricing Matrix for AWS Deployments]] + 10 more needed for deployment process).
-* **Check for number of free VPC EIPs** and if necessary, request EC2-VPC Elastic IPs limit increase via AWS support.
+* **Check for the number of free VPC EIPs** and if necessary, request EC2-VPC Elastic IPs limit increase via AWS support.
 * If you intend to use **AWS SES** as your smtp service, please request appropriate SES sending limit rate via AWS support.
 
 #### Get your AWS keys
@@ -38,7 +38,7 @@ This example deployment uses the following keys:
 
 If you already have a key pair created, you can skip the step of creating a new key pair, described below. You will still however need to place a copy of the pem file, as shown below.
 
-Make sure that your deployment region is selected as the AWS Region. Click on “Key Pairs” in the left menu then click on “Create Key Pair”.
+Make sure that your deployment region is selected as the AWS Region. Click on “Key Pairs” in the left menu and then click on “Create Key Pair”.
 ![](wikiImages/tf-training-manual11.png)
 
 Name your key pair “bosh” and click on “Yes”:
@@ -83,7 +83,7 @@ During the AWS Configuration you obtained AWS keys:
     ~/.ssh/bosh.pem
 ```
 #### Edit variable file
-Generate a secure password for CF admin account, write it down. Using a text editor (in the examples we will use vi) to edit the **terraform.tfvars** file. Fill **aws_access_key**, **aws_secret_key**, **aws_key_path** and **aws_key_name** (the downloaded AWS private ssh key), **aws_region** (AWS deployment region). Also, set up your future CF admin password **cf_admin_pass**, as well as appropriate **deployment_size**. Note that cf_admin_pass cannot contain special characters due to the limitations of CloudFoundry, so make sure you use characters in [0-9A-Za-z].
+Generate a secure password for CF admin account and write it down. Using a text editor, edit the **terraform.tfvars** file. In the examples we will use vi. Fill **aws_access_key**, **aws_secret_key**, **aws_key_path** and **aws_key_name** (the downloaded AWS private ssh key), **aws_region** (AWS deployment region). Also, set up your future CF admin password **cf_admin_pass**, as well as appropriate **deployment_size**. Note that cf_admin_pass cannot contain special characters due to the limitations of CloudFoundry, so make sure you use characters in [0-9A-Za-z].
 
 ```bash
     $ vi terraform.tfvars
@@ -173,7 +173,7 @@ Run generate_inv.sh script which will log you into cloudera-launcher, then run a
 This script asks for accepting Oracle JDK license terms and for the vault password. The password needs to be delivered by the vault owner. 
 
 :warning: This step takes about 1 hour. After it finishes, check the final output `PLAY RECAP ****` section. 
-If the section contains any errors meaning there are rows containing `failed` value other than zero, re-run `bash run_ansible.sh`.
+If the section contains any errors, meaning there are rows containing `failed` value other than zero, re-run `bash run_ansible.sh`.
 
 :information_source: In order to connect to CDH manager WebUI, you will need to set up port forwarding.
 
