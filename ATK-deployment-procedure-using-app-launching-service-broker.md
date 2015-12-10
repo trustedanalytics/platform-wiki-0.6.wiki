@@ -97,10 +97,10 @@ applications:
 
 
 #### Download ATK
-Download ATK from S3. The latest working version is:  ```https://s3.amazonaws.com/gao-internal-archive/sprint29/atk.tar.gz```. Unpack it to the _apps/atk_ directory inside the app-launching-service-broker.  (Use the name you specified during cloning.)
+Download ATK from S3. The latest version is:  ```https://s3.amazonaws.com/gao-internal-archive/sprint29/atk.tar.gz```. Unpack it to the _apps/atk_ directory inside the app-launching-service-broker. Use the name you specified during cloning.
 
 #### Prepare ATK
-9. Add _manifest.yml_. It should look like the following which can copy without changing anything:
+9. Add _manifest.yml_. It should look like the following which you can copy without changing anything:
 
     ```
     ---
