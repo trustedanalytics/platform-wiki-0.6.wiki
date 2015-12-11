@@ -1,12 +1,12 @@
 1. To add a HUE service to the Cloudera cluster, note on which machines it was placed.
 
-9. Create a new ELB instance in Amazon:
+9. Create a new ELB instance in AWS:
     * Should be forwarding port 443 HTTPS to port 8888 HTTPS .
-    * Should be in the same subnet as the NAT instance. (One is sufficient.)
+    * Should be in the same subnet as the NAT instance (one is sufficient).
     * Fill in the private key, certificate, and the chain.
     * Create a new security group allowing access to all on port 443.
     * A simple TCP health check will do.
-9. Modify the security group of Cloudera to allow access from the ELB security group to _all_ ports. (This is suggested by Amazon support; using only one port doesn't work).
+9. Modify the security group of Cloudera to allow access from the ELB security group to _all_ ports. (This is suggested by AWS support; using only one port doesn't work).
 
 9. Modify HUE instance settings on the Cloudera cluster:
     * Enable HTTPS.
