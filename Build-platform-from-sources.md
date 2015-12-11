@@ -30,7 +30,6 @@ Note that the instructions for building platform from sources are currently unde
       ```
         * worlds-simplest-service-broker
         * gateway
-        * atk
         * application-broker
         * app-launcher-helper
 
