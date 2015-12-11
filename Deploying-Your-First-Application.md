@@ -32,7 +32,7 @@ $ cf push your_app
 
 ## Viewing the Application and its Instance in TAP
 
-With the application successfully pushed, you can now view it on your instance of TAP. Go the TAP Console >> Applications to view the app's instance. Clicking the URL will load the app. Clicking "See details" will reveal the profile of the app with controls to start|stop|restage it.
+With the application successfully pushed, you can now view it on your instance of TAP. Go the TAP Console >> Applications to view the app's instance. Clicking the URL will load the app. Clicking "See details" will reveal the profile of the application with controls to start|stop|restage it.
 
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_console_spring_music_app_instance.png)
 
