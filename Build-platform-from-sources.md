@@ -1,5 +1,3 @@
-Note that the instructions for building platform from sources are currently under development.
-
 > Before you start, make sure that you have the required [ tools ] (Development Environment Setup) installed.
 
 # Building Trusted Analytics Platform from sources:
