@@ -10,7 +10,7 @@
     ```
     ./bin/fetch_cf_cli.sh
     ```
-9. Open _manifest.yml_ then edit the broker name (which must be unique, for example, _atk-broker_) and add _env_ values:
+9. Open _manifest.yml_ and then edit the broker name (which must be unique, for example, _atk-broker_). Add _env_ values:
 
     ```
     CF_API: http://api.<domain>
@@ -66,9 +66,9 @@
 
 #### Create ATK-required files
 
-9. Create the ```apps/atk/``` directory inside the app-launching-service-broker. (Use the name you specified during cloning.)
+9. Create the ```apps/atk/``` directory inside the app-launching-service-broker. Use the name you specified during cloning.
 
-    - Add _apps/atk/manifest.yml_. It should look like this. (You can copy the following without changing anything.)
+    - Add _apps/atk/manifest.yml_. It should look like this (you can copy the following without changing anything):
 
     ```
     ---
@@ -100,11 +100,11 @@
     spark.eventLog.enabled = "true"
     spark.eventLog.dir = "hdfs://ip-10-10-10-236.us-west-2.compute.internal:8020/user/spark/applicationHistory"
     ```
-    Where the example value _ip-10-10-10-236.us-west-2.compute.internal_ is the hostname of hdfs namenode.
+    The example value _ip-10-10-10-236.us-west-2.compute.internal_ is the hostname of hdfs namenode.
 
 #### Push broker
 
-Go to the broker's main directory and push the broker with ```cf push```. This will create a service broker application.If it is the first push of _atk-broker_, you need to create a service broker and enable access to this service. (```<service_broker_name>``` should be unique. For example, atk*, ```<your_service_name>``` should be the same as services -> name in catalog.json or check it using cf service-access):
+Go to the broker's main directory and push the broker with ```cf push```. This will create a service broker application. If it is the first push of _atk-broker_, you need to create a service broker and enable access to this service. ```<service_broker_name>``` should be unique. For example, atk*, ```<your_service_name>``` should be the same as services -> name in catalog.json or check it using cf service-access:
 
     ```
     cf create-service-broker <service_broker_name> admin admin http://<app-url>
