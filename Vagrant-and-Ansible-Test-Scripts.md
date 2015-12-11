@@ -12,7 +12,7 @@
     sudo dpkg -i vagrant_1.7.2_x86_64.deb`
     ```
 
-9. Do the following only on Intel machines, when you need to have a proxy:
+9. Do the following only on Intel-based machines, when you need to have a proxy:
     ```
     sudo apt-get install libffi-dev
     sudo apt-get install build-essential
