@@ -50,6 +50,6 @@ Go to Console >> Marketplace and browse to the "MongoDB" service. Click on it an
 
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_console_add_mongodb_instance.png)
 
-Going back to Console >> Applications, view your "spring-music" profile by clicking the "See details" link. Click on the "Bindings" tab. You should see the "myMongo" instance listed in the "Available service instances" to the right. Click "Bind". You will now be promoted to click "Restage" so the application will be restaged and bound to the MongoDB instance you created. Once restaged, all data entered will be stored in the MongoDB instance, thus creating a persistent data store for the application.
+Going back to Console >> Applications, view your "spring-music" profile by clicking the "See details" link. Click on the "Bindings" tab. You should see the "myMongo" instance listed in the "Available service instances" to the right. Click "Bind". You will now be prompt to click "Restage" so the application will be restaged and bound to the MongoDB instance you created. Once restaged, all data entered will be stored in the MongoDB instance, thus creating a persistent data store for the application.
 
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_console_bind_service.png)
