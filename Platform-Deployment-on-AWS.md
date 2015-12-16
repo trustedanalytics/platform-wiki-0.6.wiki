@@ -67,10 +67,13 @@ After receiving your AWS keys, you can supply these values to Terraform to deplo
 
 Verify that your GitHub account has access to `https://github.com/trustedanalytics/terraform-aws-intel.git` repository. If you don't have access to this repository, the next step will fail.
 
-Obtain Terraform configuration data by executing the following:
+Identify the latest `terraform-aws-intel` release by checking https://github.com/trustedanalytics/terraform-aws-intel/releases/latest. The release name will look like this: `TAP-2015-DEC-1` (`TAP-<year>-<month>-<release number this month>`).
+
+Obtain Terraform configuration data from the latest release tag by executing the following:
 ```bash
     $ git clone https://github.com/trustedanalytics/terraform-aws-intel.git
     $ cd terraform-aws-intel
+    $ git checkout <release name>
     $ cp terraform.tfvars.example terraform.tfvars
 ```
 During the AWS Configuration you obtained AWS keys:
