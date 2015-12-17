@@ -29,8 +29,7 @@ This wiki page describes necessary steps to deploy TAP in a hybrid configuration
 
 ## Changes in deployment
 
-There will be a few changes in general deployment procedure, but base will remain the same.
-For now we don't have fully automated install.
+There are some changes to the general deployment procedure as described below.
 
 > After ```make update```
 
