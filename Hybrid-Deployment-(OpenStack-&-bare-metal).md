@@ -3,8 +3,6 @@ Beta version.
 # Hybrid installation (OpenStack & bare-metal)
 This wiki page describes necessary steps to deploy TAP in a hybrid configuration. Cloud Foundry part is deployed in OpenStack and Hadoop cluster is deployed on bare-metal.
 
-As the result, env needs additional four floating IP.   
-
 ## Prerequisites
  * OpenStack tenant with at least: 100vCPU, 328GB RAM, 1.5TB Storage
  * Total of 9 floating IPs.
