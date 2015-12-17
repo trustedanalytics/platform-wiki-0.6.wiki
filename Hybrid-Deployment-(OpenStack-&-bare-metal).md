@@ -47,6 +47,11 @@ There are some changes to the general deployment procedure (refer to: https://gi
  * all consul masters
  * cdh-manager
 * Login to cdh-launcher host (IP can be found in Horizon) as centos user using ssh key defined in terraform
+* Manualy run **provision.sh** with arguments:
+
+> ./provision.sh \<CDH-manager-floating-IP\> \<CDH-master-0-IP\>,\<CDH-master-1-IP\>,\<CDH-master-2-IP\>,...,\<CDH-master-N-IP\> \<CDH-worker-0-IP\>,\<CDH-worker-1-IP\>,\<CDH-worker-2-IP\>,...,\<CDH-worker-N-IP\> \<CONSUL-master-0-floating-IP>\,\<CONSUL-master-1-floating-IP\>,\<CONSUL-master-2-floating-IP\> \<NTP-server-1-IP\>,\<NTP-server-2-IP\> [http://your-proxy.com:8080] [http://your-ssl-proxy.com:8443]
+
+
 * Follow instructions from README-CUSTOM_INSTALL.txt on cdh-launcher
  * Set proper options at defaults/cdh.yml:
   * data paths (configured on bare-metal hosts)
