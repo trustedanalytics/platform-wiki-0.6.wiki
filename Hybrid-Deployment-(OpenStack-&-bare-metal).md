@@ -29,7 +29,7 @@ This wiki page describes necessary steps to deploy TAP in a hybrid configuration
 
 ## Changes in deployment
 
-There are some changes to the general deployment procedure as described below.
+There are some changes to the general deployment procedure (refer to: https://github.com/trustedanalytics/platform-wiki/wiki/Platform%20Deployment%20on%20OpenStack#clone-the-repo) as described below.
 
 > After ```make update```
 
