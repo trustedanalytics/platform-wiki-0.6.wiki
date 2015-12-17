@@ -1,12 +1,14 @@
 Beta version.
 
-# Bare-metal mixed installation
-Due to performance reasons, part of CDH cluster will be deployed on physical hosts: cdh workers and masters.  
-Rest of env will be deployed on OpenStack.  
+# Hybrid installation (OpenStack & bare-metal)
+This wiki page describes necessary steps to deploy TAP in a hybrid configuration. Cloud Foundry part is deployed in OpenStack and Hadoop cluster is deployed on bare-metal.
+
 As the result, env needs additional four floating IP.   
 
 ## Prerequisites
-Please follow requirements from https://github.com/trustedanalytics/platform-wiki/wiki/Platform-Deployment-on-OpenStack
+ * OpenStack tenant with at least: 100vCPU, 328GB RAM, 1.5TB Storage
+ * Total of 9 floating IPs.
+ * The other OpenStack requirements are listed here: https://github.com/trustedanalytics/platform-wiki/wiki/Platform-Deployment-on-OpenStack
 
 ### Preparations specific for bare-metal hosts
 
