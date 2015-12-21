@@ -1,3 +1,5 @@
+> [Wiki Home](Home) ▸ [[Model Development by a Data Scientist]] ▸ **Primitive Anomaly Detection**
+
 > As a data scientist, build a model for anomaly detection in a data stream with a single dimension (metric).
 
 ## Preconditions 
