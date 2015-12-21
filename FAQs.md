@@ -1,6 +1,6 @@
-## App and Deployment FAQs
+## Applications and Deployment FAQs
 
-**Q: How do I deploy an example Java app?**<br />
+**Q: How do I deploy an example Java application?**<br />
     ```
     git clone https://github.com/cloudfoundry-samples/spring-music.git
     cd spring-music
@@ -12,10 +12,10 @@ If you are developing your own application with maven:
 
     vim manifest.yml # see https://github.com/cloudfoundry-samples/spring-music/blob/master/manifest.yml for reference
     mvn clean package
-    cf push -n [hostname] # your app will be visible under [hostname].domain.com
+    cf push -n [hostname] # your application will be visible under [hostname].domain.com
    
 
-**Q: My app didn't run on CF. What should I do?**
+**Q: My application didn't run on CF. What should I do?**
 
 * Check if your jar is working:<br>
     `java -jar target/[jar-name].jar`
@@ -33,7 +33,7 @@ If you are developing your own application with maven:
     cf bind-service spring-music spring-music-pg
     cf restart spring-music
 
-**Q: How can I get a shell session for my app?** <br />
+**Q: How can I get a shell session for my application?** <br />
 
 You can get a new container in Cloud Foundry containing your application code with the _cf-ssh_ tool. See https://blog.starkandwayne.com/2014/07/14/running-one-time-tasks-in-cloud-foundry/
 
@@ -127,10 +127,10 @@ Only "space developer" can deploy apps
 There are cloud foundry commands to add services to Marketplace.
 Please refer to cloud foundry documentation for development of new services. (how to code a new service)
 
-**Q: How much time should I give an app to re-stage?**<br />
+**Q: How much time should I give an application to re-stage?**<br />
 It depend on application startup procedure. If the application startup procedure is long it will take time.
 
-**Q: How do I configure an app to automatically re-stage or deploy another instance of itself?**<br />
+**Q: How do I configure an application to automatically re-stage or deploy another instance of itself?**<br />
 - Write scripts on unix to automatically re-stage using cf command line.
 - There is automatic pay increase or decrease instance. Cf command line can be used to deploy another instance.
 - There are ample opportunity to write application specific scaling script
