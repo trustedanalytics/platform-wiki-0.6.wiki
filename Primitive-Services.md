@@ -1,3 +1,5 @@
+> [Wiki Home](Home) ▸ **Primitive Services**
+
 Enter the following command to display a list of already deployed primitives:
 
     cf marketplace
