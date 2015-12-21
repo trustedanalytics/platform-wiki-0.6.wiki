@@ -1,3 +1,5 @@
+> [Wiki Home](Home) ▸ **Platform User Interface**
+
 > PaaS user interface
 
 # Architecture
