@@ -1,4 +1,4 @@
-> [Wiki Home](Home) ▸ [Getting Started Guide](Getting Started Guide) ▸ **Space Shuttle Demo Application**
+> [Wiki Home](Home) ▸  **Space Shuttle Demo Application**
 
 Here you will find a description on how to set up a simple demo application by using some of the platform features. 
 
