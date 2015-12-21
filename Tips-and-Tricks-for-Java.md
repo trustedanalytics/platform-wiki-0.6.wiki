@@ -1,3 +1,5 @@
+> [Wiki Home](Home) ▸ **Tips and Tricks for Java**
+
 ### Reading application properties with Spring
 You can read complex _env_ variables with Spring very easily. For example:
 
