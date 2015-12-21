@@ -1,4 +1,6 @@
-Do the following:
+> [Wiki Home](Home) ▸ **Accessing MySQL DB via PhPMyAdmin**
+
+Apply the following steps:
 
 9. Get the PhpMyAdmin tool:
 
