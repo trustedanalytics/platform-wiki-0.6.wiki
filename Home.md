@@ -8,7 +8,7 @@
   - [Platform Administration](Getting-Started-Guide#Platform-Administration)
   - [Application Deployment and Configuration](Getting-Started-Guide#Application-Deployment-and-Configuration)
   - [Working with Data in TAP](Getting-Started-Guide#Working-with-Data-in-TAP)
-  - [TAP Analytics Toolkit (ATK)](Getting-Started-Guide#TAP-Analytics-Toolkit-(ATK))
+  - [TAP Analytics Toolkit (ATK)](Getting-Started-Guide#tap-analytics-toolkit-atk)
 * [Trusted Analytics JIRA Project](https://trustedanalytics.atlassian.net/)
 * PaaS Architecture
   - [[System Access Overview]]
