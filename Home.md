@@ -24,7 +24,7 @@
   - [Self-service as a Data Scientist](Data Scientist Self-Service)
   - [Model Development by a Data Scientist](Model Development by a Data Scientist)
   - [Publishing as a Data Scientist](Data Scientist Publishing)
-  - [Provisioning as a Developer](Use of Microservices in App)
+  - [Provisioning as a Developer](Provisioning as a Developer)
   - [Service Metric Review as a Data Scientist](Service Metrics)
 * Platform Tips and Tricks
   - [[Tips and Tricks for Java]]
