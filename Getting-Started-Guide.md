@@ -17,6 +17,7 @@ This is a user journey and guide for Getting Started with Trusted Analytics Plat
 
 ## Application Deployment and Configuration
 * [Development environment setup](Development-environment-setup)
+* [Development guidelines](Development-guidelines)
 * [Deploying your first application](Deploying-your-First-Application)
 
 ## Working with Data in TAP
