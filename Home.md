@@ -5,6 +5,10 @@
 * [Overview of Trusted Analytics Platform](Overview of Trusted Analytics Platform)
 * [Getting Started Guide](Getting Started Guide)
   - [Platform and Infrastructure Deployment](Getting-Started-Guide#Platform-and-Infrastructure-Deployment)
+  - [Platform Administration](Getting-Started-Guide#Platform-Administration)
+  - [Application Deployment and Configuration](Getting-Started-Guide#Application-Deployment-and-Configuration)
+  - [Working with Data in TAP](Getting-Started-Guide#Working-with-Data-in-TAP)
+  - [TAP Analytics Toolkit (ATK)](Getting-Started-Guide#TAP-Analytics-Toolkit-(ATK))
 * [Trusted Analytics JIRA Project](https://trustedanalytics.atlassian.net/)
 * PaaS Architecture
   - [[System Access Overview]]
