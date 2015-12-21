@@ -6,8 +6,8 @@ This is a user journey and guide for Getting Started with Trusted Analytics Plat
 * [Platform deployment on AWS](Platform-Deployment-on-AWS)
 * [Platform deployment on OpenStack](Platform-Deployment-on-OpenStack)
 * [Enabling HUE](enabling-hue)
-* [Installing SSL Certificate (Optional)](Installing-SSL-Certificate)
-* [Platform Monitoring (Optional)](Platform-Monitoring)
+* [Installing SSL certificate (Optional)](Installing-SSL-Certificate)
+* [Platform monitoring (Optional)](Platform-Monitoring)
 * [Mysql-cluster-(Percona-XtraDB)(Optional)](Mysql-cluster-(Percona-XtraDB))
 
 ## Platform Administration
@@ -21,7 +21,7 @@ This is a user journey and guide for Getting Started with Trusted Analytics Plat
 * [Deploying your first application](Deploying-your-First-Application)
 
 ## Working with Data in TAP
-* [Data Acquisition](Data-Acquisition)
+* [Data acquisition](Data-Acquisition)
 * [A sample application for ingesting data through TAP and Kafka](https://github.com/trustedanalytics/ingestion-ws-kafka-hdfs)
 * [A sample application for reading a dataset from HDFS](https://github.com/trustedanalytics/dataset-reader-sample)
 
