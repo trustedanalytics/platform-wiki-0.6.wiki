@@ -1,3 +1,4 @@
+> [Wiki Home](Home) ▸ **Pricing Matrix for AWS Deployments**
 
 The following breakdowns are only suggestions.  Please note:
  - **The deployment phase requires approximately 10 more instances than the total claimed by the platform after the deployment is finished.**
