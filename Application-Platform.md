@@ -1,4 +1,4 @@
-> [Wiki Home](Home) ▸ [Overview of Trusted Analytics Platform](Overview of Trusted Analytics Platform) ▸ **Application Platform**
+> [Wiki Home](Home) ▸ **Application Platform**
 
 
 ### Cloud Foundry
