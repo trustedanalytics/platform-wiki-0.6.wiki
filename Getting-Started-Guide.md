@@ -5,7 +5,7 @@ This is a user journey and guide for Getting Started with Trusted Analytics Plat
 ## Platform and Infrastructure Deployment
 * [Platform deployment on AWS](Platform-Deployment-on-AWS)
 * [Platform deployment on OpenStack](Platform-Deployment-on-OpenStack)
-* [Using ELB to make HUE available](Using-ELB-to-make-HUE-available)
+* [Enabling HUE](enabling-hue)
 * [Installing SSL Certificate (Optional)](Installing-SSL-Certificate)
 * [Platform Monitoring (Optional)](Platform-Monitoring)
 * [Mysql-cluster-(Percona-XtraDB)(Optional)](Mysql-cluster-(Percona-XtraDB))
