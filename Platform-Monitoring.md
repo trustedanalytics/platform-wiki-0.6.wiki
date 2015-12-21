@@ -1,3 +1,5 @@
+> [Wiki Home](Home) ▸ [Getting Started Guide](Getting Started Guide) ▸ **Platform Monitoring**
+
 ##### Monitoring architecture
 ![](wikiImages/TrustedAnalyticsZabbix.png)
 
