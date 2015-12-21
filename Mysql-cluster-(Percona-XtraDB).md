@@ -1,3 +1,5 @@
+> [Wiki Home](Home) ▸ [Getting Started Guide](Getting Started Guide) ▸ **Mysql cluster (Percona XtraDB)**
+
 # Mysql cluster (Percona XtraDB)
 Created solution is based on:
 * odd number of db nodes with synchronous replication (Percona XtraDB Galera Cluster 5.6)
