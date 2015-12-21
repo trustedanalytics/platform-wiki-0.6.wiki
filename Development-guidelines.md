@@ -1,6 +1,6 @@
 > [Wiki Home](Home) ▸ [Getting Started Guide](Getting Started Guide) ▸ **Development Guidelines**
 
-# Development guidelines
+# Development Guidelines
 
 ## Coding style
 
