@@ -15,7 +15,6 @@
   - [[Data Platform]]
   - [[Primitive Services]]
   - [[ATK as a Service]]
-  - [[Data Acquisition]]
   - [[Platform User Interface]]
 * Use-cases
   - [Friction](High Level Use case)
