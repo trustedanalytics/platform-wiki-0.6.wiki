@@ -1,13 +1,14 @@
 > [Wiki Home](Home) ▸ [Getting Started Guide](Getting Started Guide) ▸ **Platform Monitoring**
 
-##### Monitoring architecture
-![](wikiImages/TrustedAnalyticsZabbix.png)
-
-The monitoring architecture consists of two main elements: 
+TAP monitoring architecture consists of two main elements: 
   * A server in the Cloud that runs a web interface and sends change notifications.
   * A proxy that is deployed onsite and reports to the central server.
 
 We are using Zabbix version 2.4 due to its automatic configuration capabilities.
+##### Monitoring architecture
+![](wikiImages/TrustedAnalyticsZabbix.png)
+
+
 
 ## Central server
 
