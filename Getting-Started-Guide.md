@@ -2,18 +2,20 @@
 
 This is a user journey and guide for Getting Started with Trusted Analytics Platform (TAP). The workflow may involve different users and developers in your organization where noted.
 
-## Installation and administration
+## Platform and Infrastructure Deployment
 * [Platform deployment on AWS](Platform-Deployment-on-AWS)
 * [Platform deployment on OpenStack](Platform-Deployment-on-OpenStack)
+
+## Platform Administration
 * [Creating a user account](Creating-a-user-account)
 * [Inviting users to a TAP instance](Inviting-Users-to-a-TAP-Instance)
 * [Managing users and spaces](Managing-Users-and-Spaces)
 
-## Application deployment and configuration
+## Application Deployment and Configuration
 * [Development environment setup](Development-environment-setup)
 * [Deploying your first application](Deploying-your-First-Application)
 
-## Working with data in TAP
+## Working with Data in TAP
 * [Data Acquisition](Data-Acquisition)
 * [A sample application for ingesting data through TAP and Kafka](https://github.com/trustedanalytics/ingestion-ws-kafka-hdfs)
 * [A sample application for reading a dataset from HDFS](https://github.com/trustedanalytics/dataset-reader-sample)
