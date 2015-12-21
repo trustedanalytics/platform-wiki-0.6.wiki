@@ -1,3 +1,5 @@
+> [Wiki Home](Home) ▸ **Using Data Catalog to download files from S3**
+
 1. Log on to S3 and go into the bucket that contains your file.
 
 9. Right-click your file and select _Download_.
