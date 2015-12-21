@@ -4,6 +4,7 @@
 
 * [Overview of Trusted Analytics Platform](Overview of Trusted Analytics Platform)
 * [Getting Started Guide](Getting Started Guide)
+  - [Platform and Infrastructure Deployment](Getting-Started-Guide#Platform-and-Infrastructure-Deployment)
 * [Trusted Analytics JIRA Project](https://trustedanalytics.atlassian.net/)
 * PaaS Architecture
   - [[System Access Overview]]
