@@ -1,3 +1,5 @@
+> [Wiki Home](Home) ▸ **Pricing Matrix for OpenStack Deployments**
+
 The following breakdowns are only suggestions.  Please note:
  - Assumes Cloud Foundry apps are 1 GB in size, with low CPU and disk utilization.
  - The workload will ultimately determine the horizontal and vertical sizing.
