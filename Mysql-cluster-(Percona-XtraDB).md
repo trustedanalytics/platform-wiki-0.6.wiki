@@ -1,6 +1,9 @@
 > [Wiki Home](Home) ▸ [Getting Started Guide](Getting Started Guide) ▸ **Mysql cluster (Percona XtraDB)**
 
 # Mysql cluster (Percona XtraDB)
+
+MySQL is available as docker services through Cloud Foundry. You may need however to install MySQL as a standalone service for better performance. The following instructions guide you through the installation process. 
+
 Created solution is based on:
 * odd number of db nodes with synchronous replication (Percona XtraDB Galera Cluster 5.6)
 * one backup server with standard mysql instance which fetches updates from one of the cluster db nodes through async replication and performs backups every day at night (one backup for one database)
