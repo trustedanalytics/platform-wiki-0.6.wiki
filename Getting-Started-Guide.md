@@ -15,7 +15,7 @@ This is a user journey and guide for Getting Started with Trusted Analytics Plat
 * [Inviting users to a TAP instance](Inviting-Users-to-a-TAP-Instance)
 * [Managing users and spaces](Managing-Users-and-Spaces)
 
-## Application Deployment and Configuration
+## Application Development, Deployment and Configuration
 * [Development environment setup](Development-environment-setup)
 * [Development guidelines](Development-guidelines)
 * [Deploying your first application](Deploying-your-First-Application)
