@@ -1,3 +1,5 @@
+> [Wiki Home](Home) ▸ [Getting Started Guide](Getting Started Guide) ▸ **Development Guidelines**
+
 # Platform development guidelines
 
 ## Coding style
