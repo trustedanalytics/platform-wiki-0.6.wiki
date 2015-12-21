@@ -1,4 +1,3 @@
-
 * [Overview of Trusted Analytics Platform](Overview of Trusted Analytics Platform)
 * [Getting Started Guide](Getting Started Guide)
   - [Platform and Infrastructure Deployment](Getting-Started-Guide)
@@ -17,12 +16,12 @@
   - [[ATK as a Service]]
   - [[Platform User Interface]]
 * Use-cases
-  - [Friction](High Level Use case)
+  - [High Level Use Case](High Level Use Case)
   - [Self-service as a Data Scientist](Data Scientist Self-Service)
-  - [Development as a Data Scientist](Data Scientist Model Development)
+  - [Model Development by a Data Scientist](Model Development by a Data Scientist)
   - [Publishing as a Data Scientist](Data Scientist Publishing)
-  - [Provisioning as a Developer](Use of Microservices in App)
-  - [Service Metric Review as a Data Scientist](Service Metrics)
+  - [Provisioning as a Developer](Provisioning as a Developer)
+  - [Service Metric Review as a Data Scientist](Service Metric Review as a Data Scientist)
 * Platform Tips and Tricks
   - [[Tips and Tricks for Java]]
   - [[Accessing MySQL DB via PhpMyAdmin]]
