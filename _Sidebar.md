@@ -6,6 +6,7 @@
   - [Application Development, Deployment and Configuration](Getting-Started-Guide#application-development-deployment-and-configuration)
   - [Working with Data in TAP](Getting-Started-Guide#working-with-data-in-tap)
   - [TAP Analytics Toolkit (ATK)](Getting-Started-Guide#tap-analytics-toolkit-atk)
+  - [Space Shuttle Demo Application](Space-Shuttle-Demo-Application)
   - [[FAQs]]
 * [Trusted Analytics JIRA Project](https://trustedanalytics.atlassian.net/)
 * PaaS Architecture
