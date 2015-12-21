@@ -1,4 +1,4 @@
-Here you will find a description, how to set up a simple demo application by using some of the platform features. 
+Here you will find a description on how to set up a simple demo application by using some of the platform features. 
 
 ![Streaming Process](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/Streaming_App.png)
 
