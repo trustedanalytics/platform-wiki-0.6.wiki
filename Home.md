@@ -21,17 +21,6 @@
   - [Publishing as a Data Scientist](Data Scientist Publishing)
   - [Provisioning as a Developer](Use of Microservices in App)
   - [Service Metric Review as a Data Scientist](Service Metrics)
-* Infrastructure and Platform Deployment
-  - [[Platform Deployment on AWS]]
-  - [[Platform Deployment on OpenStack]]
-  - [[Platform application layer deployment]]
-  - [[Using ELB to make HUE available]]
-  - [[Installing SSL Certificate]]
-  - [[Platform Monitoring]]
-  - [[Mysql-cluster-(Percona-XtraDB)]]
-* Development
-  - [[Development guidelines]]
-  - [[Development environment setup]]
 * Platform Tips and Tricks
   - [[FAQs]] (including Getting Started)
   - [[Tips and Tricks for Java]]
