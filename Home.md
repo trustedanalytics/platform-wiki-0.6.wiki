@@ -20,7 +20,7 @@
   - [[ATK as a Service]]
   - [[Platform User Interface]]
 * Use-cases
-  - [Friction](High Level Use case)
+  - [High Level Use Case](High Level Use Case)
   - [Self-service as a Data Scientist](Data Scientist Self-Service)
   - [Development as a Data Scientist](Data Scientist Model Development)
   - [Publishing as a Data Scientist](Data Scientist Publishing)
