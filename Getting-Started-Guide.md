@@ -8,7 +8,7 @@ This is a user journey and guide for Getting Started with Trusted Analytics Plat
 * [Enabling HUE](enabling-hue)
 * [Installing SSL certificate (Optional)](Installing-SSL-Certificate)
 * [Platform monitoring (Optional)](Platform-Monitoring)
-* [Mysql-cluster-(Percona-XtraDB)(Optional)](Mysql-cluster-(Percona-XtraDB))
+* [MySQL-cluster-(Percona-XtraDB)(Optional)](Mysql-cluster-(Percona-XtraDB))
 
 ## Platform Administration
 * [Creating a user account](Creating-a-user-account)
