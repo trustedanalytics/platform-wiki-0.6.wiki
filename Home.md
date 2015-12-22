@@ -26,7 +26,7 @@
   - [Model Development for Data Scientists](Model Development for Data Scientists)
   - [Publishing as a Data Scientist](Data Scientist Publishing)
   - [Provisioning as a Developer](Provisioning as a Developer)
-  - [Service Metric Review as a Data Scientist](Service Metric Review as a Data Scientist)
+  - [Service Metrics Review as a Data Scientist](Service Metrics Review as a Data Scientist)
 * Platform Tips and Tricks
   - [[Tips and Tricks for Java]]
   - [[Accessing MySQL DB via PhpMyAdmin]]
