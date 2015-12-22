@@ -2,7 +2,7 @@
 
 # ATK Overview
 
-> ATK provide an extensible API for ETL, feature engineering, graph building and query, ML analytics with deep programming language integration.
+> ATK provides an extensible API for ETL, feature engineering, graph building and query, ML analytics with deep programming language integration.
 
 ![ATK Components](ATK/atk-components.png)
 
