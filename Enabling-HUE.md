@@ -7,11 +7,11 @@ To enable HUE on TAP, follow these instructions:
 1. To add a HUE service to the Cloudera cluster, note on which machines it was placed.
 
 9. Create a new Elastic Load Balancing (ELB) instance in AWS:
-    * Should be forwarding port 443 HTTPS to port 8888 HTTPS .
+    * Forward port 443 HTTPS to port 8888 HTTPS.
     * Should be in the same subnet as the NAT instance (one is sufficient).
     * Fill in the private key, certificate, and the chain.
     * Create a new security group allowing access to all on port 443.
-    * A simple TCP health check will do.
+    * Perform a simple TCP health check.
 9. Modify the security group of Cloudera to allow access from the ELB security group to _all_ ports. (This is suggested by AWS support; using only one port doesn't work).
 
 9. Modify HUE instance settings on the Cloudera cluster:
