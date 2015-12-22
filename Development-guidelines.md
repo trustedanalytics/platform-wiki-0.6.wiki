@@ -52,7 +52,8 @@ If you are working on Java projects, there should be a `pom.xml` file in the roo
 If you aren't working on Java projects (bash, go, scala...), there should be a `license_checker.xml` file in the license_checker directory. In this case use:
 * mvn -f license_checker/license_checker.xml license:remove
 
-Adding functionality that checks if our files have proper headers when committing and rejects that commit otherwise:
+You can add the functionality to check that your files have proper headers before committing. You can accomplish this by applying the following steps:
+
 * open project_root_directory/.git/hooks
 * find a pre-commit.sample file and rename it to pre-commit
 * for Java projects, change the content to:
