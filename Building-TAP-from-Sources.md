@@ -1,3 +1,5 @@
+> [Wiki Home](Home) ▸ **Building TAP from Sources**
+
 > Before you start, make sure that you have the required [ tools ] (Development Environment Setup) installed.
 
 # Building Trusted Analytics Platform from sources:
