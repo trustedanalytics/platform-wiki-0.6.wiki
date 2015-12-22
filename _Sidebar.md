@@ -1,3 +1,7 @@
+## Wiki for Trusted Analytics Platform  
+
+> See [TAP JIRA](https://trustedanalytics.atlassian.net) to report issue or submit a feature request.
+
 * [Overview of Trusted Analytics Platform](Overview of Trusted Analytics Platform)
 * [Getting Started Guide](Getting Started Guide)
   - [Platform and Infrastructure Deployment](Getting-Started-Guide)
@@ -8,6 +12,7 @@
   - [Space Shuttle Demo Application](Space-Shuttle-Demo-Application)
   - [[FAQs]]
 * [Trusted Analytics JIRA Project](https://trustedanalytics.atlassian.net/)
+* [Building TAP from sources] (Building-TAP-from-sources)
 * PaaS Architecture
   - [[System Access Overview]]
   - [[Application Platform]]
