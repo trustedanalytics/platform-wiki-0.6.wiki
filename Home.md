@@ -12,6 +12,7 @@
   - [Space Shuttle Demo Application](Space-Shuttle-Demo-Application)
   - [[FAQs]]
 * [Trusted Analytics JIRA Project](https://trustedanalytics.atlassian.net/)
+* [Building TAP from sources] (Building-TAP-from-sources)
 * PaaS Architecture
   - [[System Access Overview]]
   - [[Application Platform]]
