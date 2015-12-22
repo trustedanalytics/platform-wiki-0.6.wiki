@@ -1,4 +1,4 @@
-> [Wiki Home](Home) ▸ [[Model Development by a Data Scientist]] ▸ **Advanced Anomaly Detection**
+> [Wiki Home](Home) ▸ [[Model Development for Data Scientists]] ▸ **Advanced Anomaly Detection**
 
 > As a data scientist, build a model for anomaly detection in a stream with multidimensional data.
 
