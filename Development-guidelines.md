@@ -6,7 +6,7 @@
 
 ### Java
 Use the coding style imported from here: [google-styleguide](https://code.google.com/p/google-styleguide/source/browse/trunk/eclipse-java-google-style.xml?r=84).
-You may experience issues with importing to latest version of Eclipse. You may need to manually set the indentation length to four spaces.
+You may experience issues with importing to the latest version of Eclipse. You may need to manually set the indentation length to four spaces.
 This file works perfectly in IntelliJ Idea with [this plugin] (https://plugins.jetbrains.com/plugin/6546?pr=idea) installed.
 
 ### Python
@@ -52,7 +52,7 @@ If you are working on Java projects, there should be a `pom.xml` file in the roo
 If you aren't working on Java projects (bash, go, scala...), there should be a `license_checker.xml` file in the license_checker directory. In this case use:
 * mvn -f license_checker/license_checker.xml license:remove
 
-Add functionality which checks if our files have proper headers when committing and rejects that commit otherwise:
+Adding functionality that checks if our files have proper headers when committing and rejects that commit otherwise:
 * open project_root_directory/.git/hooks
 * find a pre-commit.sample file and rename it to pre-commit
 * for Java projects, change the content to:
