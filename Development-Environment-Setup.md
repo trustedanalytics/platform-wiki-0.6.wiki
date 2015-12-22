@@ -98,13 +98,13 @@ sudo pip install tox
 
 ### Go
 
-1. Install bison:
+1. Install Bison:
 
     ```
     sudo apt-get install bison
     ```
 
-9. Install gvm (Go Version Manager):
+9. Install GVM (Go Version Manager):
 
     ```
     bash < <(curl -s -S -L https://raw.githubusercontent.com/moovweb/gvm/master/binscripts/gvm-installer)
@@ -151,7 +151,7 @@ sudo pip install tox
     gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
     ```
 
-9. Install rvm (Ruby Version Manager):
+9. Install RVM (Ruby Version Manager):
 
     ```
     curl -L https://get.rvm.io | bash -s stable
