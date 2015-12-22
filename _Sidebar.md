@@ -28,7 +28,7 @@
   - [[Using Data Catalog to download files from S3]]
   - [[Docker Services]]
 * Platform Security Features
-   - [[Managing-User-Accounts-in-Kerberos]]
+   - [[Managing User Accounts in Kerberos]]
 * Platform Configurations
    - [[Pricing Matrix for AWS Deployments]]
    - [[Pricing Matrix for OpenStack Deployments]]
