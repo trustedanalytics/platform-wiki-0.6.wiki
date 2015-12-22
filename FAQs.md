@@ -11,7 +11,7 @@
     cf push
     ```
 
-If you are developing your own application with maven:
+If you are developing your own application with Maven:
 
     vim manifest.yml # see https://github.com/cloudfoundry-samples/spring-music/blob/master/manifest.yml for reference
     mvn clean package
@@ -40,7 +40,7 @@ If you are developing your own application with maven:
 
 You can get a new container in Cloud Foundry containing your application code with the _cf-ssh_ tool. See https://blog.starkandwayne.com/2014/07/14/running-one-time-tasks-in-cloud-foundry/
 
-**Q: How do I run warden on the runner machine to troubleshoot a container?**
+**Q: How do I run Warden on the runner machine to troubleshoot a container?**
 
 On the jump box:
 
@@ -98,23 +98,22 @@ staticfile_buildpack     10         true      false    staticfile_buildpack-cach
 
  
 **Q: What is the dependency of Trusted Analytics Platform on CDH?**<br />
-In case customer needs big data capabilities, or the Analytics Toolkit*, it needs to have CDH. At this moment we don’t support any other distribution.
-This can be deployed without CDH
-CDH provides big data capabilities to this platform . ATK also need CDH
+The platform depends on CDH to provide big data capabilities and to be able to use the Analytics Toolkit* (ATK). At this moment, TAP doesn't support any other distribution of Hadoop.
 
 **Q: What tools can be used with the Analytics Toolkit*?**<br />
-The Analytics Toolkit* can be accessed using python. The Analytics Toolkit* also requires CDH with spark running on it.
-The Analytics Toolkit* currently runs on CDH 5.3.1
+The Analytics Toolkit* can be accessed using Python. The Analytics Toolkit* also requires CDH with Spark running on it.
 
 **Q: What data is supported in the Console > Data Catalog > Submit Transfer?**<br />
-Any data set that  is publicly available via http protocol, can be downloaded to DP2 platform.
+Any data set that  is publicly available via http protocol, can be downloaded to TAP.
 There are additional ways to getting data.
-Client (Data producers) —>Websocket —> Kafka —> HDFS
-Client(Data producers) —> MQTT broker —> HDFS
+
+Client (Data producers) —> Websocket —> Kafka —> HDFS
+
+Client (Data producers) —> MQTT broker —> HDFS
 
 **Q: Where can I find a list of all supported CF commands?**<br />
-All cloudfoundry  cli commands documentation can be found www.cloudfoundry.org
-Also cf —help will list all available commands
+All Cloud Foundry  cli commands documentation can be found at www.cloudfoundry.org
+Also `cf —help` will list all available commands.
 
 ## Admin and User Management FAQs
 
@@ -122,33 +121,29 @@ Also cf —help will list all available commands
 Hierarchy is organization —> space
 Space may be considered as dept within an organization.
 There is no fixed meaning to space.
-Some places space can “dev” , “test” , “prod”
-Or some places it can different departments within organization
+Some places space can be “dev”, “test”, or “prod”.
+Or in some places, spaces can be different departments with an organization. 
 Only "space developer" can deploy apps
 
 **Q: How do I add new services to Console > Marketplace?**<br />
-There are cloud foundry commands to add services to Marketplace.
-Please refer to cloud foundry documentation for development of new services. (how to code a new service)
+There are Cloud Foundry commands to add services to Marketplace.
+Please refer to Cloud Foundry documentation for development of new services (how to code a new service).
 
 **Q: How much time should I give an application to re-stage?**<br />
-It depend on application startup procedure. If the application startup procedure is long it will take time.
+It depends on the application startup procedure. If the application startup procedure is long, it will take time.
 
 **Q: How do I configure an application to automatically re-stage or deploy another instance of itself?**<br />
-- Write scripts on unix to automatically re-stage using cf command line.
+- Write scripts on Unix to automatically re-stage using cf command line.
 - There is automatic pay increase or decrease instance. Cf command line can be used to deploy another instance.
-- There are ample opportunity to write application specific scaling script
+- There are ample opportunities to write application-specific scaling scripts.
 
 ## Open Source FAQs
 
-**Q. What is the governance model of this project?****<br />
+**Q. What is the governance model of this project?**<br />
 
-It is our intention in Trusted Analytics Platform engineering community to follow an open and democratic model found in many of the Apache Foundation's open source projects. Model based on a earned leadership. 
+It is our intention in the Trusted Analytics Platform engineering community to follow an open and democratic model found in many of the Apache Foundation's open source projects. The model based on earned leadership. 
 
-As developers demonstrate their abilities by contributing new code and documentation to the Trusted Analytics project and their contributions are acknowledged by the existing members by pulling their requests, the individual contributor will gain greater responsibility in decision-making of our project. (See “How the Apache Software Foundation Works”)
-
-**Q. How frequently are updates made?**
-
-Eh, with every commit? Not sure how applicable this is in an open source project managed in GitHub.
+As developers demonstrate their abilities by contributing new code and documentation to the Trusted Analytics project and their contributions are acknowledged by the existing members by pulling their requests, the individual contributor will gain greater responsibility in decision-making of our project. See [How the Apache Software Foundation Works](http://www.apache.org/foundation/how-it-works.html)
 
 
 **Q. What part of the project needs the most contributions?**
@@ -170,4 +165,4 @@ Others
 
 **Q. What elements of this project are in use by other projects?**
 
-Many of the ~30 projects comprising Trusted Analytics platform depend on each other while some can stand on its own. All of the projects are developed in a way that should minimize the effort to use them independent.
+Many of the ~30 projects comprising the Trusted Analytics Platform depend on each other while some can stand on its own. All of the projects are developed in a way that should minimize the effort to use them independently.
