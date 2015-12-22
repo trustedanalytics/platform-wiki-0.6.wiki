@@ -6,7 +6,7 @@ For development and testing purposes. _Docker services_ is a service broker that
 
 ## Adding a docker image into docker services
 
-In the _Properties_ of a docker image manifest, there is a list of "services" properties. This is used to add the docker image as service.
+In the _Properties_ of a docker image manifest, there is a list of "services" properties. This is used to add the docker image as a service.
 
 ```yaml
       - id: '617b9186-2e5b-11e4-af5d-a6c5e4d22fb7'
@@ -52,7 +52,7 @@ In the _Properties_ of a docker image manifest, there is a list of "services" pr
                 - 'RethinkDB 1.14.0 running inside a Docker container'
 ```
 
-This is example of a single service. In this case, RethinkDB.
+This is an example of a single service. In this case, RethinkDB.
 
 ```yaml
       - id: '617b9186-2e5b-11e4-af5d-a6c5e4d22fb7'
@@ -64,7 +64,7 @@ This is example of a single service. In this case, RethinkDB.
           - 'document'
 ```
 
-This setup ID is a UUID that has to be unique across your different services. Name, description, and bindable are required. Tags are used to return back to app for certain tag for service.
+This setup ID is a UUID that has to be unique across your different services. Name, description, and bindable are required. Tags are used to return back to application for certain tag for service.
 
 ```yaml
 metadata:
