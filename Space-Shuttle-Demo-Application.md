@@ -58,7 +58,7 @@ applications:
 ## Running the Python Client 
 <p>In the last step, go to _/space-shuttle-demo/src/main/client_ and run client.py
 `python client.py wss://atk-gateway.{IP address}/ws shuttle_scale_cut_val.csv `<p>
-<p>You should watch out if you copy this command, because the gateway name may be different from yours. Set up a proxy if you need. <p>
+<p>Note: if you copy this command, the gateway name may be different than yours. Set up a proxy if needed. <p>
 
 ## Expected Results
-<p>Log in to the platform and open _Applications_. You should see Gateway and Space shuttle with URLs on the list of applications. Each link will take you to a page that displays the data from a CSV file on a chart. <p>
+<p>Log in to the platform and open _Applications_. You should see Gateway and Space Shuttle with URLs on the list of applications. Each link will take you to a page that displays the data from a CSV file on a chart. <p>
