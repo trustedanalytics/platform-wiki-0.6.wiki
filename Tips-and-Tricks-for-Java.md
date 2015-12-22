@@ -17,7 +17,7 @@ app:
    url: ${vcap.application.uris[0]:default}
 ```
 
-Your _code-config_ file would look like this:
+Your _code-config_ file should look like this:
 ```
 @Configuration
 public class Config {
@@ -35,7 +35,7 @@ cf restage app-name
 
 ### Specifying heap and metaspace size for CF application
 
-Use the newest version of java buildpack (support for specifying heap size was added in 3.2):
+Use the newest version of Java buildpack (support for specifying heap size was added in 3.2):
 ```
 cf push <APP-NAME> -p <ARTIFACT> -b https://github.com/cloudfoundry/java-buildpack.git
 ```
