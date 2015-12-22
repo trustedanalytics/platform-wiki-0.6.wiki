@@ -9,8 +9,8 @@
 1.    Clone the repositories of projects listed in `versions.yml` file.
 
     _Notes:_
-    * Names listed in `versions.yml` file represent names under which applications will pushed to Cloud Foundry and may differ from names of their corresponding repositories. The list of differences is presented in the table below.
-    * Multiple applications may derive from the same sources/repositories (worlds-simplest-service-broker, application-broker). For such applications clone the corresponding repository only once. 
+    * Names listed in `versions.yml` file represent names under which applications will be pushed to Cloud Foundry and may differ from names of their corresponding repositories. The list of differences is presented in the table below.
+    * Multiple applications may derive from the same sources/repositories (worlds-simplest-service-broker, application-broker). For such applications, clone the corresponding repository only once. 
 
 
     | Name in `versions.yml` |        Repository name          |
