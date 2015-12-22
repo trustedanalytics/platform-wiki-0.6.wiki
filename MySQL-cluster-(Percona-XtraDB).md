@@ -1,6 +1,6 @@
 > [Wiki Home](Home) ▸ [Getting Started Guide](Getting Started Guide) ▸ **Mysql cluster (Percona XtraDB)**
 
-# Mysql cluster (Percona XtraDB)
+# MySQL cluster (Percona XtraDB)
 
 MySQL is available as docker services through Cloud Foundry. You may need however to install MySQL as a standalone service for better performance. The following instructions guide you through the installation process. 
 
