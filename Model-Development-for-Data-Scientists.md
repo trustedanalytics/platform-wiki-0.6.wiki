@@ -1,4 +1,4 @@
-> [Wiki Home](Home) ▸ **Model Development by a Data Scientist**
+> [Wiki Home](Home) ▸ **Model Development Data Scientists**
 
 ## Stories
 
