@@ -23,7 +23,7 @@
 * Use-cases
   - [High Level Use Case](High Level Use Case)
   - [Self-service as a Data Scientist](Data Scientist Self-Service)
-  - [Model Development by a Data Scientist](Model Development by a Data Scientist)
+  - [Model Development for Data Scientists](Model Development for Data Scientists)
   - [Publishing as a Data Scientist](Data Scientist Publishing)
   - [Provisioning as a Developer](Provisioning as a Developer)
   - [Service Metric Review as a Data Scientist](Service Metric Review as a Data Scientist)
