@@ -1,3 +1,4 @@
+
 * [Overview of Trusted Analytics Platform](Overview of Trusted Analytics Platform)
 * [Getting Started Guide](Getting Started Guide)
   - [Platform and Infrastructure Deployment](Getting-Started-Guide)
@@ -5,8 +6,8 @@
   - [Application Development, Deployment and Configuration](Getting-Started-Guide#application-development-deployment-and-configuration)
   - [Working with Data in TAP](Getting-Started-Guide#working-with-data-in-tap)
   - [TAP Analytics Toolkit (ATK)](Getting-Started-Guide#tap-analytics-toolkit-atk)
-  - [Space Shuttle Demo Application](Space-Shuttle-Demo-Application)
   - [[FAQs]]
+* [Space Shuttle Demo Application](Space-Shuttle-Demo-Application)
 * [Trusted Analytics JIRA Project](https://trustedanalytics.atlassian.net/)
 * [Building TAP from sources] (Building-TAP-from-sources)
 * PaaS Architecture
@@ -19,10 +20,10 @@
 * Use-cases
   - [High Level Use Case](High Level Use Case)
   - [Self-service as a Data Scientist](Data Scientist Self-Service)
-  - [Model Development by a Data Scientist](Model Development by a Data Scientist)
+  - [Model Development for Data Scientists](Model Development for Data Scientists)
   - [Publishing as a Data Scientist](Data Scientist Publishing)
   - [Provisioning as a Developer](Provisioning as a Developer)
-  - [Service Metric Review as a Data Scientist](Service Metric Review as a Data Scientist)
+  - [Service Metrics Review as a Data Scientist](Service Metrics Review as a Data Scientist)
 * Platform Tips and Tricks
   - [[Tips and Tricks for Java]]
   - [[Accessing MySQL DB via PhpMyAdmin]]
