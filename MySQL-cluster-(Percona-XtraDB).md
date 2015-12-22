@@ -1,4 +1,4 @@
-> [Wiki Home](Home) ▸ [Getting Started Guide](Getting Started Guide) ▸ **Mysql cluster (Percona XtraDB)**
+> [Wiki Home](Home) ▸ [Getting Started Guide](Getting Started Guide) ▸ **MySQL cluster (Percona XtraDB)**
 
 # MySQL cluster (Percona XtraDB)
 
@@ -6,7 +6,7 @@ MySQL is available as docker services through Cloud Foundry. You may need howeve
 
 Created solution is based on:
 * odd number of db nodes with synchronous replication (Percona XtraDB Galera Cluster 5.6)
-* one backup server with standard mysql instance which fetches updates from one of the cluster db nodes through async replication and performs backups every day at night (one backup for one database)
+* one backup server with standard mySQL instance which fetches updates from one of the cluster db nodes through async replication and performs backups every day at night (one backup for one database)
 * one haproxy instance which loadbalances requests to cb cluster nodes
 
 Code for this module is stored in trustedanalytics/terraform-aws-intel repository.
@@ -20,5 +20,5 @@ Limitations of Percona XtraDB Galera Cluster 5.6 are described here: https://www
 Various other useful links:
 * Possible alternatives: https://www.percona.com/live/mysql-conference-2013/sessions/evaluating-mysql-high-availability-alternatives
 * Synchronous Multi Master replication: https://www.percona.com/doc/percona-xtradb-cluster/5.6/features/multimaster-replication.html 
-* Mysql 5.6 multi threaded replication: https://www.percona.com/live/mysql-conference-2015/sites/default/files/slides/MySQL_MultiThreaded_Replication.pdf
+* MySQL 5.6 multi threaded replication: https://www.percona.com/live/mysql-conference-2015/sites/default/files/slides/MySQL_MultiThreaded_Replication.pdf
 * Standalone additional node with async replication (used for backups in this solution): http://www.severalnines.com/blog/how-set-asynchronous-replication-galera-cluster-standalone-mysql-server-gtid
