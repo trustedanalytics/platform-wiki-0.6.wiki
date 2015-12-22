@@ -98,10 +98,10 @@ staticfile_buildpack     10         true      false    staticfile_buildpack-cach
 
  
 **Q: What is the dependency of Trusted Analytics Platform on CDH?**<br />
-The platform depends on CDH to provide big data capabilities and to be able to use the Analytics Toolkit* (ATK). At this moment, TAP doesn't support any other distribution of Hadoop.
+The platform depends on CDH to provide big data capabilities and to be able to use the Analytics Toolkit (ATK). At this moment, TAP doesn't support any other distribution of Apache Hadoop.
 
-**Q: What tools can be used with the Analytics Toolkit*?**<br />
-The Analytics Toolkit* can be accessed using Python. The Analytics Toolkit* also requires CDH with Spark running on it.
+**Q: What tools can be used with the Analytics Toolkit?**<br />
+The Analytics Toolkit can be accessed using Python. The Analytics Toolkit also requires CDH with Spark running on it.
 
 **Q: What data is supported in the Console > Data Catalog > Submit Transfer?**<br />
 Any data set that  is publicly available via http protocol, can be downloaded to TAP.
@@ -141,7 +141,7 @@ It depends on the application startup procedure. If the application startup proc
 
 **Q. What is the governance model of this project?**<br />
 
-It is our intention in the Trusted Analytics Platform engineering community to follow an open and democratic model found in many of the Apache Foundation's open source projects. The model based on earned leadership. 
+It is our intention in the Trusted Analytics Platform engineering community to follow an open and democratic model found in many of the Apache Foundation's open source projects. The model is based on earned leadership. 
 
 As developers demonstrate their abilities by contributing new code and documentation to the Trusted Analytics project and their contributions are acknowledged by the existing members by pulling their requests, the individual contributor will gain greater responsibility in decision-making of our project. See [How the Apache Software Foundation Works](http://www.apache.org/foundation/how-it-works.html)
 
