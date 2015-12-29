@@ -25,7 +25,7 @@ This wiki page describes necessary steps to deploy TAP in a hybrid configuration
  * verify, that you can login as centos user with given ssh key
  * add user centos to sudo without password using visudo command:
 ```        centos ALL=(ALL) NOPASSWD: ALL```
- * Make sure you have installed ```redhat-lsb-core``` package
+
 
 ## Changes in deployment
 
