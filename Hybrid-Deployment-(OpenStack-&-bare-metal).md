@@ -41,13 +41,13 @@ There are some changes to the general deployment procedure (refer to: https://gi
 
 > Now you can safetly run rest of deployment starting with ```make apply```.  
 
-> When ```make apply``` is finished you can perform next changes in parallel.  
+> When ```make provision``` is finished you can perform next changes: 
 
 * Add floating IP in OpenStack to instances: 
  * all consul masters
  * cdh-manager
 * Login to cdh-launcher host (IP can be found in Horizon) as centos user using ssh key defined in terraform
-* Manualy run **provision.sh** with arguments:
+* Manualy run **provision.sh** with arguments (those in <> are mandatory and those in [] optional):
 
 > ./provision.sh \<CDH-manager-floating-IP\> \<CDH-master-0-IP\>,\<CDH-master-1-IP\>,\<CDH-master-2-IP\>,...,\<CDH-master-N-IP\> \<CDH-worker-0-IP\>,\<CDH-worker-1-IP\>,\<CDH-worker-2-IP\>,...,\<CDH-worker-N-IP\> \<CONSUL-master-0-floating-IP>\,\<CONSUL-master-1-floating-IP\>,\<CONSUL-master-2-floating-IP\> \<NTP-server-1-IP\>,\<NTP-server-2-IP\> [http://your-proxy.com:8080] [http://your-ssl-proxy.com:8443]
 
@@ -55,16 +55,16 @@ There are some changes to the general deployment procedure (refer to: https://gi
 * Follow instructions from README-CUSTOM_INSTALL.txt on cdh-launcher
  * Set proper options at defaults/cdh.yml:
   * data paths (configured on bare-metal hosts)
- * Check other default settins (as proxy, etc) in defaults/*.yml
+ * Check other default settins (as proxy, env, etc) in defaults/*.yml
  * Fill up inventory/cdh with your hosts. Use floating IP for openstack instances (cdh-manager, consul)
 * Modify Security Groups in OpenStack: 
  * open access from bare-metal IP class to all already configured SG
  * open access from all (0.0.0.0/0) to CDH-* SG
 * Launch bin/bare_metal_install.sh (screen or tmux would help to keep session alive)
 
-> Now Cloudera should be installed in next 1-2h (depends on hosts/network performance)
+> Now Cloudera should be installed in next 2-3h (depends on hosts/network performance)
 
-> Now you are ready to run ```make provision``` and perform next steps from "Set up bosh deployment" section" to the point where Apps will be pushed. BEFORE pushing apps make sure CDH installation is finished, and below changes are done: 
+> Now you are ready to perform next steps from "Set up bosh deployment" section" to the point where Apps will be pushed. BEFORE pushing apps make sure CDH installation is finished, and below changes are done: 
 
 * Modify CF Security Group
  * execute from bastion:  
@@ -77,7 +77,6 @@ There are some changes to the general deployment procedure (refer to: https://gi
 `
  * apply SG update with:  
 ``` cf update-security-group public_networks <YOUR FILENAME HERE>```  
-
 
 
 
