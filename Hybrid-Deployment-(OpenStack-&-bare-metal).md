@@ -78,6 +78,14 @@ There are some changes to the general deployment procedure (refer to: https://gi
  * apply SG update with:  
 ``` cf update-security-group public_networks <YOUR FILENAME HERE>```  
 
+* Add routing from CDH to docker vm
+  * find docker internal IP. 
 
+     On bastion execute:``` cd ~/workspace/deployments/cf-boshworkspace &&
+bosh vms | grep docker ```  
+   * assign floating IP to docker vm in OpenStack
+   * on all CDH nodes (workers, and masters) setup static routing to docker vm via its floating IP.
 
+     On all nodes execute: ```ip r add <docker.internal.ip> via <docker.floating.ip> ```
+   * remember to add static route to configuration files
 
