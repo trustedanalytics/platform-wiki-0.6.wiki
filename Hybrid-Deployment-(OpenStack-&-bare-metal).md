@@ -15,15 +15,15 @@ This wiki page describes necessary steps to deploy TAP in a hybrid configuration
   * hdd: 100GB root, 2x >=70GB for data (depends on specific usage)
   * ram: >=16GB 
  * Configure 2 paths for data:
-  * should be separate mountpoints for better performance
+  * should be separate mountpoints for better performance (ex. /data0 and /data1)
   * if not, may be any dir, but separate for each datapath
+  * format with ext3 and mount datapaths (add to /etc/fstab as well)
+ * Disable firewall on hosts
  * Check network connectivity between hosts
  * Setup working dns and ntp
-  * Format with ext3 and mount datapaths (add to /etc/fstab as well)
-  * disable firewall on hosts
- * create 'centos' user and add deployment ssh keys to /home/centos/.ssh/authorized_keys 
- * verify, that you can login as centos user with given ssh key
- * add user centos to sudo without password using visudo command:
+ * Create 'centos' user and add deployment ssh keys to /home/centos/.ssh/authorized_keys 
+ * Verify, that you can login as centos user with given ssh key
+ * Add user centos to sudo without password using visudo command:
 ```        centos ALL=(ALL) NOPASSWD: ALL```
 
 
