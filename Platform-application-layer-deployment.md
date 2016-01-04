@@ -9,7 +9,8 @@ If you do not have access to a remote artifacts repository and cannot download a
     Grzegorz Świrski <grzegorz.swirski@intel.com>
     Andrzej Joskowski <andrzej.joskowski@intel.com>
 
-If you prefer to build TAP from sources instead, please refer to instructions in [this document](https://github.com/trustedanalytics/platform-wiki/wiki/Build-platform-from-sources).
+If you prefer to build TAP from sources instead, please refer to instructions in [this document]
+(https://github.com/trustedanalytics/platform-wiki/wiki/Building-TAP-from-sources).
 
 Next step is filling the data in Cloud Foundry platform definition files, which provide necessary data for deployment process.
 
