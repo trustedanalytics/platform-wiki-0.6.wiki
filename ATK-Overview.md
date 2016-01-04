@@ -2,11 +2,7 @@
 
 # ATK Overview
 
-> ATK provides an extensible API for ETL, feature engineering, graph building and query, ML analytics with deep programming language integration.
-
-![ATK Components](ATK/atk-components.png)
-
-## Overview 
+ATK provides an extensible API for ETL, feature engineering, graph building and query, ML analytics with deep programming language integration.
 
 * Python package for data scientists:
     - Makes Big Data easier to use.
