@@ -55,7 +55,7 @@ There are some changes to the general deployment procedure (refer to: https://gi
 * Follow instructions from README-CUSTOM_INSTALL.txt on cdh-launcher
  * Set proper options at defaults/cdh.yml:
   * data paths (configured on bare-metal hosts)
- * Check other default settins (as proxy, env, etc) in defaults/*.yml
+ * Check other default settins (as proxy, envname, ntp servers, etc) in defaults/*.yml
  * Fill up inventory/cdh with your hosts. Use floating IP for openstack instances (cdh-manager, consul)
 * Modify Security Groups in OpenStack: 
  * open access from bare-metal IP class to all already configured SG
