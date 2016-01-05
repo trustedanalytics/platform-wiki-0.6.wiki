@@ -69,7 +69,7 @@ There are some changes to the general deployment procedure (refer to: https://gi
 * Modify CF Security Group
  * execute from bastion:  
 ``` cf security-group public_networks```  
- * paste output JSON into the new file, and add custom rule as the last one, ie:  
+ * paste output JSON into the new file, and add custom rule with bare-metal IP class, as the last one, ie:  
 ` {
 			"destination": "10.54.0.0/16",
 			"protocol": "all"
