@@ -25,7 +25,7 @@ This wiki page describes necessary steps to deploy TAP in a hybrid configuration
  * Verify, that you can login as centos user from cdh-lancher to all CDH nodes with given ssh key
  * Add user centos to sudo without password using visudo command:
 ```        centos ALL=(ALL) NOPASSWD: ALL```
-
+ * Make sure you have installed ```redhat-lsb-core``` package
 
 ## Changes in deployment
 
