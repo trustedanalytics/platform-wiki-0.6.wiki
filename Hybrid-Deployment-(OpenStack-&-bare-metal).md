@@ -59,8 +59,22 @@ There are some changes to the general deployment procedure (refer to: https://gi
  * Check other default settins (as proxy, envname, ntp servers, etc) in defaults/*.yml
  * Fill up inventory/cdh with your hosts. Use floating IP for openstack instances (cdh-manager, consul)
 * Modify Security Groups in OpenStack: 
- * open access from bare-metal IP class to all already configured SG
+ * open access from bare-metal IP class to all already configured SecurityGroups
+```
+Rule: Other Protocol
+Direction: Ingress
+IP Protocol: <leave empty>
+Remote:  CIDR
+CDIR: <your CDH cluster IP addres class in CIDR formt>
+```
  * open access from all (0.0.0.0/0) to CDH-* SG
+```
+Rule: Other Protocol
+Direction: Ingress
+IP Protocol: <leave empty>
+Remote:  CIDR
+CDIR: 0.0.0.0/0
+```
 * Launch bin/bare_metal_install.sh (screen or tmux would help to keep session alive)
 
 > Now Cloudera should be installed in next 2-3h (depends on hosts/network performance)
