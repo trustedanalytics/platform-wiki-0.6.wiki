@@ -39,6 +39,9 @@ You need to backup:
 * Data Catalog entries according to [this](https://github.com/trustedanalytics/data-catalog/blob/master/tools/ELASTIC_MIGRATE_README.md)
 * User Management and Data Acquisition (DAS) Redis stores (TODO)
 
+### New clientId user
+Old environments can use "developer_console" OAuth client ID. A new user, "tap_console", with the same settings need to be created in UAA.
+
 ### Broker upgrade risk
 No service instances are recreated.
 Even when you update a broker, the existing instances won't be touched.
