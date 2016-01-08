@@ -21,9 +21,11 @@ If you choose to contribute to TAP project, your fix should be implemented in th
 
 If you need a specific fix in the older version of the component, you should apply necessary changes on top of the commit used to build artifact. To find out which commit you should use run following commands:
 
+```
 cf env <APP_NAME>
 
 VERSION: <APP_VERSION>
+```
 
 Knowing the version of application you can download matching artifact (zip archive) that contains build manifest file with information regarding commit hash. Now you can start working on a fix.
 
