@@ -1,7 +1,7 @@
 ## Deployment on clean environment
-Before next step make sure that you have set up the platform according to [[Platform Deployment on AWS]] or [[Platform Deployment on OpenStack]] and then installed all required components mentioned in [[Development Environment Setup]].
+Before next step make sure that you have set up the platform according to [[Platform Deployment on AWS]] or [[Platform Deployment on OpenStack]].
 
-If you do not have access to a remote artifacts repository and cannot download artifacts package, please contact one of the TAP developers listed below who will provide it (recommended solution).
+If you do not have access to a remote artifacts repository and cannot download artifacts package, please contact one of the TAP developers listed below who will provide it (recommended solution). The package is a zip and needs to be unpacked. It contains two directories: apps (containing application artifacts) and tools (containing the scripts and configuration needed for deployment).
 
     Marko Łaboszczak <marko.laboszczak@intel.com>
     Michał Bultrowicz <michal.bultrowicz@intel.com>
@@ -14,12 +14,11 @@ If you prefer to build TAP from sources instead, please refer to instructions in
 
 Next step is filling the data in Cloud Foundry platform definition files, which provide necessary data for deployment process.
 
-* Download latest release versions of [platform-appstack](https://github.com/trustedanalytics/platform-appstack/releases/latest) (both source code package in `.zip` or `.tar.gz` format and `versions.yml` file) and [cloudfoundry-mkappstack](https://github.com/trustedanalytics/cloudfoundry-mkappstack/releases/latest) (source code package in `.zip` or `tar.gz` format).
-* Unpack sources. For `.zip` format run: `unzip <source_package_name>.zip`. For `.tar.gz` format run: `tar -xvzf <source_package_name>`.
-* Move downloaded `versions.yml` file to the unpacked platform-appstack source code directory.
-* Follow instructions in [platform-appstack](https://github.com/trustedanalytics/platform-appstack) Readme. Make sure that you copied necessary files from your platform-appstack directory to cloudfoundry-mkappstack directory as described in [platform-appstack](https://github.com/trustedanalytics/platform-appstack) Readme.
+* Unpack `cloudfoundry-mkappstack` and `platform-appstack` from `tools/` directory (the one in the package zip). For `.zip` format run: `unzip <source_package_name>.zip`. For `.tar.gz` format run: `tar -xvzf <source_package_name>`.
+* Follow instructions in [platform-appstack](https://github.com/trustedanalytics/platform-appstack) Readme. Make sure that you copied necessary files from your platform-appstack directory to cloudfoundry-mkappstack directory.
+* Copy `tools/versions.yml` to unpacked `cloudfoundry-mkappstack` source code directory.
 * Follow instructions in [cloudfoundry-mkappstack](https://github.com/trustedanalytics/cloudfoundry-mkappstack) ("Platform Deployment" section of the Readme).
-* If you need to access cf through proxy server, uncomment proxy and noproxy and put correct proxy values there.
+* If you need to access cf through proxy server, uncomment and set `proxy` and `noproxy` values in `cloudfoundry-mkappstack/appstack.mk`
 
 Now you are ready to deploy whole platform:
 
