@@ -79,7 +79,7 @@ CDIR: 0.0.0.0/0
 
 > Now Cloudera should be installed in next 2-3h (depends on hosts/network performance)
 
-> Now you are ready to perform next steps from "Set up bosh deployment" section" to the point where Apps will be pushed. BEFORE pushing apps make sure CDH installation is finished, and below changes are done: 
+> Now you are ready to perform next steps from "Set up bosh deployment" section (from standard installation process documentation) to the point where Apps will be pushed. BEFORE pushing apps make sure CDH installation is finished, and below changes are done: 
 
 * Modify CF Security Group
  * execute from bastion:  
