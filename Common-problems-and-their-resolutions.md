@@ -27,6 +27,17 @@ Can't list services in `cf service-access` when using the cf cli client:
 
 This is a bug in cf-cli 6.12.3. Downgrade do 6.12. Users of trustedanalytics/cloudfoundry-mkappstack need to set cfbinver in appstack.mk to 6.12.0
 
+### Cannot access manually spawned Centos instance on Openstack
+**Problem**
+
+When trying to SSH into an Centos instance that was manually created with the TAP provided image, you get:
+
+    Permission denied (publickey).
+
+**Resolution**
+
+You HAVE TO select the *Configuration Drive* option in the Advanced tab when creating an instance. This is used by the cloud-init scripts to get instance data such as authorized keys. More info available here: http://docs.openstack.org/user-guide/cli_config_drive.html
+
 ## End-user problems
 ### Error dialing loggregator
 
