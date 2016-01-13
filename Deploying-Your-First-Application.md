@@ -36,8 +36,6 @@ With the application successfully pushed, you can now view it on your instance o
 
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_console_spring_music_app_instance.png)
 
-If you are new to deploying apps on the Trusted Analytics platform (TAP) or an instance of Cloud Foundry, these steps will guide you through the process.
-
 ## Binding a Service
 
 The service brokerage of TAP, found in Console >> Marketplace, makes it easy to add popular services like MongoDB to your application. This highlight extensible aspect of TAP and Cloud Foundry allows you to easily integrate instances of data stores as well as 3rd party services to your app. You can also programmatically add services, including making your own server logs available as a service.
