@@ -4,7 +4,7 @@ If you are new to deploying apps on the Trusted Analytics platform (TAP) or an i
 
 ## Tools
 
-Aside from having an IDE to code your application, the primary tool to deploy apps is the CLI (Command Line Interface) for Cloud Foundry. You can prepare your environment and install this tool by visiting [this page](Development-environment-setup) or going to TAP Console >> Tools >> App Development.
+Aside from having an IDE to code your application, the primary tool to deploy apps is the CLI (Command Line Interface) for Cloud Foundry. You can prepare your environment and install this tool by visiting [this page](Development-environment-setup) or going to TAP Console >> Main navigation panel >> App Development.
 
 ## Sample Application
 
