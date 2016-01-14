@@ -44,7 +44,7 @@ Make sure that your deployment region is selected as the AWS Region. Click on �
 Name your key pair “bosh” and click on “Yes”:
 ![](wikiImages/tf-training-manual14.png)
 
-After you click “Yes”, a file will be downloaded to your computer and named “bosh.pem.txt”. Rename this file to `bosh.pem` and save it into your `~/.ssh` folder on your computer. For example, on OS X you can save and rename the file from the terminal using the following commands:
+After you click “Yes”, a file will be downloaded to your computer and named “bosh.pem”. Save it into your `~/.ssh` folder on your computer. For example, on OS X you can save and rename the file from the terminal using the following commands:
 ```bash
     $ mkdir -p ~/.ssh
     $ mv ~/Downloads/bosh.pem.txt ~/.ssh/bosh.pem
@@ -65,8 +65,6 @@ After receiving your AWS keys, you can supply these values to Terraform to deplo
 
 #### Clone the Repo
 
-Verify that your GitHub account has access to `https://github.com/trustedanalytics/terraform-aws-intel.git` repository. If you don't have access to this repository, the next step will fail.
-
 Identify the latest `terraform-aws-intel` release by checking https://github.com/trustedanalytics/terraform-aws-intel/releases/latest. The release name will look like this: `TAP-2015-DEC-1` (`TAP-<year>-<month>-<release number this month>`).
 
 Obtain Terraform configuration data from the latest release tag by executing the following:
@@ -76,15 +74,7 @@ Obtain Terraform configuration data from the latest release tag by executing the
     $ git checkout <release name>
     $ cp terraform.tfvars.example terraform.tfvars
 ```
-During the AWS Configuration you obtained AWS keys:
-```YAML
-    AWS_Access_Key_ID: AKIAJ354GOFUDGEYRMTT
-    AWS_Secret_Access_Key: c9/flkkasITUmdlQdzbnIu4ff+UgIOQuB/xb
-```
-...and you have now created an AWS SSH key pem file:
-```bash
-    ~/.ssh/bosh.pem
-```
+
 #### Edit variable file
 Generate a secure password for CF admin account and write it down. Using a text editor, edit the **terraform.tfvars** file. In the examples we will use vi. Fill **aws_access_key**, **aws_secret_key**, **aws_key_path** and **aws_key_name** (the downloaded AWS private ssh key), **aws_region** (AWS deployment region). Also, set up your future CF admin password **cf_admin_pass**, as well as appropriate **deployment_size**. Note that cf_admin_pass cannot contain special characters due to the limitations of CloudFoundry, so make sure you use characters in [0-9A-Za-z].
 
