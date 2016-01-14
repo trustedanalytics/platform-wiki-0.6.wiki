@@ -87,7 +87,7 @@ Update the maximum amount of memory to 30 GB:
 
 #### Add UAA clients
 
-Generate a secure password for **atk_client_pass** and note it down. This password should not contain special characters due to the limitations of CloudFoundry, please use characters [0-9A-Za-z].
+Generate a secure password for **atk_client_pass** and **client_pass** and note it down. This passwords should not contain special characters due to the limitations of CloudFoundry, please use characters [0-9A-Za-z].
 
 ```bash
     $ uaac target https://uaa.<cf_api_id>.xip.io/ --skip-ssl-validation
@@ -102,7 +102,8 @@ Generate a secure password for **atk_client_pass** and note it down. This passwo
       --authorized_grant_types authorization_code,client_credentials,refresh_token \
       --redirect_uri http://console.<cf_api_id>.xip.io/oauth/callback,https://console.<cf_api_id>.xip.io/oauth/callback \
       --authorities scim.read,uaa.admin,cloud_controller.admin,billing.admin,uaa.resource,password.write,scim.write,cloud_controller.write,cloud_controller.read \
-      --autoapprove true --access_token_validity 1209600 --refresh_token_validity 1209600
+      --autoapprove true --access_token_validity 1209600 --refresh_token_validity 1209600 \
+      -s <client_pass>
     $ uaac group add console.admin
     $ uaac member add console.admin admin
     $ uaac client update cf \
