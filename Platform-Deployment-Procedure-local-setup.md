@@ -1,15 +1,7 @@
 ## Local setup
 ### GitHub Access
 
-You should be capable to clone several GitHub repositories. If any of the repositories is private, you need to have a GitHub account, that is capable to access following repositories:
-
-    https://github.com/trustedanalytics/cloudfoundry-mkappstack
-    https://github.com/trustedanalytics/docker-services-boshworkspace
-    https://github.com/trustedanalytics/hdfs-broker
-    https://github.com/trustedanalytics/platform-appstack
-    https://github.com/trustedanalytics/terraform-aws-intel
-    https://github.com/trustedanalytics/uaa-intel-boshrelease
-    https://github.com/trustedanalytics/uaa
+You should be capable to clone several GitHub repositories. Please ensure that you have access to github.com
 
 ### Local configuration
 
