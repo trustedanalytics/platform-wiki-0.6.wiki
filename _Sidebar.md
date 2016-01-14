@@ -19,11 +19,7 @@
   - [[Platform User Interface]]
 * Use-cases
   - [High Level Use Case](High Level Use Case)
-  - [Self-service as a Data Scientist](Data Scientist Self-Service)
   - [Model Development for Data Scientists](Model Development for Data Scientists)
-  - [Publishing as a Data Scientist](Data Scientist Publishing)
-  - [Provisioning as a Developer](Provisioning as a Developer)
-  - [Service Metrics Review as a Data Scientist](Service Metrics Review as a Data Scientist)
 * Platform Tips and Tricks
   - [[Tips and Tricks for Java]]
   - [[Accessing MySQL DB via PhpMyAdmin]]
