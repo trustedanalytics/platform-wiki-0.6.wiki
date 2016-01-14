@@ -86,7 +86,8 @@ After editing, your file should look like this:
 # Change needed
 aws_access_key = "AKIAJ354GOFUDGEYRMTT"
 aws_secret_key = "c9/flkkasITUmdlQdzbnIu4ff+UgIOQuB/xb"
-cf_admin_pass = "MY-PASSWORD"
+cf_admin_pass = "PUT-YOUR-PASSWORD-HERE"
+cf_client_pass = "PUT-YOUR-CF-PASSWORD-HERE"
 
 # Default values, may be changed if needed
 
@@ -97,6 +98,7 @@ network = "10.10"
 cf_size = "tiny"
 hadoop_worker_count = "3"
 hadoop_instance_type = "m3.xlarge"
+env_name = "trustedanalytics"
 
 # tag values, key order: Project,IAP,Environment
 aws_tags = "Foo Bar,00000,Development"
@@ -128,15 +130,16 @@ cf_boshworkspace_version="master"
 
 :warning: Make sure your local computer's system time is set correctly or the process will fail.
 
+:information_source: Use screen or tmux for the task to prevent process from failing in case of communications errors.
+
 You are now ready to deploy. Run the following commands:
 ```bash
     $ make update
     $ make plan
     $ make apply
 ```
-:information_source: Use screen or tmux for the task, as it takes considerable amount of time to complete.
 
-:information_source: Since the next step takes considerable amount of time to finish, you can start the procedure to [Install CDH](Platform Deployment Procedure in AWS#install-cdh) in parallel. 
+:information_source: Since the next step takes considerable amount of time to finish, you can start the procedure to [Install CDH](Platform-Deployment-on-AWS#install-cdh) in parallel. 
 
 ```bash
     $ make provision
