@@ -15,20 +15,20 @@ The following breakdowns are only suggestions.  Please note:
 |-----------|------------|----:|------:|---------:|---------:|----:|
 |**Cloud Foundry**|
 ||c3.large|5|0.105|0.525|18.75|10|
-||m3.large|4|0.14|0.56|30|8|
+||m3.large|4|0.133|0.532|30|8|
 |**Docker Services**|
-||m3.large|1|0.14|0.14|7.5|2|
+||m3.large|1|0.133|0.133|7.5|2|
 |**CDH**|
-|*Basic*|m3.xlarge|7|0.28|1.96|105|28
+|*Basic*|m3.xlarge|7|0.266|1.862|105|28
 |*+ Kerberos*|||||||
 |*+ HA(N\A)*|||||||
 |**Misc**|
 |*Nat*|t2.small|1|0.026|0.026|2|1|
-|*Bastion*|m3.medium|1|0.07|0.07|3.75|1|
-|*Bosh*|m3.medium|1|0.07|0.07|3.75|1|
+|*Bastion*|m3.medium|1|0.067|0.067|3.75|1|
+|*Bosh*|m3.medium|1|0.067|0.067|3.75|1|
 |*CDH-Launcher*|t2.small|1|0.026|0.026|2|1|
 ||
-|**Totals**||21||3.377|172.75|52||
+|**Totals**||21||3.238|172.75|52||
 
 
 <br>
@@ -38,21 +38,21 @@ The following breakdowns are only suggestions.  Please note:
 |-----------|------------|----:|------:|---------:|---------:|----:|
 |**Cloud Foundry**|
 ||c3.large|10|0.105|1.05|37.5|20|
-||m3.large|1|0.14|0.14|7.5|2|
-||m3.xlarge|10|0.28|2.8|150|40|
-||m3.2xlarge|0|0.56|0|0|0|
+||m3.large|1|0.1333|0.133|7.5|2|
+||m3.xlarge|10|0.266|2.66|150|40|
+||m3.2xlarge|0|0.532|0|0|0|
 |**Docker Services**|
-|*Basic*|m3.2xlarge|1|0.56|0.56|30|8
+|*Basic*|m3.2xlarge|1|0.532|0.532|30|8
 |**CDH**|
-|*Basic*|m3.xlarge|10|0.28|2.8|150|40
-|*+ Kerberos*|m3.large|1|0.14|0.14|7.5|2|
+|*Basic*|m3.xlarge|10|0.266|2.66|150|40
+|*+ Kerberos*|m3.large|1|0.133|0.133|7.5|2|
 |*+ HA(N\A)*|||||||
 |**Misc**|
 |*Nat*|t2.small|1|0.026|0.026|2|1|
-|*Bastion*|m3.medium|1|0.07|0.07|3.75|1|
-|*Bosh*|m3.medium|1|0.07|0.07|3.75|1|
+|*Bastion*|m3.medium|1|0.067|0.067|3.75|1|
+|*Bosh*|m3.medium|1|0.067|0.067|3.75|1|
 ||
-|**Totals**||36||7.67|392|115||
+|**Totals**||36||7.328|392|115||
 
 
 <br>
