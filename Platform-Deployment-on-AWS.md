@@ -2,6 +2,11 @@
 
 ## Prerequisites
 
+### SMTP server
+As Trusted Analytics Platform does not provide its own SMTP service you may want to use your own SMTP server for sending e-mails like platform invitations or password reset request.
+SMTP server configuration occurs in one of following steps.
+For AWS deployment you may want to use [AWS Simple Email Service](https://aws.amazon.com/ses/)
+
 ### AWS Configuration
 
 * Create an AWS account if one hasn't been created previously. The account/user needs to be capable of manipulating AWS EC2/S3/Route 53 resources.
