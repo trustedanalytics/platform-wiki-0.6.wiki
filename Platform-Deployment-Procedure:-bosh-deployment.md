@@ -86,6 +86,8 @@ Update the maximum amount of memory to 30 GB:
 ```
 
 #### Add UAA clients
+In this step, if you use any no_proxy rules, please remove all http_proxy and https_proxy rules in your env.
+UAAC doesn't understand no_proxy setting.
 
 Generate a secure password for **atk_client_pass** and **client_pass** and note it down. This passwords should not contain special characters due to the limitations of CloudFoundry, please use characters [0-9A-Za-z].
 
