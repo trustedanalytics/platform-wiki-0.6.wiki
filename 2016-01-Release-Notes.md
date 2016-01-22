@@ -29,6 +29,4 @@ GearPump broker enables users to create GearPump cluster with a matter of a sing
 This change breaks compatibility with previous version of TAP and your application might require an update.
 The default OAuth client used by some of our apps (console, user-management) was changed from developer_console to tap_console. This was done because “developer_console” was a special user in UAA and its permissions kept resetting after UAA restarts. After those restarts, which are a common thing during maintenance, the users would be unable to log in unless the “developer_console” permissions wouldn’t put back by hand.
 
-Refer to 2016-01-Release-Notes#upgrade-notes for more information.
 
-## Upgrade Notes
