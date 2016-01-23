@@ -42,6 +42,7 @@ The default OAuth client used by some of our apps (console, user-management) was
 *	Scoring Engine – Redesigned the scoring engine, simplifying the deployment and binding models to an instance of the engine
 *	Deprecation of Giraph – Simplified the design of TAP analytics components by supporting the Spark implementation of algorithms and removing Giraph implementations
 
+For more details on current supported machine learning algorithms, please refer to the [ATK Documentation] (http://trustedanalytics.github.io/atk/)
 ##Data Manipulation
 *	Simplified TAP Analytics Authentication - Updated client config for ease of use between TAP server and TAP Analytics client that now only requires ATl Server uri, user name and password.  Client versioning has been improved for easier deployment and troubleshooting when TAP is updated
 *	Data Catalog Python Integration – Python users can now view their datasets using Python code
