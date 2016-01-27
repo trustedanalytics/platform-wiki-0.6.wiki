@@ -136,6 +136,15 @@ Use any editor you like to edit the _terraform.tfvars_ file.
  20 dns1="{dns server}" # comment if not needed
  21 dns2=”{dns server}" # comment if not needed
 ```
+You can also edit *platform-ansible/defaults/env.yml* and change env_name variable to your environment name.
+```
+env_name: envname
+```
+to:
+```
+env_name: tapdeployment
+```
+
 After you set all variables, run the following:
 > The purpose of this step is to provision environment on OpenStack. It can take up to 2 hours, depending on you hardware and network connection.
 
