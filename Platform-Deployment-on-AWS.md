@@ -180,7 +180,7 @@ If the section contains any errors, meaning there are rows containing `failed` v
 
 >Every time you need to access the WebUI, you can follow the steps below on your local endpoint computer (needs to have a web browser installed). This forwards CDH manager WebUI port to `http://localhost:7180/`, as long as the ssh session stays connected. 
 ```bash
-    $ ./cdh/generate_inv.sh
+    $ bash cdh/generate_inv.sh
 ```
 
 ### Set up bosh deployment
