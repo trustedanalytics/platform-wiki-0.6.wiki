@@ -167,7 +167,7 @@ Run generate_inv.sh script which will log you into cloudera-launcher, then run a
 :information_source: Use screen or tmux for the task, as it takes considerable amount of time to complete.
 
 ```bash
-    $ ./cdh/generate_inv.sh
+    $ bash cdh/generate_inv.sh
     $ cd ansible-cdh
     $ bash run_ansible.sh
 ```
