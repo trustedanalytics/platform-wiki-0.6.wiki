@@ -36,7 +36,12 @@ TAP applications that have been running in the environment for some time may hol
 
 You need to backup:
 * Data Catalog entries according to [this](https://github.com/trustedanalytics/data-catalog/blob/master/tools/ELASTIC_MIGRATE_README.md)
-* User Management and Data Acquisition (DAS) Redis stores (TODO)
+* User Management and Data Acquisition (DAS) Redis stores
+    * Get on Docker machine.
+    * Run shell in the Redis container (separate one for DAS and User Management).
+    * Run BGSAVE with redis cli.
+    * Wait until dump.rdb is generated.
+    * Copy (docker cp) dump.rdb out of the container with a descriptive name, e.g. 2016-02-32_user_management_dump.rdb
 
 ### New clientId user
 Old environments can use "developer_console" OAuth client ID. A new user, "tap_console", with the same settings need to be created in UAA.
@@ -47,4 +52,3 @@ Even when you update a broker, the existing instances won't be touched.
 If an app is updated (switched to a version with newer code) then it gets the same service instances the old app had.
 
 Let's say a new version of the application needs features found in instance created from a newer broker (that will also be deployed during the upgrade). The app will still have the service instance created by the older broker and errors may ensue.
-
