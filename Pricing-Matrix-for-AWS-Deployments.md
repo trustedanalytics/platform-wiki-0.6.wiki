@@ -9,6 +9,31 @@ The following breakdowns are only suggestions.  Please note:
  - Sizing for CDH environments must be confirmed.
 
 <br>
+##### Minimal deployment
+
+|Options|Size|QTY|$/Hr|Ext$/Hr|RAM (GB)|CPU|
+|-----------|------------|----:|------:|---------:|---------:|----:|
+|**Cloud Foundry**|
+||c3.large|3|0.105|0.315|11.25|6|
+||m3.large|2|0.133|0.266|15|4|
+||m3.xlarge|2|0.266|0.532|30|8
+|*Bosh*|m3.medium|1|0.067|0.067|3.75|1|
+|*nginx*|m3.medium|1|0.067|0.067|3.75|1|
+|**Docker Services**|
+||m3.large|1|0.133|0.133|7.5|2|
+|**CDH**|
+|*Basic*|m3.xlarge|7|0.266|1.862|105|28
+|*+ Kerberos*|||||||
+|*+ HA(N\A)*|||||||
+|**Misc**|
+|*Bastion*|m3.medium|1|0.067|0.067|3.75|1|
+|*Consul*|t2.medium|3|0.052|0.156|4|2|
+|*CDH-Launcher*|t2.small|1|0.026|0.026|2|1|
+||
+|**Totals**||22||3.497|186|54||
+
+
+<br>
 ##### Single availability zone, 10 apps (smallest possible)
 
 |Options|Size|QTY|$/Hr|Ext$/Hr|RAM (GB)|CPU|
