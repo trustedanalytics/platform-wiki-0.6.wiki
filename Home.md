@@ -10,7 +10,7 @@
   - [Working with Data in TAP](Getting-Started-Guide#working-with-data-in-tap)
   - [TAP Analytics Toolkit (ATK)](Getting-Started-Guide#tap-analytics-toolkit-atk)
   - [[FAQs]]
-* [Space Shuttle Demo Application](Space-Shuttle-Demo-Application)
+* [Space Shuttle Demo Application](https://github.com/trustedanalytics/space-shuttle-demo)
 * [Trusted Analytics JIRA Project](https://trustedanalytics.atlassian.net/)
 * [Building TAP from sources] (Building-TAP-from-sources)
 * PaaS Architecture
