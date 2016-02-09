@@ -104,3 +104,5 @@ The version number in project template and hadoop-utils aren't the same
 * [TRACS-83](https://trustedanalytics.atlassian.net/browse/TRACS-83) Problem in CloudFoundry: provisioning frequently fails during buildpack_php compilation
 * [TRACS-82](https://trustedanalytics.atlassian.net/browse/TRACS-82)Transfer submission fails with 500 Internal Server Error right after deployment
 
+##Browser Compatbility
+There is a number of interfaces to use the Analytics Toolkit, such as Jupyter Notebook, IntelliJ, Eclipse, or Python command line interface.  The Jupyter Notebook is compatible with most major browsers, except Internet Explorer (IE).  We recommend users not use IE with the Jupyter Notebook.
