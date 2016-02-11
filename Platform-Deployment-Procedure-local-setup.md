@@ -59,7 +59,7 @@ Login to GitHub account using any browser, then open https://github.com/settings
 
 Visit the following website to download a version of Terraform for you local computer: https://www.terraform.io/downloads.html
 
-We need to use a specific version of Terraform, the latest supported version of Terraform is v0.5.3.  Download Terraform here: https://dl.bintray.com/mitchellh/terraform/terraform_0.5.3_linux_amd64.zip
+We need to use a specific version of Terraform, the latest supported version of Terraform is v0.5.3.  Download Terraform here: https://releases.hashicorp.com/terraform/0.5.3/terraform_0.5.3_linux_amd64.zip
 
 After you download the appropriate zip, copy the files to a folder in your PATH. The example below uses _~/bin_. 
 
