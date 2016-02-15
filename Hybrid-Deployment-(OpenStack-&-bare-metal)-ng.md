@@ -19,7 +19,7 @@ This wiki page describes necessary steps to deploy TAP in a hybrid configuration
   * if not, may be any dir, but separate for each datapath
   * format with ext3 and mount datapaths (add to /etc/fstab as well)
  * Disable firewall on hosts
- * All nodes should have primary IP address assigned to eth0 device
+ * All nodes should have primary IP address assigned to eth0 device, networking shouldn't be managed by NetworkManager
  * Check network connectivity between hosts
  * Setup working dns and ntp
  * Create **centos** user and add deployment public ssh key to /home/centos/.ssh/authorized_keys. The same keys pair need to be used in cdh_key_path and cdh_public_key_path in terraform.tfvars file.
