@@ -23,7 +23,6 @@ The following breakdowns are only suggestions.  Please note:
 ||m3.large|1|0.133|0.133|7.5|2|
 |**CDH**|
 |*Basic*|m3.xlarge|7|0.266|1.862|105|28
-|*+ Kerberos*|||||||
 |*+ HA(N\A)*|||||||
 |**Misc**|
 |*Bastion*|m3.medium|1|0.067|0.067|3.75|1|
