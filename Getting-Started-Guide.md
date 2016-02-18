@@ -6,7 +6,7 @@ This is a user journey and guide for Getting Started with Trusted Analytics Plat
 * [Platform deployment on AWS](Platform-Deployment-on-AWS)
 * [Platform deployment on OpenStack](Platform-Deployment-on-OpenStack)
 * [Enabling HUE](enabling-hue)
-* [Arcadia Installation](Arcadia Installation)
+* [Installing Arcadia](Installing Arcadia)
 * [Installing SSL certificate (Optional)](Installing-SSL-Certificate)
 * [Platform monitoring (Optional)](Platform-Monitoring)
 * [MySQL cluster (Percona-XtraDB) (Optional)](Mysql-cluster-(Percona-XtraDB))
