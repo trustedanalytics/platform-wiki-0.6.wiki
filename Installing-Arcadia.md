@@ -1,5 +1,7 @@
 > [Wiki Home](Home) ▸ [Getting Started Guide](Getting Started Guide) ▸ **Installing Arcadia**
 
+:warning: Arcadia is not an open source product and you will need to get the appropriate license to use it. Please check [Arcadia Website](http://www.arcadiadata.com/) for more details.
+
 ## Set up Arcadia repository
 * Contact [Arcadia Data support](http://www.arcadiadata.com/product/support/) and obtain Arcadia RPM install artifacts for Cloudera CDH
 * Login to ec2-user@cdh-launcher, then prepare Arcadia repository:
