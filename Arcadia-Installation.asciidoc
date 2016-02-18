@@ -1,3 +1,5 @@
+> [Wiki Home](Home) ▸ [Getting Started Guide](Getting Started Guide) ▸ **Arcadia Installation**
+
 ## Set up Arcadia repository
 * Contact http://www.arcadiadata.com/product/support/[Arcadia Data support] and obtain Arcadia RPM install artifacts for Cloudera CDH
 * Login to ec2-user@cdh-launcher, then prepare Arcadia repository:
