@@ -56,6 +56,7 @@ cdh_storage_paths: ['zpool/data0','zpool/data1']
 
 > Now you can run:
 ```
+make hybrid
 make plan
 make apply
 ```
