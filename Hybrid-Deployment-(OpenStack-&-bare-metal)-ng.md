@@ -26,7 +26,7 @@ This wiki page describes necessary steps to deploy TAP in a hybrid configuration
  * [BUG: no cdh-lancher jet] Verify, that you can login as centos user from cdh-lancher to all CDH nodes with given ssh key
  * Add user centos to sudo without password using visudo command:
 ```        centos ALL=(ALL) NOPASSWD: ALL```
- * Make sure you have installed ```redhat-lsb-core``` package
+
 
 ## Changes in deployment
 
@@ -69,7 +69,7 @@ make apply
 * Check if **inventory/cdh** file is set correctly with your hosts. 
 * Launch CDH installation (screen or tmux would help to keep session alive)
 ```
-bin/bare_metal_install.sh
+bash bin/bare_metal_install.sh
 ```
 > Now Cloudera should be installed in next 2-3h (depends on hosts/network performance)
 
