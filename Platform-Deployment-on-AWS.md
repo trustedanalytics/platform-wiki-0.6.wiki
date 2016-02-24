@@ -2,6 +2,10 @@
 
 ## Prerequisites
 
+### Service limits
+* Minimal deployment requires 2 ElasticIPs (for load balancer and bastion host).
+* Minimal deployment requires instance limit increased to 33 (23 instances + 10 instances used as workers only during deployment procedure)
+
 ### SMTP server
 As Trusted Analytics Platform does not provide its own SMTP service you may want to use your own SMTP server for sending e-mails like platform invitations or password reset request.
 SMTP server configuration occurs in one of following steps.
@@ -80,6 +84,8 @@ Obtain Terraform configuration data from the latest release tag by executing the
 #### Edit variable file
 Generate a secure password for CF admin account and write it down. Using a text editor, edit the **terraform.tfvars** file. In the examples we will use vi. Fill **aws_access_key**, **aws_secret_key**, **aws_key_path** and **aws_key_name** (the downloaded AWS private ssh key), **aws_region** (AWS deployment region). Also, set up your future CF admin password **cf_admin_pass**, as well as appropriate **deployment_size**. Note that cf_admin_pass cannot contain special characters due to the limitations of CloudFoundry, so make sure you use characters in [0-9A-Za-z].
 
+**Please note that XIP domain should never be used for production deployment.**
+
 ```bash
     $ vi terraform.tfvars
 ```
@@ -153,10 +159,12 @@ When the installation has completed, you will get several values as output:
 ```bash
 Example:
 module.cloudera.aws_instance.cdh-manager.private_ip = 10.10.10.41
+module.cloudera.aws_instance.cloudera-launcher.public_ip = 52.19.63.97
 Outputs.bastion_ip = 52.19.62.177
-Outputs.cf_api_id = 52.19.82.149
+Outputs.cf_api_ip = 52.19.82.149
 ```
 The obtained values should help you connect to Cloud Foundry and the Bastion server.
+If you use your own domain please create at this step wildcard A record for your domain that points to the cf_api_ip IP address.
 
 ### Install CDH
 Run generate_inv.sh script which will log you into cloudera-launcher, then run ansible.
