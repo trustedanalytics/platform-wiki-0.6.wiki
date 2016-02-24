@@ -27,6 +27,7 @@ export GODEBUG=netdns=cgo
 make deploy stack_mflist='auth-gateway-versions.yml auth-gateway.yml'
 make clean
 
+cf login -a http://api.<cf_api_id>.xip.io/ -u admin -p <cf_admin_pass> --skip-ssl-validation
 cf create-org seedorg
 cf target -o seedorg
 cf create-space seedspace

@@ -60,7 +60,10 @@ and execute:
 ### Set up Cloud Foundry
 Login to Cloud Foundry using admin account
 ```bash
-    $ cf login -a http://api.<cf_api_id>.xip.io/ -u admin -p <cf_admin_pass> --skip-ssl-validation
+    $ cf login -a http://cf-api.<cf_api_id>.xip.io/ -u admin -p <cf_admin_pass> --skip-ssl-validation
+    $ cf target -o system
+    $ cf create-space system
+    $ cf target -s system
 ```
 If your smtp server which you plan to use for sending e-mail messages in applications is located in one of private IP address ranges (A: 10.0.0.0/8, B: 172.16.0.0/12 or C: 192.168.0.0/16) please create an additional security group in Cloudfoundry, in below example we have two mailservers (10.0.0.1 and 192.168.0.2) and both are using TCP port 25
 ```bash
