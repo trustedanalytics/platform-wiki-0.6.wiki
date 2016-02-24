@@ -2,7 +2,7 @@
 
 The following breakdowns are only suggestions.  Please note:
  - **The deployment phase requires approximately 10 more instances than the total claimed by the platform after the deployment is finished.**
- - 4 ElasticIPs are required
+ - 2 ElasticIPs are required for bastion and load balancer hosts
  - Price estimates are based on on-demand prices for US-East-1 region.
  - The workload will ultimately determine the horizontal and vertical sizing.
  - Docker Services should **never** be run in Production mode. 
