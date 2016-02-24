@@ -24,11 +24,10 @@ The following breakdowns are only suggestions.  Please note:
 ||m3.large|1|0.133|0.133|7.5|2|
 |**CDH**|
 |*Basic*|m3.xlarge|7|0.266|1.862|105|28
-|*+ HA(N\A)*|||||||
 |**Misc**|
 |*Bastion*|m3.medium|1|0.067|0.067|3.75|1|
 |*Consul*|t2.medium|3|0.052|0.156|4|2|
 |*CDH-Launcher*|t2.small|1|0.026|0.026|2|1|
 |*Nat*|t2.small|1|0.026|0.026|2|1|
 ||
-|**Totals**||23||3.523|186|54||
+|**Totals**||23||3.523|188|55||
