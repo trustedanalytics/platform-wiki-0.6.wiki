@@ -2,7 +2,7 @@
 
 The following breakdowns are only suggestions.  Please note:
  - **The deployment phase requires approximately 10 more instances than the total claimed by the platform after the deployment is finished.**
- - CF runners and CDH amount can be configured to bigger amount for horizontal scaling.
+ - CF runners and CDH workers amount can be configured to bigger amount for horizontal scaling.
  - 2 ElasticIPs are required for bastion and load balancer hosts
  - Price estimates are based on on-demand prices for US-East-1 region.
  - The workload will ultimately determine the horizontal and vertical sizing.
