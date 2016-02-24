@@ -15,8 +15,8 @@ The following breakdowns are only suggestions.  Please note:
 |Options|Size|QTY|$/Hr|Ext$/Hr|RAM (GB)|CPU|
 |-----------|------------|----:|------:|---------:|---------:|----:|
 |**Cloud Foundry**|
-||c3.large|3|0.105|0.315|11.25|6|
-||m3.large|2|0.133|0.266|15|4|
+|*services*|c3.large|3|0.105|0.315|11.25|6|
+|*cf runners*|m3.large|2|0.133|0.266|15|4|
 ||m3.xlarge|2|0.266|0.532|30|8
 |*Bosh*|m3.medium|1|0.067|0.067|3.75|1|
 |*nginx*|m3.medium|1|0.067|0.067|3.75|1|
