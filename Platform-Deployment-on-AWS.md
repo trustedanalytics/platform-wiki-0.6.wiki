@@ -82,7 +82,7 @@ Obtain Terraform configuration data from the latest release tag by executing the
 ```
 
 #### Edit variable file
-Generate a secure password for CF admin account and write it down. Using a text editor, edit the **terraform.tfvars** file. In the examples we will use vi. Fill **aws_access_key**, **aws_secret_key**, **aws_key_path** and **aws_key_name** (the downloaded AWS private ssh key), **aws_region** (AWS deployment region). Also, set up your future CF admin password **cf_admin_pass**, as well as appropriate **deployment_size**. Note that cf_admin_pass cannot contain special characters due to the limitations of CloudFoundry, so make sure you use characters in [0-9A-Za-z].
+Generate a secure password for CF admin account and write it down. Using a text editor, edit the **terraform.tfvars** file. In the examples we will use vi. Fill **aws_access_key**, **aws_secret_key**, **aws_key_path** and **aws_key_name** (the downloaded AWS private ssh key), **aws_region** (AWS deployment region). Also, set up your future CF admin password **cf_admin_pass** and CF client password (UAAC) **cf_client_pass**, as well as appropriate **deployment_size**. Note that cf_admin_pass cannot contain special characters due to the limitations of CloudFoundry, so make sure you use characters in [0-9A-Za-z].
 
 **Please note that XIP domain should never be used for production deployment.**
 
@@ -92,8 +92,12 @@ Generate a secure password for CF admin account and write it down. Using a text 
 After editing, your file should look like this:
 ```ini
 # Change needed
-aws_access_key = "AKIAJ354GOFUDGEYRMTT"
-aws_secret_key = "c9/flkkasITUmdlQdzbnIu4ff+UgIOQuB/xb"
+
+# AWS IAM credentials
+aws_access_key = "YOUR-AWS-KEY"
+aws_secret_key = "YOUR-AWS-SECRET"
+
+# CloudFoundry and UAAC passwords
 cf_admin_pass = "PUT-YOUR-PASSWORD-HERE"
 cf_client_pass = "PUT-YOUR-CF-PASSWORD-HERE"
 
@@ -107,10 +111,14 @@ cf_size = "tiny"
 hadoop_worker_count = "3"
 hadoop_instance_type = "m3.xlarge"
 env_name = "trustedanalytics"
+quay_username = ""
+quay_pass = ""
 
 # tag values, key order: Project,IAP,Environment
 aws_tags = "Foo Bar,00000,Development"
-cf_domain="XIP" # Use "XIP" for an xip.io based domain, or provide your own domain here
+# Use "XIP" for an xip.io based domain, or provide your own domain here
+# NOTE: xip.io should never be used for production deployment
+cf_domain="XIP" 
 
 # Prevent Host Header spoofing from hitting internal APIs:
 private_cf_domains="xip.internal"
@@ -124,13 +132,13 @@ deployment_size="small"
 install_docker_services="true"
 install_logsearch="false"
 
+# Should we use offline buildpack for java?
+#offline_java_buildpack="true"
+
 # Expert only! Do not change if unsure
 
 # Control the version of CF to be deployed
 cf_release_version="212"
-
-# Control the version of the CF boshworkspace
-cf_boshworkspace_version="master"
 ```
 
 ## The Deployment
