@@ -80,7 +80,7 @@ Update the maximum amount of memory to 30 GB:
 In this step, if you use any no_proxy rules, please remove all http_proxy and https_proxy rules in your env.
 UAAC doesn't understand no_proxy setting.
 
-Generate a secure password for **atk_client_pass** and note it down, **cf_client_pass** was defined at the beginning of deployment in terraform.tfvars.  passwords should not contain special characters due to the limitations of CloudFoundry, please use characters [0-9A-Za-z].
+Generate a secure password for **atk_client_pass** and note it down, **cf_client_pass** was defined at the beginning of deployment in terraform.tfvars file. Passwords should not contain special characters due to the limitations of CloudFoundry, please use characters [0-9A-Za-z].
 
 ```bash
     $ uaac target https://uaa.<cf_api_id>.xip.io/ --skip-ssl-validation
