@@ -27,15 +27,6 @@ Locate path `meta` and fill the following section with your own values:
     senderEmail: support@domain.com
     senderName: Domain
 ```
-Generate a secure password for **uaac_admin_client_secret** and note it down. 
-Locate path `meta` and set generated password to `secret`. Note that this password should not contain special characters due to the limitations of CloudFoundry, please use characters [0-9A-Za-z].
-```YAML
-...
-meta:
-...
-  secret: <uaac_admin_client_secret>
-...
-```
 
 Deploy changes
 
@@ -89,11 +80,11 @@ Update the maximum amount of memory to 30 GB:
 In this step, if you use any no_proxy rules, please remove all http_proxy and https_proxy rules in your env.
 UAAC doesn't understand no_proxy setting.
 
-Generate a secure password for **atk_client_pass** and **client_pass** and note it down. This passwords should not contain special characters due to the limitations of CloudFoundry, please use characters [0-9A-Za-z].
+Generate a secure password for **atk_client_pass** and note it down, **cf_client_pass** was defined at the beginning of deployment in terraform.tfvars.  passwords should not contain special characters due to the limitations of CloudFoundry, please use characters [0-9A-Za-z].
 
 ```bash
     $ uaac target https://uaa.<cf_api_id>.xip.io/ --skip-ssl-validation
-    $ uaac token client get admin -s <uaac_admin_client_secret>
+    $ uaac token client get admin -s <cf_client_pass>
     $ uaac client add atk-client \
       --scope cloud_controller.read,cloud_controller.write,cloud_controller_service_permissions.read,openid \
       --authorized_grant_types authorization_code,password,refresh_token,client_credentials  \
@@ -105,7 +96,7 @@ Generate a secure password for **atk_client_pass** and **client_pass** and note 
       --redirect_uri http://console.<cf_api_id>.xip.io/oauth/callback,https://console.<cf_api_id>.xip.io/oauth/callback \
       --authorities scim.read,uaa.admin,cloud_controller.admin,billing.admin,uaa.resource,password.write,scim.write,cloud_controller.write,cloud_controller.read \
       --autoapprove true --access_token_validity 1209600 --refresh_token_validity 1209600 \
-      -s <client_pass>
+      -s <cf_client_pass>
     $ uaac group add console.admin
     $ uaac member add console.admin admin
     $ uaac client update cf \
