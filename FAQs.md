@@ -72,24 +72,28 @@ Log on to the jumpbox and run the _nats_sub_ command.
 **Q: What languages and frameworks are inherently supported with Trusted Analytics Platform?**<br />
 Java, python, nodejs, scala, go, ruby, PHP  
 
-Language	Runtime	Framework  
-Java	Java 6, Java 7, Java 8	Spring Framework 3.x, 4.x  
-Ruby	Ruby 1.8, Ruby 1.9, Ruby 2.0	Rails, Sinatra  
-Node.js	V8 JavaScript Engine (from Google Chrome)
-Scala	Scala 2.x	Play 2.x, Lift  
-Python		Python  
-PHP		PHP
+| Language | Runtime | Framework |
+| -------- | ------- | --------- |
+| Java | Java 6, Java 7, Java 8 | Spring Framework 3.x, 4.x   |
+| Ruby | Ruby 1.8, Ruby 1.9, Ruby 2.0 | Rails, Sinatra   |
+| Node.js | V8 JavaScript Engine (from Google Chrome) | Node.js |
+| Scala | Scala 2.x | Play 2.x, Lift   |
+| Python |  | Python   |
+| PHP |  | PHP |
 
               
 **Q: Does Trusted Analytics Platform support all common buildpacks traditionally supported with Cloud Foundry?**<br />
-YES:  
-- java_buildpack           java-buildpack-v3.0.zip   
-- ruby_buildpack           ruby_buildpack-cached-v1.3.0.zip   
-- nodejs_buildpack         nodejs_buildpack-cached-v1.2.1.zip   
-- go_buildpack             go_buildpack-cached-v1.2.0.zip   
-- python_buildpack         python_buildpack-cached-v1.2.0.zip   
-- php_buildpack            php_buildpack-offline-v3.1.0.zip   
-- staticfile_buildpack     staticfile_buildpack-cached-v1.0.0.zip   
+Yes:
+
+| buildpack | download |
+| --------- | -------- |
+| java_buildpack       | java-buildpack-v3.0.zip    |
+| ruby_buildpack       | ruby_buildpack-cached-v1.3.0.zip    |
+| nodejs_buildpack     | nodejs_buildpack-cached-v1.2.1.zip    |
+| go_buildpack         | go_buildpack-cached-v1.2.0.zip    |
+| python_buildpack     | python_buildpack-cached-v1.2.0.zip    |
+| php_buildpack        | php_buildpack-offline-v3.1.0.zip    |
+| staticfile_buildpack | staticfile_buildpack-cached-v1.0.0.zip    |
 
  
 **Q: What is the dependency of Trusted Analytics Platform on CDH?**<br />
