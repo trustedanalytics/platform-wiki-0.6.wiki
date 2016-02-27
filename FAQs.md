@@ -75,7 +75,7 @@ Java, python, nodejs, scala, go, ruby, PHP
 Language	Runtime	Framework  
 Java	Java 6, Java 7, Java 8	Spring Framework 3.x, 4.x  
 Ruby	Ruby 1.8, Ruby 1.9, Ruby 2.0	Rails, Sinatra  
-Node.js	V8 JavaScript Engine (from Google Chrome)	Node.js  
+Node.js	V8 JavaScript Engine (from Google Chrome)
 Scala	Scala 2.x	Play 2.x, Lift  
 Python		Python  
 PHP		PHP
@@ -114,8 +114,8 @@ Also `cf —help` will list all available commands.
 Hierarchy is that an _organization_ contains a _space_.
 You can think of a _space_ much like a department within an organization.
 There is no fixed meaning to _space_; you may use this subdivision as you wish.
-For instance, “dev”, “test”, or “prod” are be good spaces.
-a user must be a "space developer" in order to deploy applications.
+For instance, “dev”, “test”, or “prod” are good space names.
+A user must be a "space developer" in order to deploy applications.
 
 **Q: How do I add new services to Console > Marketplace?**<br />
 There are Cloud Foundry commands to add services to Marketplace.
@@ -135,7 +135,7 @@ It depends on the application start-up procedure. If the application start-up pr
 
 It is our intention in the Trusted Analytics Platform engineering community to follow an open and democratic model found in many of the Apache Foundation's open source projects. The model is based on earned leadership. 
 
-As developers demonstrate their abilities by contributing new code and documentation to the Trusted Analytics project, and their contributions are acknowledged by the existing members by pulling their requests, the individual contributor will gain greater responsibility in decision-making of our project. See [How the Apache Software Foundation Works](http://www.apache.org/foundation/how-it-works.html)
+As developers demonstrate their abilities by contributing new code and documentation to the Trusted Analytics project, and their contributions are acknowledged by the existing members by pulling their requests, those individual contributors will gain greater responsibility in decision-making of our project. See [How the Apache Software Foundation Works](http://www.apache.org/foundation/how-it-works.html)
 
 
 **Q. What part of the project needs the most contributions?**
