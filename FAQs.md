@@ -70,31 +70,26 @@ Log on to the jumpbox and run the _dea_ads_ command.
 Log on to the jumpbox and run the _nats_sub_ command.
 
 **Q: What languages and frameworks are inherently supported with Trusted Analytics Platform?**<br />
-Java,python,nodejs, scala, go, ruby,PHP
-Language	Runtime	Framework
-Java	Java 6, Java 7, Java 8	Spring Framework 3.x, 4.x
-Ruby	Ruby 1.8, Ruby 1.9, Ruby 2.0	Rails, Sinatra
-Node.js	V8 JavaScript Engine (from Google Chrome)	Node.js
-Scala	Scala 2.x	Play 2.x, Lift
-Python		Python
+Java, python, nodejs, scala, go, ruby, PHP  
+
+Language	Runtime	Framework  
+Java	Java 6, Java 7, Java 8	Spring Framework 3.x, 4.x  
+Ruby	Ruby 1.8, Ruby 1.9, Ruby 2.0	Rails, Sinatra  
+Node.js	V8 JavaScript Engine (from Google Chrome)	Node.js  
+Scala	Scala 2.x	Play 2.x, Lift  
+Python		Python  
 PHP		PHP
 
               
 **Q: Does Trusted Analytics Platform support all common buildpacks traditionally supported with Cloud Foundry?**<br />
-YES
-java_buildpack           1          true      false    java-buildpack-v3.0.zip   
-
-ruby_buildpack           2          true      false    ruby_buildpack-cached-v1.3.0.zip   
-
-nodejs_buildpack         3          true      false    nodejs_buildpack-cached-v1.2.1.zip   
-
-go_buildpack             4          true      false    go_buildpack-cached-v1.2.0.zip   
-
-python_buildpack         5          true      false    python_buildpack-cached-v1.2.0.zip   
-
-php_buildpack            6          true      false    php_buildpack-offline-v3.1.0.zip   
-
-staticfile_buildpack     10         true      false    staticfile_buildpack-cached-v1.0.0.zip   
+YES:  
+- java_buildpack           java-buildpack-v3.0.zip   
+- ruby_buildpack           ruby_buildpack-cached-v1.3.0.zip   
+- nodejs_buildpack         nodejs_buildpack-cached-v1.2.1.zip   
+- go_buildpack             go_buildpack-cached-v1.2.0.zip   
+- python_buildpack         python_buildpack-cached-v1.2.0.zip   
+- php_buildpack            php_buildpack-offline-v3.1.0.zip   
+- staticfile_buildpack     staticfile_buildpack-cached-v1.0.0.zip   
 
  
 **Q: What is the dependency of Trusted Analytics Platform on CDH?**<br />
@@ -105,11 +100,9 @@ The Analytics Toolkit can be accessed using Python. The Analytics Toolkit also r
 
 **Q: What data is supported in the Console > Data Catalog > Submit Transfer?**<br />
 Any data set that  is publicly available via http protocol, can be downloaded to TAP.
-There are additional ways to getting data.
-
-Client (Data producers) —> Websocket —> Kafka —> HDFS
-
-Client (Data producers) —> MQTT broker —> HDFS
+Additional ways to obtain data include
+- Client (Data producers) —> Websocket —> Kafka —> HDFS
+- Client (Data producers) —> MQTT broker —> HDFS
 
 **Q: Where can I find a list of all supported CF commands?**<br />
 All Cloud Foundry  cli commands documentation can be found at www.cloudfoundry.org
@@ -118,19 +111,18 @@ Also `cf —help` will list all available commands.
 ## Admin and User Management FAQs
 
 **Q: In Console > User management, what is the difference between “space” and “organization”?**<br />
-Hierarchy is organization —> space
-Space may be considered as dept within an organization.
-There is no fixed meaning to space.
-Some places space can be “dev”, “test”, or “prod”.
-Or in some places, spaces can be different departments with an organization. 
-Only "space developer" can deploy apps
+Hierarchy is that an _organization_ contains a _space_.
+You can think of a _space_ much like a department within an organization.
+There is no fixed meaning to _space_; you may use this subdivision as you wish.
+For instance, “dev”, “test”, or “prod” are be good spaces.
+a user must be a "space developer" in order to deploy applications.
 
 **Q: How do I add new services to Console > Marketplace?**<br />
 There are Cloud Foundry commands to add services to Marketplace.
 Please refer to Cloud Foundry documentation for development of new services (how to code a new service).
 
 **Q: How much time should I give an application to re-stage?**<br />
-It depends on the application startup procedure. If the application startup procedure is long, it will take time.
+It depends on the application start-up procedure. If the application start-up procedure is long, it will take time.
 
 **Q: How do I configure an application to automatically re-stage or deploy another instance of itself?**<br />
 - Write scripts on Unix to automatically re-stage using cf command line.
@@ -143,7 +135,7 @@ It depends on the application startup procedure. If the application startup proc
 
 It is our intention in the Trusted Analytics Platform engineering community to follow an open and democratic model found in many of the Apache Foundation's open source projects. The model is based on earned leadership. 
 
-As developers demonstrate their abilities by contributing new code and documentation to the Trusted Analytics project and their contributions are acknowledged by the existing members by pulling their requests, the individual contributor will gain greater responsibility in decision-making of our project. See [How the Apache Software Foundation Works](http://www.apache.org/foundation/how-it-works.html)
+As developers demonstrate their abilities by contributing new code and documentation to the Trusted Analytics project, and their contributions are acknowledged by the existing members by pulling their requests, the individual contributor will gain greater responsibility in decision-making of our project. See [How the Apache Software Foundation Works](http://www.apache.org/foundation/how-it-works.html)
 
 
 **Q. What part of the project needs the most contributions?**
@@ -165,4 +157,4 @@ Others
 
 **Q. What elements of this project are in use by other projects?**
 
-Many of the ~30 projects comprising the Trusted Analytics Platform depend on each other while some can stand on its own. All of the projects are developed in a way that should minimize the effort to use them independently.
+Many of the ~30 projects comprising the Trusted Analytics Platform depend on each other; some can stand on their own. All of the projects are developed in a way that should minimize the effort to use them independently.
