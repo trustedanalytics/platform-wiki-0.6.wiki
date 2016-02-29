@@ -79,18 +79,26 @@ Disk Format: qcow2
 
 ![](wikiImages/openstack-project1.png)
 ![](wikiImages/openstack-project2.png)
-9. In "Project members", add the user account you are currently using with member and admin permissions.
+
+5. In "Project members", add the user account you are currently using with member and admin permissions.
+
 ![](wikiImages/openstack-users1.png)
-9. Set all quotas in the _Quota_ tab. Minimum quotas for Trusted Analytics platform: 25 volumes, 2 TB disk size. You can use -1 value to avoid any artificial limits and to be limited only by OpenStack cluster resources. After creating the new project, copy the project ID and save it in any editor (you will need it later).
+
+6. Set all quotas in the _Quota_ tab. Minimum quotas for Trusted Analytics platform: 25 volumes, 2 TB disk size. You can use -1 value to avoid any artificial limits and to be limited only by OpenStack cluster resources. After creating the new project, copy the project ID and save it in any editor (you will need it later).
+
 ![](wikiImages/openstack-project3.png)
-9. Go to the "Identity" panel and add user dedicated for this deployment to your created project with member permissions. If you don't have dedicated user, you can create a new one. For example, use _deploymentacc_ with password; e-mail address is not required.
+
+7. Go to the "Identity" panel and add user dedicated for this deployment to your created project with member permissions. If you don't have dedicated user, you can create a new one. For example, use _deploymentacc_ with password; e-mail address is not required.
+
 ![](wikiImages/openstack-users2.png)
 
-9. Go to the _Admin > Networks_ tab and choose `net04_ext`. Write down the ID of the `net04_ext` network: 
+8. Go to the _Admin > Networks_ tab and choose `net04_ext`. Write down the ID of the `net04_ext` network: 
+
 ![](wikiImages/network_detail_net04_ext.png)
 
 9. Copy the ID without "id_" prefix (ie: 8e92de29-b69b-4253-9066-bb8e5966188b) to a file with the project ID and copy the name of the network. 
-9. The last thing you need is the IP address of the identity API. You can find it in _Project > Compute > Access & security > API access_. Copy the IP address to a file with the project ID. The IP address will look like this:
+
+10. The last thing you need is the IP address of the identity API. You can find it in _Project > Compute > Access & security > API access_. Copy the IP address to a file with the project ID. The IP address will look like this:
 
   ``` 
 http://10.91.120.12:5000/v2.0 
