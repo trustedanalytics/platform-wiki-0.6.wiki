@@ -72,7 +72,7 @@ Container Format: bare
 Disk Format: qcow2
   ```
 2. Log in with administrator rights.
-3. Change default flavor setting (memory) of Openstack (follow http://docs.openstack.org/user-guide-admin/cli_manage_flavors.html).
+3. Change default m1.large flavor setting (memory) of Openstack, up to your requirements (follow http://docs.openstack.org/user-guide-admin/cli_manage_flavors.html).
 9. Go to the identity panel and create a new project.
 ![](wikiImages/openstack-project1.png)
 ![](wikiImages/openstack-project2.png)
