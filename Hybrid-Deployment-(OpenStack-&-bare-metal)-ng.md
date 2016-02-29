@@ -23,7 +23,6 @@ This wiki page describes necessary steps to deploy TAP in a hybrid configuration
  * Check network connectivity between hosts
  * Setup working dns and ntp
  * Create **centos** user and add deployment public ssh key to /home/centos/.ssh/authorized_keys. The same keys pair need to be used in cdh_key_path and cdh_public_key_path in terraform.tfvars file.
- * [BUG: no cdh-lancher jet] Verify, that you can login as centos user from cdh-lancher to all CDH nodes with given ssh key
  * Add user centos to sudo without password using visudo command:
 ```        centos ALL=(ALL) NOPASSWD: ALL```
 
