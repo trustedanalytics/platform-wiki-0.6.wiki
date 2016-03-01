@@ -27,7 +27,7 @@ Locate path `meta` and fill the following section with your own values:
     senderEmail: support@domain.com
     senderName: Domain
 ```
-*NOTE!* In order to configure connection to SMTP server without authorization the value *null* (without quotes) should be used for fields *username* and *password*, e.g.:
+**NOTE!** In order to configure connection to SMTP server without authorization the value *null* (without quotes) should be used for fields **username** and **password**, e.g.:
 ```YAML
   login_smtp:
     host: mail.domain.com
