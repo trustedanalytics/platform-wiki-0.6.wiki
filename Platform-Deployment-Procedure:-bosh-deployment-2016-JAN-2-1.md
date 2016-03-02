@@ -27,15 +27,18 @@ Locate path `meta` and fill the following section with your own values:
     senderEmail: support@domain.com
     senderName: Domain
 ```
-Generate a secure password for **uaac_admin_client_secret** and note it down. 
-Locate path `meta` and set generated password to `secret`. Note that this password should not contain special characters due to the limitations of CloudFoundry, please use characters [0-9A-Za-z].
+**NOTE!** In order to configure connection to SMTP server without authorization the value *null* (without quotes) should be used for fields **username** and **password**, e.g.:
 ```YAML
-...
-meta:
-...
-  secret: <uaac_admin_client_secret>
-...
+  login_smtp:
+    host: mail.domain.com
+    port: 25
+    user: null
+    password: null
+    senderEmail: support@domain.com
+    senderName: Domain
 ```
+
+ 
 
 Deploy changes
 
@@ -58,12 +61,13 @@ and execute:
 ```
 
 ### Set up Cloud Foundry
-Login to Cloud Foundry using admin account
+Login to Cloud Foundry using admin account and create organization and space
 ```bash
-    $ cf login -a http://cf-api.<cf_api_id>.xip.io/ -u admin -p <cf_admin_pass> --skip-ssl-validation
-    $ cf target -o system
-    $ cf create-space system
-    $ cf target -s system
+    $ cf login -a http://api.<cf_api_id>.xip.io/ -u admin -p <cf_admin_pass> --skip-ssl-validation
+    $ cf create-org <org_name>
+    $ cf target -o <org_name>
+    $ cf create-space <space_name>
+    $ cf target -s <space_name>
 ```
 If your smtp server which you plan to use for sending e-mail messages in applications is located in one of private IP address ranges (A: 10.0.0.0/8, B: 172.16.0.0/12 or C: 192.168.0.0/16) please create an additional security group in Cloudfoundry, in below example we have two mailservers (10.0.0.1 and 192.168.0.2) and both are using TCP port 25
 ```bash
@@ -88,11 +92,11 @@ Update the maximum amount of memory to 30 GB:
 In this step, if you use any no_proxy rules, please remove all http_proxy and https_proxy rules in your env.
 UAAC doesn't understand no_proxy setting.
 
-Generate a secure password for **atk_client_pass** and **client_pass** and note it down. This passwords should not contain special characters due to the limitations of CloudFoundry, please use characters [0-9A-Za-z].
+Generate a secure password for **atk_client_pass** and note it down, **cf_client_pass** was defined at the beginning of deployment in terraform.tfvars file. Passwords should not contain special characters due to the limitations of CloudFoundry, please use characters [0-9A-Za-z].
 
 ```bash
     $ uaac target https://uaa.<cf_api_id>.xip.io/ --skip-ssl-validation
-    $ uaac token client get admin -s <uaac_admin_client_secret>
+    $ uaac token client get admin -s <cf_client_pass>
     $ uaac client add atk-client \
       --scope cloud_controller.read,cloud_controller.write,cloud_controller_service_permissions.read,openid \
       --authorized_grant_types authorization_code,password,refresh_token,client_credentials  \
@@ -104,7 +108,7 @@ Generate a secure password for **atk_client_pass** and **client_pass** and note 
       --redirect_uri http://console.<cf_api_id>.xip.io/oauth/callback,https://console.<cf_api_id>.xip.io/oauth/callback \
       --authorities scim.read,uaa.admin,cloud_controller.admin,billing.admin,uaa.resource,password.write,scim.write,cloud_controller.write,cloud_controller.read \
       --autoapprove true --access_token_validity 1209600 --refresh_token_validity 1209600 \
-      -s <client_pass>
+      -s <cf_client_pass>
     $ uaac group add console.admin
     $ uaac member add console.admin admin
     $ uaac client update cf \

@@ -1,3 +1,5 @@
+For release **TAP-2016-JAN-2-1** please refer to [this document](https://github.com/mszumila/platform-wiki/wiki/Platform-application-layer-deployment-2016-JAN-2-1)
+
 ## Deployment on clean environment
 Before next step make sure that you have set up the platform according to [[Platform Deployment on AWS]] or [[Platform Deployment on OpenStack]].
 
@@ -24,6 +26,15 @@ Now you are ready to deploy whole platform:
 
 ```bash
 export GODEBUG=netdns=cgo
+make deploy stack_mflist='auth-gateway-versions.yml auth-gateway.yml'
+make clean
+
+cf login -a http://api.<cf_api_id>.xip.io/ -u admin -p <cf_admin_pass> --skip-ssl-validation
+cf create-org <org_name>
+cf target -o <org_name>
+cf create-space <space_name>
+cf target -s <space_name>
+
 cf api --unset
 make deploy
 ```
