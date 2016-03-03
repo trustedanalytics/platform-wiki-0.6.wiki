@@ -74,7 +74,7 @@ Disk Format: qcow2
 2. Log in with administrator rights.
 3. Change default m1.large flavor setting (memory) of Openstack, up to your requirements (follow http://docs.openstack.org/user-guide-admin/cli_manage_flavors.html).
    * tune **m1.large** flavor for your CDH workers
-   * tune **m1.medium** flavor for your CloudFoundry runners
+   * tune **m1.xlarge** flavor for your CloudFoundry runners
 4. Go to the identity panel and create a new project.  
 ![](wikiImages/openstack-project1.png)
 ![](wikiImages/openstack-project2.png)
