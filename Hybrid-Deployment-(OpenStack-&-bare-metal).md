@@ -1,12 +1,12 @@
 Beta version.
 
 # Hybrid installation (OpenStack & bare-metal)
-This wiki page describes necessary steps to deploy TAP in a hybrid configuration. Cloud Foundry part is deployed in OpenStack and Hadoop cluster is deployed on bare-metal.
+This wiki page describes necessary steps to deploy TAP in a hybrid configuration. Cloud Foundry part is deployed on OpenStack and Hadoop cluster is deployed on bare-metal.
 
 ## Prerequisites
  * OpenStack tenant with at least: 100vCPU, 328GB RAM, 1.5TB Storage
  * Total of 9 floating IPs.
- * The other OpenStack requirements are listed here: https://github.com/trustedanalytics/platform-wiki/wiki/Platform-Deployment-on-OpenStack
+ * Additional OpenStack requirements are listed here: https://github.com/trustedanalytics/platform-wiki/wiki/Platform-Deployment-on-OpenStack
 
 ### Preparations specific for bare-metal hosts
 
@@ -15,7 +15,7 @@ This wiki page describes necessary steps to deploy TAP in a hybrid configuration
   * hdd: 100GB root, 2x >=70GB for data (depends on specific usage)
   * ram: >=16GB 
  * Configure 2 paths for data:
-  * should be separate mountpoints for better performance (ex. /data0 and /data1)
+  * there should be separate mountpoints for better performance (ex. /data0 and /data1)
   * if not, may be any dir, but separate for each datapath
   * format with ext3 and mount datapaths (add to /etc/fstab as well)
  * Disable firewall on hosts
@@ -40,15 +40,15 @@ There are some changes to the general deployment procedure (refer to: https://gi
 * edit platform-ansible/bin/run_ansible.sh and comment out last line with exec:   
 ``` #exec ansible-playbook site.yml -v -i inventory/cdh -f 20 -s```   
 
-> Now you can safetly run rest of deployment starting with ```make apply```.  
+> Now you can safely run rest of the deployment starting with ```make apply```.  
 
-> When ```make provision``` is finished you can perform next changes: 
+> When ```make provision``` is finished you should perform the following changes: 
 
 * Add floating IP in OpenStack to instances: 
  * all consul masters
  * cdh-manager
 * Login to cdh-launcher host (IP can be found in Horizon) as centos user using ssh key defined in terraform
-* Manualy run **provision.sh** with arguments (those in <> are mandatory and those in [] optional):
+* Manually run **provision.sh** with parameters (those in <> are mandatory and those in [] optional):
 
 > ./provision.sh \<CDH-manager-floating-IP\> \<CDH-master-0-IP\>,\<CDH-master-1-IP\>,\<CDH-master-2-IP\>,...,\<CDH-master-N-IP\> \<CDH-worker-0-IP\>,\<CDH-worker-1-IP\>,\<CDH-worker-2-IP\>,...,\<CDH-worker-N-IP\> \<CONSUL-master-0-floating-IP>\,\<CONSUL-master-1-floating-IP\>,\<CONSUL-master-2-floating-IP\> \<NTP-server-1-IP\>,\<NTP-server-2-IP\> [http://your-proxy.com:8080] [http://your-ssl-proxy.com:8443]
 
