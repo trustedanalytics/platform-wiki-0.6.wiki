@@ -72,3 +72,40 @@ The api should be targeted with the `--skip-ssl-validation` flag, for example `c
 **Explanation**
 
 The root cause of this problem is an invalid or self-signed certificate for the domain the environment uses. This is common for testing instances using the *xip.io* domain.
+
+### Can't access dashboard for applications started via Marketplace
+
+**Problem**
+
+User can't access dashboard for applications started via Marketplace. HTTP code 500 is returned to browser.
+
+**Resolution**
+
+To fix this issue one need to:
+1) Login to cdh-launcher instance
+2) From cdh-lanucerh login to nginx-instance
+3) On nginx-instance edit nginx.conf file via 
+```
+sudo vim  /etc/nginx/nginx.conf
+od
+sudo nano /etc/nginx/nginx.conf
+```
+4) Change:
+```
+    proxy_buffering off;
+    proxy_connect_timeout   180;
+    proxy_send_timeout      180;
+    proxy_read_timeout      900;
+```
+to:
+```
+    proxy_buffering off;
+    proxy_connect_timeout   180;
+    proxy_buffer_size        8k;
+    proxy_send_timeout      180;
+    proxy_read_timeout      900;
+```
+5) Restart nginx service via:
+```
+sudo service nginx restart
+```
