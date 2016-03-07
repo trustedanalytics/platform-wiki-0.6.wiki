@@ -183,5 +183,9 @@ sudo pip install tox
     gem install cf-uaac
     ```
 
+### Locale
+
+To avoid problems with platform components building, make sure that your locale settings use UTF-8 encoding (refer to https://help.ubuntu.com/community/Locale for information about inspecting and changing locale settings). 
+
 Your system is now ready to clone the repositories of your choice and start development. 
     
