@@ -82,7 +82,7 @@ Obtain Terraform configuration data from the latest release tag by executing the
 ```
 
 #### Edit variable file
-Generate a secure password for CF admin account and write it down. Using a text editor, edit the **terraform.tfvars** file. In the examples we will use vi. Fill **aws_access_key**, **aws_secret_key**, **aws_key_path** and **aws_key_name** (the downloaded AWS private ssh key), **aws_region** (AWS deployment region). Also, set up your future CF admin password **cf_admin_pass** and CF client password (UAAC) **cf_client_pass**, as well as appropriate **deployment_size**. Note that cf_admin_pass cannot contain special characters due to the limitations of CloudFoundry, so make sure you use characters in [0-9A-Za-z].
+Generate a secure password for CF admin account and write it down. Using a text editor, edit the **terraform.tfvars** file. In the examples we will use vi. Fill **aws_access_key**, **aws_secret_key**, **aws_key_path** and **aws_key_name** (the downloaded AWS private ssh key, make sure to specify full path to your key), **aws_region** (AWS deployment region). Also, set up your future CF admin password **cf_admin_pass** and CF client password (UAAC) **cf_client_pass**, as well as appropriate **deployment_size**. Note that cf_admin_pass cannot contain special characters due to the limitations of CloudFoundry, so make sure you use characters in [0-9A-Za-z].
 
 **Please note that XIP domain should never be used for production deployment.**
 
@@ -103,7 +103,7 @@ cf_client_pass = "PUT-YOUR-CF-PASSWORD-HERE"
 
 # Default values, may be changed if needed
 
-aws_key_path = "~/.ssh/bosh.pem"
+aws_key_path = "/home/username/.ssh/bosh.pem"
 aws_key_name = "bosh"
 aws_region = "us-west-1"
 network = "10.10"
