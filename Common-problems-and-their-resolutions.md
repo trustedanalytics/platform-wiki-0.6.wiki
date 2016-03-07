@@ -87,7 +87,9 @@ To fix this issue one need to:
 3) On nginx-instance edit nginx.conf file via 
 ```
 sudo vim  /etc/nginx/nginx.conf
-od
+```
+or
+```
 sudo nano /etc/nginx/nginx.conf
 ```
 4) Change:
