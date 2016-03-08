@@ -56,6 +56,42 @@ When trying to SSH into an Centos instance that was manually created with the TA
 
 You HAVE TO select the *Configuration Drive* option in the Advanced tab when creating an instance. This is used by the cloud-init scripts to get instance data such as authorized keys. More info available here: http://docs.openstack.org/user-guide/cli_config_drive.html
 
+### Cannot create GearPump service instance
+**Problem**
+
+No GearPump service instances can be created.
+
+**Explanation**
+
+gearpump-broker uses yarn-broker to obtain hadoop configuration files. Due to misconfiguration of yarn-broker, gearpump-broker couldn't work.
+If you see:
+
+    java.lang.ClassNotFoundException: Class org.trustedanalytics.zookeeper.mapping.ZookeeperMapping not found 
+
+in gearpump-broker logs, you've just bumped into the case.
+
+
+**Resolution**
+
+Newer version of yarn-broker fixes the issue. If you cannot use the version, use the quick workaround.
+
+gearpump-broker is written so it gets the configs, unpacks them and stores in dedicated folder. But there is this option, that if a config file is already present there (in the folder) it's not overwritten. 
+The fix is to obtain and correct core-site.xml (it contains the problematic configuration section), put it into gearpump-broker jar and push the app again.
+
+After gp-broker tried to create gp instance, it placed the configs in _/app/yarn-conf/_. So you could obtain _core-site.xml_ and download locally like this:
+
+    cf files gearpump-broker /app/yarn-conf/core-site.xml > core-site.xml
+
+Find and remove the following section from the file:
+
+    <property>
+       <name>hadoop.security.group.mapping</name>
+       <value>org.trustedanalytics.zookeeper.mapping.ZookeeperMapping</value>
+    </property>
+
+Now, put the file into /yarn-conf folder of gearump-broker jar.
+Push the application (don't overwrite environment variables) and the problem should be fixed.
+
 ## End-user problems
 ### Error dialing loggregator
 
