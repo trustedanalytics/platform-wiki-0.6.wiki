@@ -1,4 +1,4 @@
-For release **TAP-2016-JAN-2-1** please refer to [this document](https://github.com/mszumila/platform-wiki/wiki/Platform-Deployment-Procedure:-bosh-deployment-2016-JAN-2-1)
+For release **TAP-2016-JAN-2-1** please refer to [this document](https://github.com/trustedanalytics/platform-wiki/wiki/Platform-Deployment-Procedure:-bosh-deployment-2016-JAN-2-1)
 
 ### Set up bosh deployment
 
