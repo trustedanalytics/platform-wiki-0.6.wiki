@@ -15,7 +15,7 @@
 * SMTP server<br>
 As Trusted Analytics Platform does not provide its own SMTP service you may want to use your own SMTP server for sending e-mails like platform invitations or password reset request.
 SMTP server configuration occurs in one of following steps.
-If you do not have your own SMTP server you may want to use [AWS Simple Email Service](https://aws.amazon.com/ses/). In this case allowing connections to port 25 (TCP) outside your OpenStack environment will be required.
+If you do not have your own SMTP server you may want to use [AWS Simple Email Service](https://aws.amazon.com/ses/). Please make sure that you have set SES properly according to [AWS SES docs](http://docs.aws.amazon.com/ses/latest/DeveloperGuide/setting-up-ses.html). In this case allowing connections to port 25 (TCP) outside your OpenStack environment will be required.
 
 * Supported OpenStack versions
     * Mirantis 6.0: ships with Openstack Juno v. 2014.2.1, which requires [workarounds](https://github.com/trustedanalytics/platform-wiki/wiki/Mirantis-OpenStack-Deployment#manual-steps)
