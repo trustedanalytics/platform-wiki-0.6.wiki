@@ -9,7 +9,7 @@
 ### SMTP server
 As Trusted Analytics Platform does not provide its own SMTP service you may want to use your own SMTP server for sending e-mails like platform invitations or password reset request.
 SMTP server configuration occurs in one of following steps.
-For AWS deployment you may want to use [AWS Simple Email Service](https://aws.amazon.com/ses/). Please make sure that you have set SES properly according to [AWS SES docs](http://docs.aws.amazon.com/ses/latest/DeveloperGuide/setting-up-ses.html).
+For AWS deployment you may want to use [AWS Simple Email Service](https://aws.amazon.com/ses/). Please make sure that you have set SES properly according to [AWS SES docs](http://docs.aws.amazon.com/ses/latest/DeveloperGuide/setting-up-ses.html) and you verified your domain  [Verifying Domains in Amazon SES](http://docs.aws.amazon.com/ses/latest/DeveloperGuide/verify-domains.html) and email address [Verifying Email Addresses in Amazon SES](http://docs.aws.amazon.com/ses/latest/DeveloperGuide/verify-email-addresses.html).
 
 ### AWS Configuration
 
