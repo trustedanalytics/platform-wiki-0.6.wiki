@@ -119,14 +119,12 @@ User can't access dashboard for applications started via Marketplace. HTTP code 
 
 To fix this issue one need to:
 1) Login to cdh-launcher instance
+
 2) From cdh-lanucerh login to nginx-instance
+
 3) On nginx-instance edit nginx.conf file via 
 ```
 sudo vim  /etc/nginx/nginx.conf
-```
-or
-```
-sudo nano /etc/nginx/nginx.conf
 ```
 4) Change:
 ```
