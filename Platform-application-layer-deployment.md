@@ -21,21 +21,45 @@ Next step is filling the data in Cloud Foundry platform definition files, which 
 * Copy `tools/versions.yml` to unpacked `cloudfoundry-mkappstack` source code directory.
 * Follow instructions in [cloudfoundry-mkappstack](https://github.com/trustedanalytics/cloudfoundry-mkappstack) ("Platform Deployment" section of the Readme).
 * If you need to access cf through proxy server, uncomment and set `proxy` and `noproxy` values in `cloudfoundry-mkappstack/appstack.mk`
+* Enter your environment information to secret.mk. Edit cloudfoundry api endpoint, user, password, org & space:
+```bash
+cfapi = https://cf-api.your_domain
+cfuser = admin
+cfpass = admin-pass
+cforg = system
+cfspace = system
+```
 
-Now you are ready to deploy whole platform:
+Next deploy auth-gateway app:
 
 ```bash
 export GODEBUG=netdns=cgo
 make deploy stack_mflist='auth-gateway-versions.yml auth-gateway.yml'
 make clean
+```
 
+* Prepare new organization and space:
+
+```bash
 cf login -a http://api.<cf_api_id>.xip.io/ -u admin -p <cf_admin_pass> --skip-ssl-validation
 cf create-org <org_name>
 cf target -o <org_name>
 cf create-space <space_name>
 cf target -s <space_name>
-
 cf api --unset
+```
+
+* Replace your environment information in secret.mk. Edit cloudfoundry api endpoint, user, password, org & space:
+```bash
+cfapi = https://api.your_domain
+cfuser = admin
+cfpass = admin-pass
+cforg = org_name
+cfspace = space_name
+```
+
+Now you are ready to deploy whole platform
+```bash
 make deploy
 ```
 
