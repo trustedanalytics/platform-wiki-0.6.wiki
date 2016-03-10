@@ -38,7 +38,7 @@ make deploy stack_mflist='auth-gateway-versions.yml auth-gateway.yml'
 make clean
 ```
 
-* Prepare new organization and space:
+* Create new organization and space:
 
 ```bash
 cf login -a http://api.<cf_api_id>.xip.io/ -u admin -p <cf_admin_pass> --skip-ssl-validation
