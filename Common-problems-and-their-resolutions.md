@@ -170,6 +170,7 @@ When asked ` Enter password (use it to sudo on remote host):` invent and remembe
    sudo vim /var/vcap/jobs/cf-containers-broker/packages/cf-containers-broker/config/initializers/omniauth.rb
 ```
 **When sudo ask you for password, provide password form step 8.**
+
 and change
 ```
   DASHBOARD_CLIENT_PROC = lambda do |env|
@@ -195,11 +196,53 @@ to
     env['omniauth.strategy'].options[:skip_ssl_validation] = Settings.skip_ssl_validation
   end
 ```
-10) Restart cf-containers-broker via:
+10) Edit `vim /var/vcap/jobs/cf-containers-broker/packages/cf-containers-broker/lib/uaa_session.rb` via:
+```
+  sudo vim /var/vcap/jobs/cf-containers-broker/packages/cf-containers-broker/lib/uaa_session.rb
+```
+and change:
+```
+      client = CF::UAA::TokenIssuer.new(
+        Configuration.auth_server_url,
+        service.dashboard_client['id'],
+        service.dashboard_client['secret'],
+        token_target: Configuration.token_server_url,
+      )
+```
+to:
+```
+      client = CF::UAA::TokenIssuer.new(
+        Configuration.auth_server_url,
+        service.dashboard_client['id'],
+        service.dashboard_client['secret'],
+        token_target: Configuration.token_server_url,
+        skip_ssl_validation: Settings.skip_ssl_validation,
+      )
+```
+11) Edit `/var/vcap/jobs/cf-containers-broker/packages/cf-containers-broker/app/controllers/manage/instances_controller.rb` via:
+```
+  sudo vim /var/vcap/jobs/cf-containers-broker/packages/cf-containers-broker/app/controllers/manage/instances_controller.rb
+```
+change:
+```
+       def ensure_all_necessary_scopes_are_approved
+          token_hash = CF::UAA::TokenCoder.decode(@uaa_session.access_token, verify: false)
+```
+to:
+```
+       def ensure_all_necessary_scopes_are_approved
+          begin
+            token_hash = CF::UAA::TokenCoder.decode(@uaa_session.access_token, verify: false)
+          rescue
+            return true
+          end
+```
+
+12) Restart cf-containers-broker via:
 ```
    sudo /var/vcap/bosh/bin/monit restart cf-containers-broker
 ```
-11) After 30 seconds check if cf-containers-broker started correctly 
+13) After 30 seconds check if cf-containers-broker started correctly 
 ```
    sudo /var/vcap/bosh/bin/monit summary
 ```
@@ -212,4 +255,4 @@ Process 'cf-containers-broker'      running
 Process 'cf-containers-broker-route-registrar' running
 ```
 
-12) Logout
+14) Logout
