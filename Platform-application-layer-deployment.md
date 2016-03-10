@@ -38,7 +38,7 @@ make deploy stack_mflist='auth-gateway-versions.yml auth-gateway.yml'
 make clean
 ```
 
-* Create new organization and space:
+Create new organization and space:
 
 ```bash
 cf login -a http://api.<cf_api_id>.xip.io/ -u admin -p <cf_admin_pass> --skip-ssl-validation
@@ -49,7 +49,7 @@ cf target -s <space_name>
 cf api --unset
 ```
 
-* Replace your environment information in secret.mk. Edit cloudfoundry api endpoint, user, password, org & space:
+Replace your environment information in secret.mk. Edit cloudfoundry api endpoint, user, password, org & space:
 ```bash
 cfapi = https://api.your_domain
 cfuser = admin
