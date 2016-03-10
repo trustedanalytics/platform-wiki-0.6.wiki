@@ -147,3 +147,71 @@ to:
 ```
 sudo service nginx restart
 ```
+6) Logout
+
+7) Login to bastion host and go to workspace/deployments/docker-services-boshworkspace/ directory:
+```
+  cd workspace/deployments/docker-services-boshworkspace/
+```
+If your are using **AWS** run:
+```
+  bosh deployment docker-aws-vpc
+```
+Else, if you are using **OpenStack** run:
+``` 
+  bosh deployment docker-openstack
+```
+8) Login to docker bosh VM via (same command for AWS and OpenStack):
+```
+  bosh ssh
+```
+When asked ` Enter password (use it to sudo on remote host):` invent and remember any password. You will need it later.
+
+9) When in docker bosh VM edit /var/vcap/jobs/cf-containers-broker/packages/cf-containers-broker/config/initializers/omniauth.rb file:
+```
+   sudo vim /var/vcap/jobs/cf-containers-broker/packages/cf-containers-broker/config/initializers/omniauth.rb
+```
+**When sudo ask you for password, provide password form step 8.**
+and change
+```
+  DASHBOARD_CLIENT_PROC = lambda do |env|
+    request = Rack::Request.new(env)
+    service = Catalog.find_service_by_guid(request.session[:service_guid])
+    env['omniauth.strategy'].options[:client_id] = service.dashboard_client['id']
+    env['omniauth.strategy'].options[:client_secret] = service.dashboard_client['secret']
+    env['omniauth.strategy'].options[:auth_server_url] = Configuration.auth_server_url
+    env['omniauth.strategy'].options[:token_server_url] = Configuration.token_server_url
+    env['omniauth.strategy'].options[:scope] = %w(cloud_controller_service_permissions.read openid)
+  end
+```
+to
+```
+  DASHBOARD_CLIENT_PROC = lambda do |env|
+    request = Rack::Request.new(env)
+    service = Catalog.find_service_by_guid(request.session[:service_guid])
+    env['omniauth.strategy'].options[:client_id] = service.dashboard_client['id']
+    env['omniauth.strategy'].options[:client_secret] = service.dashboard_client['secret']
+    env['omniauth.strategy'].options[:auth_server_url] = Configuration.auth_server_url
+    env['omniauth.strategy'].options[:token_server_url] = Configuration.token_server_url
+    env['omniauth.strategy'].options[:scope] = %w(cloud_controller_service_permissions.read openid)
+    env['omniauth.strategy'].options[:skip_ssl_validation] = Settings.skip_ssl_validation
+  end
+```
+10) Restart cf-containers-broker via:
+```
+   sudo /var/vcap/bosh/bin/monit restart cf-containers-broker
+```
+11) After 30 seconds check if cf-containers-broker started correctly 
+```
+   sudo /var/vcap/bosh/bin/monit summary
+```
+You should see some thing like:
+```
+The Monit daemon 5.2.4 uptime: 19h 59m
+
+Process 'docker'                    running
+Process 'cf-containers-broker'      running
+Process 'cf-containers-broker-route-registrar' running
+```
+
+12) Logout
