@@ -23,7 +23,7 @@ Next step is filling the data in Cloud Foundry platform definition files, which 
 * If you need to access cf through proxy server, uncomment and set `proxy` and `noproxy` values in `cloudfoundry-mkappstack/appstack.mk`
 * Enter your environment information to secret.mk. Edit cloudfoundry api endpoint, user, password, org & space:
 ```bash
-cfapi = https://cf-api.your_domain
+cfapi = https://cf-api.<cf_api_id>.xip.io
 cfuser = admin
 cfpass = admin-pass
 cforg = system
@@ -51,7 +51,7 @@ cf api --unset
 
 Replace your environment information in secret.mk. Edit cloudfoundry api endpoint, user, password, org & space:
 ```bash
-cfapi = https://api.your_domain
+cfapi = https://api.<cf_api_id>.xip.io
 cfuser = admin
 cfpass = admin-pass
 cforg = org_name
