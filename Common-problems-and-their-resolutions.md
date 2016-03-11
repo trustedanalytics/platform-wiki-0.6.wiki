@@ -242,12 +242,13 @@ change:
 ```
 to:
 ```
-       def ensure_all_necessary_scopes_are_approved
-          begin
-            token_hash = CF::UAA::TokenCoder.decode(@uaa_session.access_token, verify: false)
-          rescue
-            return true
-          end
+    def ensure_all_necessary_scopes_are_approved
+      begin
+        token_hash = CF::UAA::TokenCoder.decode(@uaa_session.access_token, verify: false)
+      rescue
+        return true
+      end
+      return true if has_necessary_scopes?(token_hash)
 
       if need_to_retry?
         session[:has_retried] = 'true'
