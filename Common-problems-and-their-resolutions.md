@@ -120,7 +120,7 @@ User can't access dashboard for applications started via Marketplace. HTTP code 
 To fix this issue one need to:
 1) Login to cdh-launcher instance
 
-2) From cdh-lanucerh login to nginx-instance
+2) From cdh-launcher login to nginx-instance
 
 3) On nginx-instance edit nginx.conf file via 
 ```
@@ -169,7 +169,7 @@ When asked ` Enter password (use it to sudo on remote host):` invent and remembe
 ```
    sudo vim /var/vcap/jobs/cf-containers-broker/packages/cf-containers-broker/config/initializers/omniauth.rb
 ```
-**When sudo ask you for password, provide password form step 8.**
+**When sudo ask you for password, provide password from step 8.**
 
 and change
 ```
@@ -225,8 +225,20 @@ to:
 ```
 change:
 ```
-       def ensure_all_necessary_scopes_are_approved
-          token_hash = CF::UAA::TokenCoder.decode(@uaa_session.access_token, verify: false)
+    def ensure_all_necessary_scopes_are_approved
+      token_hash = CF::UAA::TokenCoder.decode(@uaa_session.access_token, verify: false)
+      return true if has_necessary_scopes?(token_hash)
+
+      if need_to_retry?
+        session[:has_retried] = 'true'
+        redirect_to '/manage/auth/cloudfoundry'
+        return false
+      else
+        session[:has_retried] = 'false'
+        render 'errors/approvals_error'
+        return false
+      end
+    end
 ```
 to:
 ```
@@ -236,6 +248,17 @@ to:
           rescue
             return true
           end
+
+      if need_to_retry?
+        session[:has_retried] = 'true'
+        redirect_to '/manage/auth/cloudfoundry'
+        return false
+      else
+        session[:has_retried] = 'false'
+        render 'errors/approvals_error'
+        return false
+      end
+    end
 ```
 
 12) Restart cf-containers-broker via:
