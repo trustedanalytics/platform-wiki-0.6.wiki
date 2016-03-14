@@ -144,6 +144,7 @@ to:
 ```
 env_name: tapdeployment
 ```
+**If you are performing hybrid installation, return now to the hybrid instruction.**
 
 After you set all variables, run the following:
 > The purpose of this step is to provision environment on OpenStack. It can take up to 2 hours, depending on you hardware and network connection.
