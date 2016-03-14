@@ -136,38 +136,3 @@ where **domain_name** is a domain specifiec in terraform.tfvars at the beginning
 ## Push apps and services
 Follow procedure in [[Platform application layer deployment]]
 
-# Devops remarks
-
-* Set up and assign to AWS user an appropriate account regional policy, i.e. (please remember to change the `ec2:Region` attribute):
-
-```JSON5
-{
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Effect": "Allow",
-            "Action": [
-                "ec2:*",
-                "vpc:*"
-            ],
-            "Condition": {
-                "StringEquals": {
-                    "ec2:Region": "us-east-1"
-                }
-            },
-            "Resource": [
-                "*"
-            ]
-        },
-        {
-            "Effect": "Allow",
-            "Action": [
-                "elasticloadbalancing:*"
-            ],
-            "Resource": [
-                "*"
-            ]
-        }
-    ]
-}
-```
