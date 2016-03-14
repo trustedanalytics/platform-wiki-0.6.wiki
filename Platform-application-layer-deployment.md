@@ -63,6 +63,10 @@ Now you are ready to deploy whole platform
 make deploy
 ```
 
+Some applications **won't start after deployment**, because they require additional manual configuration. Those are:
+* gearpump-dashboard
+* scoring-engine
+
 ## Upgrade
 Works the almost the same as deploying on a clean environment, but some precautions are necessary.
 
