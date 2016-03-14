@@ -63,7 +63,7 @@ Now you are ready to deploy whole platform
 make deploy
 ```
 
-Some applications **won't start after deployment**, because they require additional manual configuration. Those are:
+Some applications **won't start after deployment**, because they are template apps for application-broker. Those are:
 * gearpump-dashboard
 * scoring-engine
 
