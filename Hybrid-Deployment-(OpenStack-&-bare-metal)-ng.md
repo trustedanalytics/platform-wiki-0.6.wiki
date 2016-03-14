@@ -1,12 +1,12 @@
 Beta version.
 
 # Hybrid installation (OpenStack & bare-metal)
-This wiki page describes necessary steps to deploy TAP in a hybrid configuration. Cloud Foundry part is deployed in OpenStack and Hadoop cluster is deployed on bare-metal.
+This wiki page describes necessary steps to deploy TAP in a hybrid configuration. Cloud Foundry part is deployed on OpenStack and Hadoop cluster is deployed on bare-metal.
 
 ## Prerequisites
  * OpenStack tenant with at least: 100vCPU, 328GB RAM, 1.5TB Storage
  * Total of 9 floating IPs.
- * The other OpenStack requirements are listed here: https://github.com/trustedanalytics/platform-wiki/wiki/Platform-Deployment-on-OpenStack
+ * Additional OpenStack requirements are listed here: https://github.com/trustedanalytics/platform-wiki/wiki/Platform-Deployment-on-OpenStack
 
 ### Preparations specific for bare-metal hosts
 
@@ -15,7 +15,7 @@ This wiki page describes necessary steps to deploy TAP in a hybrid configuration
   * hdd: 100GB root, 2x >=70GB for data (depends on specific usage)
   * ram: >=16GB 
  * Configure 2 paths for data:
-  * should be separate mountpoints for better performance (ex. /data0 and /data1)
+  * there should be separate mountpoints for better performance (ex. /data0 and /data1)
   * if not, may be any dir, but separate for each datapath
   * format with ext3 and mount datapaths (add to /etc/fstab as well)
  * Disable firewall on hosts
