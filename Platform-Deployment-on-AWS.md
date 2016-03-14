@@ -153,11 +153,6 @@ You are now ready to deploy. Run the following commands:
     $ make update
     $ make plan
     $ make apply
-```
-
-:information_source: Since the next step takes considerable amount of time to finish, you can start the procedure to [Install CDH](Platform-Deployment-on-AWS#install-cdh) in parallel. 
-
-```bash
     $ make provision
 ```
 
