@@ -6,8 +6,8 @@ If you do not have access to a remote artifacts repository and cannot download a
     Marko Łaboszczak <marko.laboszczak@intel.com>
     Michał Bultrowicz <michal.bultrowicz@intel.com>
     Andrzej Dajnowski <andrzej.dajnowski@intel.com>
-    Grzegorz Świrski <grzegorz.swirski@intel.com>
-    Andrzej Joskowski <andrzej.joskowski@intel.com>
+    Patryk Przekwas <patryk.przekwas@intel.com>
+    Tomasz Kaczyński <tomasz.kaczynski@intel.com>
 
 If you prefer to build TAP from sources instead, please refer to instructions in [this document]
 (https://github.com/trustedanalytics/platform-wiki/wiki/Building-TAP-from-sources).
