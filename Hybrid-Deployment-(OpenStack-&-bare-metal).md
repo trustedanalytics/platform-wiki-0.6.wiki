@@ -29,7 +29,7 @@ This wiki page describes necessary steps to deploy TAP in a hybrid configuration
 
 ## Changes in deployment
 
-Use general deployment procedure for OpenStack (refer to: https://github.com/trustedanalytics/platform-wiki/wiki/Platform%20Deployment%20on%20OpenStack#clone-the-repo) with changes as described below.
+Use general deployment procedure for OpenStack(refer to: https://github.com/trustedanalytics/platform-wiki/wiki/Platform%20Deployment%20on%20OpenStack#configuration-steps-for-new-deployment) with changes as described below.
 
 > Steps after ```make update``` and editing ```terraform.tfvars``` and ```platform-ansible/defaults/env.yml```
 
