@@ -85,7 +85,7 @@ Disk Format: qcow2
 7. Go to the "Identity" panel and add user dedicated for this deployment to your created project with member permissions. If you don't have dedicated user, you can create a new one. For example, use _deploymentacc_ with password; e-mail address is not required.  
 ![](wikiImages/openstack-users2.png)
 8. Go to the _Admin > Networks_ tab and choose `net04_ext`. Write down the ID of the `net04_ext` network:  
-![](wikiImages/network_detail_net04_ext.png)
+![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/network_detail_net04_ext.png)
 9. Copy the ID without "id_" prefix (ie: 8e92de29-b69b-4253-9066-bb8e5966188b) to a file with the project ID and copy the name of the network. 
 10. The last thing you need is the IP address of the identity API. You can find it in _Project > Compute > Access & security > API access_. Copy the IP address to a file with the project ID. The IP address will look like this:
 
