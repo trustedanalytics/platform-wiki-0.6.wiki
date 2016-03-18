@@ -127,8 +127,11 @@ Generate a secure password for **atk_client_pass** and note it down, **cf_client
 Members of hue.admin group will have admin privileges in hue.
 
 For Kerberos deployments you may have to upload a UAA public key to a KDC. To do that please log into cdh-launcher host, then run:
+* for AWS deployments: 
+```    $ cd ansible-cdh/```
+* for OpenStack deployments: 
+```    $ cd ansible-cdh/platform-ansible/```
 ```bash
-    $ cd ansible-cdh/
     $ sh kerberos_token.sh <domain_ name>
 ```
 where **domain_name** is a domain specifiec in terraform.tfvars at the beginning of the deployment.
