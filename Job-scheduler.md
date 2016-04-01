@@ -22,5 +22,13 @@ jdbc:driver://host:port/database_name
 * `Frequency` - it's frequency with which your job will be submitted
 * `Timezone` - it's id of the time zone in which you entered start and end time
  
+### Job browser
+In page `Job browser` you could see submitted jobs. There are two pages inside: `Workflow jobs` and `Coordinator jobs`.
+* `Coordintator jobs` - In this page you can see list of coordinator jobs. Coorinator jobs contain configuration and manage to spam workflow jobs. You can click on `See details` to get additional information.
+  * `Details` - Additional information about coordinator job
+  * `Started workflow jobs` - List of workflow jobs spawned by coordinator job. Each workflow job on the list have `See details` field, whcich will redirect you to selected workflow job details.
+* `Workflow jobs` - In this page you can see list of workflow jobs. Workflow job represent import from database to hdfs.  You can click on `See details` to get additional information.
+  * `Details` - Additional information about workflow job
+  * `See logs` - Here you can see logs related to workflow job
 
 
