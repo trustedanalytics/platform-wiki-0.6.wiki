@@ -1,6 +1,8 @@
 Job scheduling service
 
 ### Import data from a SQL database
+Inside page `Job Scheduler` you can select `Import data` page for schedule import
+
 * `Name` - is a name of your job
 
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_job-name.png)
