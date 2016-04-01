@@ -2,7 +2,7 @@ Job scheduling service
 
 ### Import data from a SQL database
 * `Name` - is a name of your job
-![](TAP_job-scheduler_job-name.png)
+![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_job-name.png)
 * `JDBC Uri` - required schema of jdbc uri: 
 ```
 jdbc:driver://host:port/database_name
