@@ -1,17 +1,14 @@
 Job scheduling service
 
 ### Import data from a SQL database
-* `name` - is a name of your job
- 
+* `Name` - is a name of your job
 * `JDBC Uri` - required schema of jdbc uri: 
 ```
 jdbc:driver://host:port/database_name
 ```
  
 * `Username` and `Password` - if database is secured you need to pass credentials
- 
 * `Table` - it's name of table from database specified for import
- 
 * `Destination dir` - it's directory where you will import data
 * `Choose import mode` - there are 3 possible modes: `Append`, `Overwrite` and `Incremental`
   * `Append` - each import will fetch whole table into separate file. Results of previous imports will not be overwritten.
