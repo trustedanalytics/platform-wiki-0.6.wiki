@@ -24,7 +24,7 @@ jdbc:driver://host:port/database_name
   * `Append` - each import will fetch whole table into separate file. Results of previous imports will not be overwritten. Files on hdfs will have names: part-m-00000, part-m-00001 and so on.
   * `Overwrite` - each import will fetch whole table and overwrite results of previous import.
   * `Incremental` - import will fetch records starting from `Value` from specified `Column name`. Each next import will fetch records with `Value` higher then last fetched `Value` from specified `Column name`. We recommend using column which is auto-incremented.  
-    * `Column name` - it's column from database, from which Value will be checked
+    * `Column name` - it's column from database, from which `Value` will be checked
     * `Value` - it's value from which you want import database
  
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_import-mode-incremental.png)
