@@ -21,18 +21,20 @@ jdbc:driver://host:port/database_name
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_table.png)
 * `Destination dir` - it's directory where you will import data
 * `Choose import mode` - there are 3 possible modes: `Append`, `Overwrite` and `Incremental`
-  * `Append` - each import will fetch whole table into separate file. Results of previous imports will not be overwritten.
+  * `Append` - each import will fetch whole table into separate file. Results of previous imports will not be overwritten. Files on hdfs will have names: part-m-00000, part-m-00001 and so on.
   * `Overwrite` - each import will fetch whole table and overwrite results of previous import.
-  * `Incremental` - each import will fetch the difference from last import, and store it in separate file. Sqoop will recognize the delta by value of specific column, so column name containing id must be specified. We recommend using column which is auto-incremented. The initial value of column can be specified. Use 0 to import whole table during first run.
+  * `Incremental` - import will fetch records starting from `Value` from specified `Column name`. Each next import will fetch records with `Value` higher then last fetched `Value` from specified `Column name`. We recommend using column which is auto-incremented.  
     * `Column name` - it's column from database, from which Value will be checked
     * `Value` - it's value from which you want import database
  
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_import-mode-incremental.png)
 * `Start time` - it's start time of your job
-* `End time` - it's end time of your job
+* `End time` - it's end time of your job. 
 * `Frequency` - it's frequency with which your job will be submitted
 * `Timezone` - it's id of the time zone in which you entered start and end time
- 
+* End time should be always after `Start time`
+* Be aware that when you enter `Start time` from the past Oozie will try to catch up execution of jobs from the past.
+
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_set-job-schedule.png)
 ### Job browser
 In page `Job browser` you could see submitted jobs. There are two pages inside: `Workflow jobs` and `Coordinator jobs`.
