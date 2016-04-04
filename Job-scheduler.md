@@ -29,9 +29,9 @@ jdbc:driver://host:port/database_name
  
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_import-mode-incremental.png)
 * `Start time` - it's start time of your job
+  * Be aware that when you enter `Start time` from the past Oozie will try to catch up execution of jobs from the past.
 * `End time` - it's end time of your job. 
   * `End time` should be always after `Start time`
-  * Be aware that when you enter `Start time` from the past Oozie will try to catch up execution of jobs from the past.
 * `Frequency` - it's frequency with which your job will be submitted
 * `Timezone` - it's id of the time zone in which you entered start and end time
 
