@@ -40,7 +40,7 @@ jdbc:driver://host:port/database_name
 In page `Job browser` you could see submitted jobs. There are two pages inside: `Workflow jobs` and `Coordinator jobs`.
 
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_workflow-jobs.png)
-* `Coordintator jobs` - In this page you can see list of coordinator jobs. Coorinator jobs contain configuration and manage to spam workflow jobs. You can click on `See details` to get additional information.
+* `Coordintator jobs` - In this page you can see list of coordinator jobs. Coorinator jobs contain configuration and manage to spawn workflow jobs. You can click on `See details` to get additional information.
   * `Details` - Additional information about coordinator job
 
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_coordinator-jobs_details.png)
