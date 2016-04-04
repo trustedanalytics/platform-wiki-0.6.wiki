@@ -7,13 +7,13 @@ Inside page `Job Scheduler` you can select `Import data` page for schedule impor
 
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_job-name.png)
 
-* `JDBC Uri` - required schema of jdbc uri: 
+* `JDBC Uri` - this value can be entered directly or you can fill fields above. Required schema of jdbc uri: 
 ```
 jdbc:driver://host:port/database_name
 ```
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_jdbc-uri.png) 
 
-* `Username` and `Password` - if database is secured you need to pass credentials
+* `Username` and `Password` - you need to pass credentials
 
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_username-password.png)
 * `Table` - it's name of table from database specified for import
