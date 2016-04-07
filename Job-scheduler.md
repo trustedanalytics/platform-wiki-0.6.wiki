@@ -1,7 +1,7 @@
 Job scheduling service. The job scheduler allows users to import data from a SQL database into TAP's HDFS. The data can be imported in batch as well as scheduling periodic automatic updates.
 
 ### Import data from a SQL database
-Inside page `Job Scheduler` you can select `Import data` page for schedule import
+Inside page `Job Scheduler` you can select `Import data` page to schedule a data import job. You will be prompt to enter some job parameters.
 
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_navigation.png)
 
@@ -15,13 +15,13 @@ jdbc:driver://host:port/database_name
 ```
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_jdbc-uri.png) 
 
-* `Username` and `Password` - you need to pass credentials
+* `Username` and `Password` - these are the credentials to connect to the data source
 
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_username-password.png)
-* `Table` - it's name of table from database specified for import
+* `Table` - This is the name of the database table that will be imported into HDFS 
 
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_table.png)
-* `Destination dir` - it's directory where you will import data
+* `Destination dir` - This is the directory where you will import data
 * `Choose import mode` - there are 3 possible modes: `Append`, `Overwrite` and `Incremental`
   * `Append` - each import will fetch whole table into separate file. Results of previous imports will not be overwritten. Files on hdfs will have names: part-m-00000, part-m-00001 and so on.
   * `Overwrite` - each import will fetch whole table and overwrite results of previous import.
@@ -30,12 +30,12 @@ jdbc:driver://host:port/database_name
     * `Value` - it's value from which you want import database
  
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_import-mode-incremental.png)
-* `Start time` - it's start time of your job
+* `Start time` - The start time of your job
   * Be aware that when you enter `Start time` from the past Oozie will try to catch up execution of jobs from the past.
-* `End time` - it's end time of your job. 
+* `End time` - The end time of your job. 
   * `End time` should be always after `Start time`
-* `Frequency` - it's frequency with which your job will be submitted
-* `Timezone` - it's id of the time zone in which you entered start and end time
+* `Frequency` - The frequency with which your job will be submitted
+* `Timezone` - The id of the time zone of the entered start and end time
 
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_set-job-schedule.png)
 ### Job browser
