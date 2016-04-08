@@ -26,6 +26,7 @@ If you do not have your own SMTP server you may want to use [AWS Simple Email Se
 * Due to extensive testing GRE networking is highly recommended
 * 1 domain (internal OK).
 * Ability to access the following domains (proxy OK)
+* Ability to reach dns forwarders at udp/53
 
 ```
 *.amazonaws.com
