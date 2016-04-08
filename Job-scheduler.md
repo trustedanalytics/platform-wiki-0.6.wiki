@@ -53,6 +53,5 @@ In page `Job browser` you could see submitted jobs. There are two pages inside: 
   * `Details` - Additional information about workflow job
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_workflow-jobs_details.png)
   * `See logs` - Here you can see logs related to workflow job
-
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_see-logs.png)
 
