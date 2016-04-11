@@ -49,8 +49,9 @@ In page `Job browser` you could see submitted jobs. There are two pages inside: 
   * `Started workflow jobs` - List of workflow jobs spawned by coordinator job. Each workflow job on the list have `See details` field, whcich will redirect you to selected workflow job details.
 
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_coordinator-started-workflows.png)
-* `Workflow jobs` - In this page you can see list of workflow jobs. Workflow job represent import from database to hdfs.  You can click on `See details` to get additional information.
+* `Workflow jobs` - In this page you can see list of workflow jobs. Workflow job represent import from database to hdfs.  You can click on `See details` to get additional information:
+![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_details.png)
   * `Details` - Additional information about workflow job
   * `See logs` - Here you can see logs related to workflow job
-![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_details.png)
+
 
