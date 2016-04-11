@@ -2,9 +2,11 @@ Job scheduling service. The job scheduler allows users to import data from a SQL
 
 ### Import data from a SQL database
 Inside page `Job Scheduler` you can select `Import data` page to schedule a data import job. You will be prompt to enter some job parameters.
+
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_navigation.png)
 
 * `Name` - is a name of your job
+
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_job-name.png)
 
 * `JDBC Uri` - this value can be entered directly or you can fill fields above. Required schema of jdbc uri: 
