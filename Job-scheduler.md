@@ -2,11 +2,9 @@ Job scheduling service. The job scheduler allows users to import data from a SQL
 
 ### Import data from a SQL database
 Inside page `Job Scheduler` you can select `Import data` page to schedule a data import job. You will be prompt to enter some job parameters.
-
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_navigation.png)
 
 * `Name` - is a name of your job
-
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_job-name.png)
 
 * `JDBC Uri` - this value can be entered directly or you can fill fields above. Required schema of jdbc uri: 
@@ -16,10 +14,8 @@ jdbc:driver://host:port/database_name
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_jdbc-uri.png) 
 
 * `Username` and `Password` - these are the credentials to connect to the data source
-
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_username-password.png)
 * `Table` - This is the name of the database table that will be imported into HDFS 
-
 ![](https://github.com/trustedanalytics/platform-wiki/blob/master/wikiImages/TAP_job-scheduler_table.png)
 * `Destination dir` - This is the directory where you will import data
 * `Choose import mode` - there are 3 possible modes: `Append`, `Overwrite` and `Incremental`
