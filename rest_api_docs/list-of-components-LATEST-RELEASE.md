@@ -12,3 +12,5 @@
 * [platform-operations](platform-operations-API-TAP-2016-APR-1)
 * [service-catalog](service-catalog-API-TAP-2016-APR-1)
 * [metrics-provider](metrics-provider-API-TAP-2016-APR-1)
+* [application-broker](application-broker-API-TAP-2016-APR-1)
+* [data-catalog](data-catalog-API-TAP-2016-APR-1)
