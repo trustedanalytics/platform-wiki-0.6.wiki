@@ -165,7 +165,7 @@ Else, if you are using **OpenStack** run:
 ```
 When asked ` Enter password (use it to sudo on remote host):` invent and remember any password. You will need it later.
 
-9) When in docker bosh VM edit /var/vcap/jobs/cf-containers-broker/packages/cf-containers-broker/config/initializers/omniauth.rb file:
+9) When in docker bosh VM edit `/var/vcap/jobs/cf-containers-broker/packages/cf-containers-broker/config/initializers/omniauth.rb` file:
 ```
    sudo vim /var/vcap/jobs/cf-containers-broker/packages/cf-containers-broker/config/initializers/omniauth.rb
 ```
@@ -196,7 +196,7 @@ to
     env['omniauth.strategy'].options[:skip_ssl_validation] = Settings.skip_ssl_validation
   end
 ```
-10) Edit `vim /var/vcap/jobs/cf-containers-broker/packages/cf-containers-broker/lib/uaa_session.rb` via:
+10) Edit `/var/vcap/jobs/cf-containers-broker/packages/cf-containers-broker/lib/uaa_session.rb` via:
 ```
   sudo vim /var/vcap/jobs/cf-containers-broker/packages/cf-containers-broker/lib/uaa_session.rb
 ```
