@@ -1,6 +1,6 @@
 ### JAR File Submission for Spark Job Execution on CDH using Hue
 
- 1. Open Hue - hue.YOUR_TAP_DOMAIN, or click on the "View in Hue" button for a dataset in the Data Catalog.
+ 1. Open Hue - https://hue.YOUR_TAP_DOMAIN, or click on the "View in Hue" button for a dataset in the Data Catalog.
  1. Upload a JAR file containing the Spark job and potential input files using Hue's File Browser (top right corner)
  1. Copy paths to uploaded JAR and input files
  1. Click on Query Editors in top left corner
