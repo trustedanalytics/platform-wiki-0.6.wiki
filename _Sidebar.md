@@ -25,6 +25,7 @@
   - [[Accessing MySQL DB via PhpMyAdmin]]
   - [[Using Data Catalog to download files from S3]]
   - [[Docker Services]]
+  - [[JAR submission using Hue]]
 * Platform Security Features
    - [[Managing User Accounts in Kerberos]]
 * Platform Configurations
