@@ -6,7 +6,6 @@ Before next step make sure that you have set up the platform according to [[Plat
 If you do not have access to a remote artifacts repository and cannot download artifacts package, please contact one of the TAP developers listed below who will provide it (recommended solution). The package is a zip and needs to be unpacked. It contains two directories: apps (containing application artifacts) and tools (containing the scripts and configuration needed for deployment).
 
     Marko Łaboszczak <marko.laboszczak@intel.com>
-    Michał Bultrowicz <michal.bultrowicz@intel.com>
     Andrzej Dajnowski <andrzej.dajnowski@intel.com>
     Grzegorz Świrski <grzegorz.swirski@intel.com>
     Andrzej Joskowski <andrzej.joskowski@intel.com>
