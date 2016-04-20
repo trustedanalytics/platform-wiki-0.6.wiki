@@ -10,7 +10,7 @@ License: Apache License Version 2.0
 License URL: http://www.apache.org/licenses/LICENSE-2.0
 
 ### URI scheme
-Host: hdfs-downloader.daily-kerberos.gotapaas.eu
+Host: hdfs-downloader.daily-nokrb.gotapaas.eu
 BasePath: /
 
 ### Tags
@@ -24,6 +24,10 @@ BasePath: /
 ```
 POST /rest/downloader/requests
 ```
+
+#### Description
+
+Privilege level: Consumer of this endpoint must have valid access token
 
 #### Parameters
 |Type|Name|Description|Required|Schema|Default|
@@ -54,6 +58,10 @@ POST /rest/downloader/requests
 GET /rest/downloader/requests/{id}
 ```
 
+#### Description
+
+Privilege level: Consumer of this endpoint must have valid access token
+
 #### Parameters
 |Type|Name|Description|Required|Schema|Default|
 |----|----|----|----|----|----|
@@ -82,6 +90,10 @@ GET /rest/downloader/requests/{id}
 ```
 DELETE /rest/filestore/orgId/{orgId}/fileId/{id}/
 ```
+
+#### Description
+
+Privilege level: Consumer of this endpoint must be a member of specified organization based on valid access token
 
 #### Parameters
 |Type|Name|Description|Required|Schema|Default|
@@ -167,5 +179,4 @@ DELETE /rest/filestore/orgId/{orgId}/fileId/{id}/
 |query||false|string||
 |ref||false|string||
 |userInfo||false|string||
-
 
