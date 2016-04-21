@@ -82,7 +82,7 @@ Else if it should be available only for one space (for example seedspace in orga
    $ cf bind-running-security-group smtp seedorg seedspace
 ```
 
-:warning: You should consider using similiar procedure for proxy security group, if your cluster requires proxy usage for data ingestion. 
+:information_source: You should consider using similiar procedure for proxy security group, if your cluster requires proxy usage for data ingestion. 
 
 #### Update default quota
 Update the maximum amount of memory to 30 GB:
