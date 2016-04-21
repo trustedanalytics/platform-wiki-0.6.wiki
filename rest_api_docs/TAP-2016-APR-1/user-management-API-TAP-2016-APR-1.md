@@ -10,7 +10,7 @@ License: Apache License Version 2.0
 License URL: https://github.com/trustedanalytics/user-management/blob/master/LICENSE.txt
 
 ### URI scheme
-Host: user-management.daily-kerberos.gotapaas.eu
+Host: user-management.domain
 BasePath: /
 
 ### Tags

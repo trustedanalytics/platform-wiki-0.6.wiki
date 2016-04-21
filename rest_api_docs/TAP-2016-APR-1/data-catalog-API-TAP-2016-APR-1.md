@@ -7,6 +7,7 @@ Enables search, retrieval and storageof metadata describing data sets.
 Version: 0.4.26
 
 ### URI scheme
+Host: data-catalog.domain
 BasePath: /
 
 ### Tags

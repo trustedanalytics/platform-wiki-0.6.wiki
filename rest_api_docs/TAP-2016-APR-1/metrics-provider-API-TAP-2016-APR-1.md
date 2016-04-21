@@ -10,7 +10,7 @@ License: Apache License Version 2.0
 License URL: http://www.apache.org/licenses/LICENSE-2.0
 
 ### URI scheme
-Host: metrics-provider.daily-kerberos.gotapaas.eu
+Host: metrics-provider.domain
 BasePath: /
 
 ### Tags

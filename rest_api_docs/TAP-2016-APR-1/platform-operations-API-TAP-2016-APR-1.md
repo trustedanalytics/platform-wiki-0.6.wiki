@@ -10,7 +10,7 @@ License: Apache License Version 2.0
 License URL: http://www.apache.org/licenses/LICENSE-2.0
 
 ### URI scheme
-Host: platform-operations.daily-kerberos.gotapaas.eu
+Host: platform-operations.domain
 BasePath: /
 
 ### Tags

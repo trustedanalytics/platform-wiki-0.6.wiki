@@ -10,7 +10,7 @@ License: Apache License Version 2.0
 License URL: https://github.com/trustedanalytics/latest-events-service/blob/master/LICENSE.txt
 
 ### URI scheme
-Host: latest-events-service.daily-kerberos.gotapaas.eu
+Host: latest-events-service.domain
 BasePath: /
 
 ### Tags
