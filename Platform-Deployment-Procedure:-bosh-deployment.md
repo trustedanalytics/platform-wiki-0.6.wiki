@@ -82,6 +82,7 @@ Else if it should be available only for one space (for example seedspace in orga
 ```bash
    $ cf bind-running-security-group smtp seedorg seedspace
 ```
+:information_source: You should consider using similiar procedure for proxy security group, if your cluster requires proxy usage for data ingestion.
 
 #### Update default quota
 Update the maximum amount of memory to 30 GB:
@@ -138,4 +139,3 @@ where **domain_name** is a domain specifiec in terraform.tfvars at the beginning
 
 ## Push apps and services
 Follow procedure in [[Platform application layer deployment]]
-
