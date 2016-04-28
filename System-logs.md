@@ -1,4 +1,4 @@
-## System logs
+## CF logs
 
 Beginning from version 0.7 TAP deployment will include logsearch stack, which brings log aggregation solution.  
 CloudFoundry will write all logs into remote endpoint, where logs are parsed, and stored in json format.  
