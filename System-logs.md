@@ -31,6 +31,26 @@ After making ssh tunel, go to your web browser, write in the panel: localhost:71
 
 Kibana has intuitive inteface with 4 main tabs, search box and timeline switch.  
 On each tab user can save his current settings/filters/layout under custom name, as well as can load any already saved configuration.  
-From timeline box user can set time range and refresh interval for current view.  
+  
+From timeline box user can set time range and refresh interval for current view.   
+![](https://raw.githubusercontent.com/trustedanalytics/platform-wiki/master/wikiImages/ELK-timeline.png)  
+  
+  
+  
 We provide a few predefined searches/visualisations/dashboards, so everybody can just load it and use.  
+  
 For example dashboard 'CF Apps' brings some activity charts and direct log entries aggragated from all apps.  
+  
+![](https://raw.githubusercontent.com/trustedanalytics/platform-wiki/master/wikiImages/ELK-dash-cf-apps.png)
+  
+  
+  
+On Discover tab you can easily select and filter all logs to match your expectations.  
+
+![](https://raw.githubusercontent.com/trustedanalytics/platform-wiki/master/wikiImages/ELK-discover.png)  
+  
+  
+
+Simply select interesting field on the left column, choose value to add to filters. You can combine many different fields to close up results.  
+  
+![](https://raw.githubusercontent.com/trustedanalytics/platform-wiki/master/wikiImages/ELK-discover-filters.png)
