@@ -25,3 +25,11 @@ Next go to browser network settings (here:Mozilla Firefox) - options -> advanced
     In your web browser write localhost:8080. Log in to cloudera. Click on yarn, on the top tab select Web UI then ResourceManager Web UI. You will be on YARN webUI. Click on running application, select your application in new window open logs tab. Now you can check your log file.  
   
 After making ssh tunel, go to your web browser, write in the panel: localhost:7180, log in to cloudera then write localhost:8088. Now you can check logs for.
+
+
+## Kibana
+
+Kibana has intuitive inteface with 4 main tabs, search box and timeline switch.  
+On each tab user can save his current settings/filters/layout under custom name, as well as can load any already saved configuration.  
+From timeline box user can set time range and refresh interval for current view.  
+We provide a few predefined searches/visualisations/dashboards, so everybody can just load it and use.  
