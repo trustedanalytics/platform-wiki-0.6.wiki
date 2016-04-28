@@ -33,3 +33,4 @@ Kibana has intuitive inteface with 4 main tabs, search box and timeline switch.
 On each tab user can save his current settings/filters/layout under custom name, as well as can load any already saved configuration.  
 From timeline box user can set time range and refresh interval for current view.  
 We provide a few predefined searches/visualisations/dashboards, so everybody can just load it and use.  
+For example dashboard 'CF Apps' brings some activity charts and direct log entries aggragated from all apps.  
