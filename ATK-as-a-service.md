@@ -22,7 +22,7 @@ These items are visible to the end-user. They are created/pushed into their own 
 
 ## ATK Service Broker
 
-The [app-launching-service-broker](https://github.com/trustedanalytics/app-launching-service-broker) manages the entire `atk` lifecycle:
+The [application-broker](https://github.com/trustedanalytics/application-broker) manages the entire `atk` lifecycle:
 
 > Note, all broker operations (provision, deprovision, etc.) on _cf_ are performed in context of a unique _CF_HOME_, to ensure some resemblance to command multitenancy. 
 
