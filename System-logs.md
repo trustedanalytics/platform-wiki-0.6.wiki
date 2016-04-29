@@ -50,10 +50,11 @@ There is many separate logs for each service, role, etc.
 All aplications running on YARN/SPARK cluster write its logs into HDFS.
 
 For now you can check yarn logs by doing ssh tunel:  
- `ssh -i keyToEnv ec2-user@CDHLauncherIP -D 7181 -L "*:8080:cdh-manager-0:7180"`
+ > ssh -i keyToEnv ec2-user@CDHLauncherIP -D 7181 -L "*:8080:cdh-manager-0:7180"  
+
+(keyToEnv - you need to have ssh key to login at Cloudera nodes. )  
   
-keyToEnv - you need to have ssh key to login at cloudera nodes. 
-Next go to browser network settings (here:Mozilla Firefox) - options -> advanced -> network -> settings. In the tab select `Manual proxy configuration`. in SOCKS Host write localhost, port 7181, check for remote DNS and use SOCKS v5.  
-    In your web browser write localhost:8080. Log in to cloudera. Click on yarn, on the top tab select Web UI then ResourceManager Web UI. You will be on YARN webUI. Click on running application, select your application in new window open logs tab. Now you can check your log file.  
+Next go to browser network settings (in this example:Mozilla Firefox) - options -> advanced -> network -> settings.  In the tab select *Manual proxy configuration*. Fill SOCKS Host with *localhost*, port *7181*, and check checkbox for *remote DNS* and use SOCKS v5.  
+    In your web browser navigate to url: *localhost:8080*. Log in to Cloudera Manager with admin credentials. Click on YARN, on the top tab select Web UI then ResourceManager Web UI. You will be on YARN webUI. Click on running application, select your application, in new window open logs tab. Now you can check your log file.  
   
-After making ssh tunel, go to your web browser, write in the panel: localhost:7180, log in to cloudera then write localhost:8088. Now you can check logs for.
+
