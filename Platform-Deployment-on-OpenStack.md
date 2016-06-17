@@ -161,7 +161,7 @@ Since OpenStack resources aren’t always available when requested, don’t pani
 ## Set up bosh deployment
 > The purpose of this step is to deploy application platform and TAP applications to your environment. It can take up to 2-4 hours, depending on you hardware and network connection.
 
-Follow the instructions from this document: https://github.com/trustedanalytics/platform-wiki/wiki/Platform-Deployment-Procedure:-bosh-deployment
+Follow the instructions from this document: https://github.com/trustedanalytics/platform-wiki-0.6/wiki/Platform-Deployment-Procedure:-bosh-deployment
 
 
 ## Congratulations
