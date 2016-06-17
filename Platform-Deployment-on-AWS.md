@@ -195,4 +195,4 @@ If the section contains any errors, meaning there are rows containing `failed` v
 
 Follow the instructions from this document: 
 
-https://github.com/trustedanalytics/platform-wiki/wiki/Platform-Deployment-Procedure:-bosh-deployment
+https://github.com/trustedanalytics/platform-wiki-0.6/wiki/Platform-Deployment-Procedure:-bosh-deployment
