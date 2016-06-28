@@ -1,4 +1,4 @@
-For releases **TAP-2016-JAN-2-1 / TAP-2016-JAN-2-2** please refer to [this document](https://github.com/trustedanalytics/platform-wiki/wiki/Platform-application-layer-deployment-2016-JAN-2-1)
+For releases **TAP-2016-JAN-2-1 / TAP-2016-JAN-2-2** please refer to [[Platform application layer deployment 2016 JAN 2 1]]
 
 ## Deployment on clean environment
 Before next step make sure that you have set up the platform according to [[Platform Deployment on AWS]] or [[Platform Deployment on OpenStack]].
