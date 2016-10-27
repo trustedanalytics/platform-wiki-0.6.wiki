@@ -35,3 +35,5 @@
 * Release Notes
    - [[2015 09 Release Notes]]
    - [[2016 01 Release Notes]]
+* Additional Information
+   - [[Platform application layer deployment 2016 JAN 2 1a]]
