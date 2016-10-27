@@ -41,7 +41,7 @@
    - [[2015 09 Release Notes]]
    - [[2016 01 Release Notes]]
 * [[Contributing to TAP]]
-* Additional Information
+* Additional Deployment Information
    - [[Platform Deployment Procedure: bosh deployment]]
    - [[Platform Deployment Procedure: bosh deployment 2016 JAN 2 1]]
    - [[Platform application layer deployment 2016 JAN 2 1]]
