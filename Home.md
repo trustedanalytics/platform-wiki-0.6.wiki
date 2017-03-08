@@ -1,6 +1,6 @@
 ## Wiki for Trusted Analytics Platform  
 
-> See [TAP JIRA](https://trustedanalytics.atlassian.net) to report issue or submit a feature request.
+TAP JIRA is no longer available.
 
 * [Overview of Trusted Analytics Platform](Overview of Trusted Analytics Platform)
 * [Getting Started Guide](Getting Started Guide)
